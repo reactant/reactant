@@ -141,3 +141,9 @@ Use Node.js 22.18+ (22.x) or 24.11+ and the pnpm version pinned in
 `package.json`. Install the workspace with `pnpm install --frozen-lockfile`.
 Stage the files for one change and run `pnpm commit` to compose a Conventional
 Commit with Commitizen.
+
+Run `pnpm changeset` when a change affects a published package. The Reactant
+packages share a fixed version. Maintainers can inspect the release plan with
+`pnpm changeset status` and apply it with `pnpm update:version`. Commit the
+version changes and lockfile together. The GitHub release workflow builds and
+tests the workspace before running `pnpm release`.

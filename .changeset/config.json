@@ -1,0 +1,32 @@
+{
+  "changelog": "@changesets/cli/changelog",
+  "commit": false,
+  "fixed": [
+    [
+      "reactant",
+      "reactant-cli",
+      "reactant-di",
+      "reactant-last-action",
+      "reactant-model",
+      "reactant-module",
+      "reactant-native",
+      "reactant-redux",
+      "reactant-router",
+      "reactant-router-dom",
+      "reactant-share",
+      "reactant-ssr",
+      "reactant-storage",
+      "reactant-template",
+      "reactant-web"
+    ]
+  ],
+  "linked": [],
+  "access": "public",
+  "baseBranch": "master",
+  "updateInternalDependencies": "patch",
+  "privatePackages": {
+    "version": false,
+    "tag": false
+  },
+  "ignore": []
+}
