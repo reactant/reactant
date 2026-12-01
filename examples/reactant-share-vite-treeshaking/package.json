@@ -6,10 +6,11 @@
   "scripts": {
     "build": "vite build",
     "verify": "node ./verify-bundle.mjs",
-    "test": "pnpm build && pnpm verify"
+    "test": "pnpm build && pnpm verify",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "typescript": "~5.7.2",
+    "typescript": "7.0.2",
     "vite": "^6.2.0"
   },
   "dependencies": {

@@ -1,7 +1,7 @@
 import { injectable, action, state } from 'reactant';
 import { schema } from 'normalizr';
 import { Users } from './users.service';
-import { IComment, IComments, IUsers } from '../model';
+import type { IComment, IComments, IUsers } from '../model';
 
 @injectable()
 class Comments {

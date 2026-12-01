@@ -151,3 +151,8 @@ tests the workspace before running `pnpm release`.
 `pnpm test` runs the development suite and the ES2015 inheritance tests.
 Use `pnpm test:prod` for production behavior, `pnpm test:useDefineForClassFields`
 for native class-field semantics and `pnpm test:watch` while editing.
+
+`pnpm typecheck` checks the libraries, tests, examples and documentation site
+with TypeScript 7. `pnpm build` creates the package bundles with tsdown and
+emits declarations with the same compiler. The TypeDoc generators use private
+JavaScript compiler dependencies for their plugin APIs.

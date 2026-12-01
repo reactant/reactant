@@ -26,10 +26,11 @@
     "verify:reactant-router-dom": "node ./verify-bundle.mjs reactant-router-dom ./dist/reactant-router-dom",
     "build:reactant-ssr": "vite build --config ./vite.reactant-ssr.config.ts",
     "verify:reactant-ssr": "node ./verify-bundle.mjs reactant-ssr ./dist/reactant-ssr",
-    "test": "pnpm build:reactant-di && pnpm verify:reactant-di && pnpm build:reactant-module && pnpm verify:reactant-module && pnpm build:reactant-last-action && pnpm verify:reactant-last-action && pnpm build:reactant && pnpm verify:reactant && pnpm build:reactant-redux && pnpm verify:reactant-redux && pnpm build:reactant-model && pnpm verify:reactant-model && pnpm build:reactant-web && pnpm verify:reactant-web && pnpm build:reactant-storage && pnpm verify:reactant-storage && pnpm build:reactant-router && pnpm verify:reactant-router && pnpm build:reactant-router-dom && pnpm verify:reactant-router-dom && pnpm build:reactant-ssr && pnpm verify:reactant-ssr"
+    "test": "pnpm build:reactant-di && pnpm verify:reactant-di && pnpm build:reactant-module && pnpm verify:reactant-module && pnpm build:reactant-last-action && pnpm verify:reactant-last-action && pnpm build:reactant && pnpm verify:reactant && pnpm build:reactant-redux && pnpm verify:reactant-redux && pnpm build:reactant-model && pnpm verify:reactant-model && pnpm build:reactant-web && pnpm verify:reactant-web && pnpm build:reactant-storage && pnpm verify:reactant-storage && pnpm build:reactant-router && pnpm verify:reactant-router && pnpm build:reactant-router-dom && pnpm verify:reactant-router-dom && pnpm build:reactant-ssr && pnpm verify:reactant-ssr",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "typescript": "~5.7.2",
+    "typescript": "7.0.2",
     "vite": "^6.2.0"
   },
   "dependencies": {

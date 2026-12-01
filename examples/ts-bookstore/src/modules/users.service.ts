@@ -1,6 +1,6 @@
 import { injectable, action, state } from 'reactant';
 import { schema } from 'normalizr';
-import { IUsers } from '../model';
+import type { IUsers } from '../model';
 
 @injectable()
 class Users {

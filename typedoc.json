@@ -1,0 +1,8 @@
+{
+  "entryPointStrategy": "packages",
+  "entryPoints": ["packages/*"],
+  "exclude": ["packages/reactant-router-native", "packages/reactant-template"],
+  "packageOptions": { "entryPoints": ["src/index.ts"], "tsconfig": "tsconfig.build.json" },
+  "plugin": ["typedoc-plugin-markdown"],
+  "out": "docs/apis"
+}

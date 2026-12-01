@@ -7,7 +7,7 @@ import { PortDetector, Router } from 'reactant-share';
 import { TodoListView } from './todoList.view';
 import { CounterView } from './counter.view';
 
-const Link: FunctionComponent<{ active: boolean; onClick: () => any }> = ({
+const Link: FunctionComponent<React.PropsWithChildren<{ active: boolean; onClick: () => any }>> = ({
   active,
   children,
   onClick,

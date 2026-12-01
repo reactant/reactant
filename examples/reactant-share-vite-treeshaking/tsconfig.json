@@ -1,13 +1,16 @@
 {
+  "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "target": "ES2020",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "strict": true,
-    "skipLibCheck": true,
-    "noEmit": true
+    "types": [
+      "node",
+      "react",
+      "vite/client"
+    ]
   },
   "include": [
-    "src"
+    "src",
+    "global.d.ts",
+    "../../globals.d.ts",
+    "vite*.ts"
   ]
 }
