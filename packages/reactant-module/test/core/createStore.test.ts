@@ -7,7 +7,7 @@ import {
   action,
   PluginModule,
   actionIdentifier,
-} from '../..';
+} from 'reactant-module';
 
 describe('createStore', () => {
   test('basic parameters', () => {
@@ -104,7 +104,7 @@ describe('createStore', () => {
         this.count += 1;
       }
     }
-    const actionFn = jest.fn();
+    const actionFn = vi.fn();
     class Logger extends PluginModule {
       middleware: Middleware = (store) => (next) => (_action) => {
         actionFn(_action);
@@ -316,7 +316,7 @@ describe('createStore', () => {
     });
     expect(() => {
       store.getState().counter.sum.count = 1;
-    }).toThrowError(/Cannot assign to read only property/);
+    }).toThrow(/Cannot assign to read only property/);
     counter.increase();
     for (const fn of [
       () => {
@@ -325,7 +325,7 @@ describe('createStore', () => {
       () => counter.increase1(),
       () => counter.increase2(),
     ]) {
-      expect(fn).toThrowError(/Cannot assign to read only property/);
+      expect(fn).toThrow(/Cannot assign to read only property/);
     }
   });
 });

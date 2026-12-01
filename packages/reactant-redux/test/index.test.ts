@@ -6,7 +6,7 @@ import {
   createStore,
 } from 'reactant-module';
 import { Dispatch } from 'redux';
-import { redux } from '..';
+import { redux } from 'reactant-redux';
 
 test('base redux with `useValue`', () => {
   const ADD_TODO = 'add';

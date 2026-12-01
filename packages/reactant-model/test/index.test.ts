@@ -10,7 +10,7 @@ import {
   getRef,
 } from 'reactant-module';
 import { apply as applyPatches } from 'mutative';
-import { model } from '..';
+import { model } from 'reactant-model';
 
 test('base model with `useValue`', () => {
   const todoList: string[] = [];
@@ -177,7 +177,7 @@ test('base model with `useValue` and `enablePatches`', () => {
     }
   }
 
-  const actionFn = jest.fn();
+  const actionFn = vi.fn();
 
   class Logger extends PluginModule {
     middleware: ReactantMiddleware = (store) => (next) => (_action) => {

@@ -3,7 +3,7 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import { Storage, StorageOptions, IStorageOptions } from 'reactant-storage';
 import { unmountComponentAtNode, render } from 'reactant-web';
-import { act } from '../../../../scripts/jest/act';
+import { act } from '../../../../scripts/vitest/act';
 import {
   createApp,
   injectable,
@@ -13,7 +13,7 @@ import {
   ModuleOptions,
   lazy,
   ViewModule,
-} from '../..';
+} from 'reactant';
 
 let container: Element;
 
@@ -35,7 +35,7 @@ test('base `lazy`', async () => {
     }
 
     @lazy('todo')
-    todo?: Todo;
+    declare todo?: ITodo;
 
     @state
     count = 0;
@@ -125,13 +125,16 @@ test('base `lazy`', async () => {
 
 test('base `lazy` with cache', async () => {
   @injectable()
+  class Todo {}
+
+  @injectable()
   class Counter {
     loadTodoModule<T extends Todo>(module: ModuleOptions<T>) {
       return load(this, [module]);
     }
 
     @lazy('todo')
-    todo?: Todo;
+    declare todo?: Todo;
 
     @state
     count = 0;
@@ -149,9 +152,6 @@ test('base `lazy` with cache', async () => {
     },
   });
 
-  @injectable()
-  class Todo {}
-
   await app.instance.loadTodoModule({ provide: 'todo', useClass: Todo });
   expect(app.instance.todo).toBeInstanceOf(Todo);
   const todo = new Todo();
@@ -160,6 +160,9 @@ test('base `lazy` with cache', async () => {
 });
 
 test('base `lazy` without cache', async () => {
+  @injectable()
+  class Todo {}
+
   @injectable()
   class Foobar {}
   @injectable()
@@ -170,10 +173,10 @@ test('base `lazy` without cache', async () => {
     }
 
     @lazy('todo', false)
-    todo?: Todo;
+    declare todo?: Todo;
 
     @lazy(Foobar)
-    fooBar?: Foobar;
+    declare fooBar?: Foobar;
 
     @state
     count = 0;
@@ -193,9 +196,6 @@ test('base `lazy` without cache', async () => {
   });
 
   expect(app.instance.fooBar).toBeInstanceOf(Foobar);
-
-  @injectable()
-  class Todo {}
 
   await app.instance.loadTodoModule({ provide: 'todo', useClass: Todo });
   expect(app.instance.todo).toBeInstanceOf(Todo);

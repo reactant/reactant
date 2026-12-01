@@ -4,8 +4,8 @@ import React, { FunctionComponent, PropsWithChildren } from 'react';
 import { unmountComponentAtNode, render } from 'reactant-web';
 import { AppProps } from 'next/app';
 import { PluginModule } from 'reactant';
-import { act } from '../../../scripts/jest/act';
-import { createServerApp, AppView } from '..';
+import { act } from '../../../scripts/vitest/act';
+import { createServerApp, AppView } from 'reactant-ssr';
 
 let container: Element;
 

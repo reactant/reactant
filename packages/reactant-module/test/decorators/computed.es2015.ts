@@ -5,12 +5,12 @@ import {
   createStore,
   action,
   computed,
-} from '../..';
+} from 'reactant-module';
 
 describe('@computed', () => {
   test('inheritance', () => {
-    const computedFn = jest.fn();
-    const computedFn1 = jest.fn();
+    const computedFn = vi.fn();
+    const computedFn1 = vi.fn();
 
     @injectable()
     class BaseCounter {

@@ -1,5 +1,5 @@
 /* eslint-disable lines-between-class-members */
-import { pushPlugin, PluginModule, Store } from '../..';
+import { pushPlugin, PluginModule, Store } from 'reactant-module';
 
 test('base `handlePlugin` with invalid service', () => {
   const arr = [

@@ -3,7 +3,7 @@ import {
   createContainer,
   getLazyDecorator,
   Container,
-} from '../..';
+} from 'reactant-di';
 
 describe('@lazy', () => {
   test('base lazy with cache', () => {
@@ -22,7 +22,7 @@ describe('@lazy', () => {
     @injectable()
     class Bar {
       @lazy('foo')
-      foo?: Foo;
+      declare foo?: Foo;
     }
 
     container = createContainer({
@@ -56,7 +56,7 @@ describe('@lazy', () => {
     @injectable()
     class Bar {
       @lazy('foo', false)
-      foo?: Foo;
+      declare foo?: Foo;
     }
 
     container = createContainer({

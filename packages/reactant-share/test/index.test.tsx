@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 /* eslint-disable no-promise-executor-return */
 import React from 'react';
 import {
@@ -10,7 +11,7 @@ import {
   optional,
 } from 'reactant';
 import { unmountComponentAtNode, render } from 'reactant-web';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 import { LastAction } from 'reactant-last-action';
 import {
   createSharedApp,
@@ -18,7 +19,7 @@ import {
   PortDetector,
   mockPairTransports,
   fork,
-} from '..';
+} from 'reactant-share';
 
 let serverContainer: Element;
 let clientContainer: Element;
@@ -51,11 +52,11 @@ describe('base', () => {
     }
   }
 
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   @injectable({
     name: 'counter',
@@ -139,10 +140,10 @@ describe('base', () => {
   test.each([{ type: 'Base' }, { type: 'SharedWorker' }])(
     'base server/client port mode in $type',
     async ({ type }: any) => {
-      onClientFn = jest.fn();
-      subscribeOnClientFn = jest.fn();
-      onServerFn = jest.fn();
-      subscribeOnServerFn = jest.fn();
+      onClientFn = vi.fn();
+      subscribeOnClientFn = vi.fn();
+      onServerFn = vi.fn();
+      subscribeOnServerFn = vi.fn();
 
       const transports = mockPairTransports();
 
@@ -283,10 +284,10 @@ describe('base', () => {
   );
 
   test('base server/client port mode in SharedTab', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
     const transports1 = mockPairTransports();
@@ -469,7 +470,7 @@ describe('base', () => {
     // waiting for sync state
     await new Promise((resolve) => setTimeout(resolve));
 
-    const fn = jest.fn();
+    const fn = vi.fn();
     clientApp.store!.subscribe(fn);
     expect(fn.mock.calls.length).toBe(0);
     await serverApp.container.get(PortDetector).syncToClients();
@@ -499,8 +500,8 @@ describe('base', () => {
   });
 
   test('base server/Minimal set client port mode with enableTransportDebugger and transportLogger', async () => {
-    const serverLogger = jest.fn();
-    const clientLogger = jest.fn();
+    const serverLogger = vi.fn();
+    const clientLogger = vi.fn();
     const transports = mockPairTransports({
       serverLogger,
       clientLogger,
@@ -586,7 +587,7 @@ describe('base', () => {
     // waiting for sync state
     await new Promise((resolve) => setTimeout(resolve));
 
-    const fn = jest.fn();
+    const fn = vi.fn();
     clientApp.store!.subscribe(fn);
     expect(fn.mock.calls.length).toBe(0);
     await serverApp.container.get(PortDetector).syncToClients();
@@ -620,10 +621,10 @@ describe('base', () => {
   });
 
   test('base SPA mode', async () => {
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
 
     const app = await createSharedApp({
       modules: [],

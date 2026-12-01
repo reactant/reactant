@@ -1,4 +1,4 @@
-import { injectable, createContainer, inject, forwardRef } from '..';
+import { injectable, createContainer, inject, forwardRef } from 'reactant-di';
 
 test('forwardRef', () => {
   @injectable()

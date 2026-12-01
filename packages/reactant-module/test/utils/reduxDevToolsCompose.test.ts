@@ -6,10 +6,10 @@ import {
   action,
   state,
   inject,
-} from '../..';
+} from 'reactant-module';
 
 test('base module for reduxDevToolsCompose', () => {
-  const fn = jest.fn(() => compose);
+  const fn = vi.fn(() => compose);
   window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ = fn;
 
   @injectable()

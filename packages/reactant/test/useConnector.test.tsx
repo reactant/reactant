@@ -1,7 +1,7 @@
 /* eslint-disable no-shadow */
 import React, { FC } from 'react';
 import { unmountComponentAtNode, render } from 'reactant-web';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 import {
   injectable,
   state,
@@ -9,7 +9,7 @@ import {
   createApp,
   ViewModule,
   useConnector,
-} from '..';
+} from 'reactant';
 
 let container: Element;
 
@@ -25,7 +25,7 @@ afterEach(() => {
 
 describe('useConnector', () => {
   test('selector for object map values', () => {
-    const renderFn = jest.fn();
+    const renderFn = vi.fn();
 
     @injectable()
     class FooView extends ViewModule {
@@ -52,7 +52,7 @@ describe('useConnector', () => {
     act(() => {
       app.bootstrap(container);
     });
-    const subscribeFn = jest.fn();
+    const subscribeFn = vi.fn();
     const unsubscribe = app.store?.subscribe(subscribeFn);
 
     const list = [
@@ -82,7 +82,7 @@ describe('useConnector', () => {
     }
   });
   test('selector for primitive and null value', () => {
-    const renderFn = jest.fn();
+    const renderFn = vi.fn();
 
     @injectable()
     class FooView extends ViewModule {
@@ -109,7 +109,7 @@ describe('useConnector', () => {
     act(() => {
       app.bootstrap(container);
     });
-    const subscribeFn = jest.fn();
+    const subscribeFn = vi.fn();
     app.store?.subscribe(subscribeFn);
 
     const list = ['str', 'string', true, false, 1, 2, Symbol(''), Symbol('')];
@@ -128,8 +128,8 @@ describe('useConnector', () => {
   });
 
   test('selector with custom shallowEqual', () => {
-    const renderFn = jest.fn();
-    const checkFn = jest.fn();
+    const renderFn = vi.fn();
+    const checkFn = vi.fn();
     let throwError = false;
 
     @injectable()
@@ -166,24 +166,24 @@ describe('useConnector', () => {
       },
       render,
     });
-    expect(checkFn).toBeCalledTimes(0);
-    expect(renderFn).toBeCalledTimes(0);
+    expect(checkFn).toHaveBeenCalledTimes(0);
+    expect(renderFn).toHaveBeenCalledTimes(0);
     act(() => {
       app.bootstrap(container);
     });
     throwError = true;
-    expect(renderFn).toBeCalledTimes(1);
+    expect(renderFn).toHaveBeenCalledTimes(1);
     expect(() => {
       act(() => {
         app.instance.setValue('str');
       });
     }).toThrow('some error');
-    expect(checkFn).toBeCalled();
-    expect(renderFn).toBeCalledTimes(1);
+    expect(checkFn).toHaveBeenCalled();
+    expect(renderFn).toHaveBeenCalledTimes(1);
   });
 
   test('selector without store', () => {
-    const renderFn = jest.fn();
+    const renderFn = vi.fn();
 
     @injectable()
     class FooView extends ViewModule {
@@ -213,7 +213,7 @@ describe('useConnector', () => {
   });
 
   test('selector with container getter', () => {
-    const renderFn = jest.fn();
+    const renderFn = vi.fn();
 
     @injectable()
     class FooView extends ViewModule {
@@ -237,15 +237,15 @@ describe('useConnector', () => {
       main: FooView,
       render,
     });
-    expect(renderFn).toBeCalledTimes(0);
+    expect(renderFn).toHaveBeenCalledTimes(0);
     act(() => {
       app.bootstrap(container);
     });
-    expect(renderFn).toBeCalledTimes(1);
+    expect(renderFn).toHaveBeenCalledTimes(1);
     act(() => {
       app.instance.setValue('str');
     });
-    expect(renderFn).toBeCalledTimes(2);
+    expect(renderFn).toHaveBeenCalledTimes(2);
     expect(renderFn.mock.calls).toEqual([[null], ['str']]);
   });
 });

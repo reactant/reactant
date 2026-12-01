@@ -6,7 +6,7 @@ import {
   action,
   state,
   ReactantAction,
-} from '../..';
+} from 'reactant-module';
 
 test('`createState` with type', () => {
   @injectable()

@@ -1,4 +1,4 @@
-import { injectable, testBed, ViewModule } from '..';
+import { injectable, testBed, ViewModule } from 'reactant';
 
 describe('testBed', () => {
   test('mock with useValue', () => {
@@ -59,7 +59,7 @@ describe('testBed', () => {
       render: null as any,
     });
 
-    const spy = jest.spyOn(console, 'log').mockImplementation();
+    const spy = vi.spyOn(console, 'log').mockImplementation(() => {});
     bar.bootstrap(document.createElement('div'));
     expect(spy.mock.calls.slice(-1)).toEqual([
       ['No render function is configured.'],

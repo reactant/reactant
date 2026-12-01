@@ -7,7 +7,7 @@ import {
   load,
   ModuleRef,
   dynamic,
-} from '../..';
+} from 'reactant';
 
 test('base `dynamic` use name by default', async () => {
   @injectable()
@@ -15,7 +15,7 @@ test('base `dynamic` use name by default', async () => {
     constructor(public moduleRef: ModuleRef) {}
 
     @dynamic('todo')
-    readonly todo?: ITodo;
+    declare readonly todo?: ITodo;
 
     @state
     count = 0;
@@ -59,7 +59,7 @@ test('base `dynamic` use name by default', async () => {
   expect(() => {
     // eslint-disable-next-line no-unused-expressions
     app.instance._todo;
-  }).toThrowError(`No matching bindings found for serviceIdentifier: todo`);
+  }).toThrow(`No matching bindings found for serviceIdentifier: todo`);
   await load(app.instance, [{ provide: 'todo', useClass: Todo }]);
   expect(Object.values(app.store?.getState())).toEqual([
     { count: 0 },
@@ -75,7 +75,7 @@ test('base `dynamic` use token', async () => {
     constructor(public moduleRef: ModuleRef) {}
 
     @dynamic('todo', { useToken: true })
-    todo?: ITodo;
+    declare todo?: ITodo;
 
     @state
     count = 0;
@@ -117,7 +117,7 @@ test('base `dynamic` use token', async () => {
   expect(() => {
     // eslint-disable-next-line no-unused-expressions
     app.instance._todo;
-  }).toThrowError(`No matching bindings found for serviceIdentifier: todo`);
+  }).toThrow(`No matching bindings found for serviceIdentifier: todo`);
   await load(app.instance, [{ provide: 'todo', useClass: Todo }]);
   expect(Object.values(app.store?.getState())).toEqual([
     { count: 0 },
@@ -131,7 +131,7 @@ test('base `dynamic` with multi-modules', async () => {
   @injectable()
   class Counter {
     @dynamic('todo', { multiple: true, useToken: true })
-    todo?: ITodo[];
+    declare todo?: ITodo[];
 
     @state
     count = 0;

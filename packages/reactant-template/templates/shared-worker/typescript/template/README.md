@@ -22,5 +22,5 @@ Build the project, and build files are stored in the `dist/` directory. Use the 
 pnpm test
 ```
 
-Running unit tests via [jest](https://jestjs.io). 
+Running unit tests via [Vitest](https://vitest.dev/).
 

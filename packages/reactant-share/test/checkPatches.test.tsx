@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 /* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
@@ -11,13 +12,13 @@ import {
   optional,
 } from 'reactant';
 import { unmountComponentAtNode, render } from 'reactant-web';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 import {
   createSharedApp,
   delegate,
   PortDetector,
   mockPairTransports,
-} from '..';
+} from 'reactant-share';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -59,11 +60,11 @@ describe('base', () => {
     }
   }
 
-  let onClientFn: jest.Mock<any, any> | null = null;
-  let subscribeOnClientFn: jest.Mock<any, any> | null = null;
+  let onClientFn: Mock | null = null;
+  let subscribeOnClientFn: Mock | null = null;
 
-  let onServerFn: jest.Mock<any, any> | null = null;
-  let subscribeOnServerFn: jest.Mock<any, any> | null = null;
+  let onServerFn: Mock | null = null;
+  let subscribeOnServerFn: Mock | null = null;
 
   @injectable({
     name: 'counter',
@@ -187,7 +188,7 @@ describe('base', () => {
       },
     });
     await clientApp.bootstrap(clientContainer);
-    const spy = jest.spyOn(console, 'warn').mockImplementation();
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(spy.mock.calls).toEqual([]);
 
     act(() => {

@@ -12,7 +12,7 @@ import {
   ClassProvider,
   multiInject,
   multiOptional,
-} from '../..';
+} from 'reactant';
 
 test('base `load`', async () => {
   @injectable()

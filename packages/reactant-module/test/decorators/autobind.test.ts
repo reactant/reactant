@@ -5,7 +5,7 @@ import {
   createStore,
   action,
   autobind,
-} from '../..';
+} from 'reactant-module';
 
 test('base `@autobind` decorate', () => {
   @injectable()
@@ -62,7 +62,7 @@ test('base `@autobind` decorate', () => {
   expect(counter.count).toBe(0);
   expect(() => {
     increase();
-  }).toThrowError();
+  }).toThrow();
   expect(counter.count).toBe(0);
   run();
   expect(counter.count).toBe(1);
@@ -168,7 +168,7 @@ test('`@autobind` decorate error', () => {
       },
     });
     const counter = container.get(Counter);
-  }).toThrowError(
+  }).toThrow(
     /only be decorated by '@action' as a class method|Invalid property descriptor/
   );
 });

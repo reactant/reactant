@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 /* eslint-disable no-use-before-define */
 /* eslint-disable no-promise-executor-return */
 /* eslint-disable @typescript-eslint/ban-ts-comment */
@@ -12,33 +13,32 @@ import {
   optional,
 } from 'reactant';
 import { unmountComponentAtNode, render } from 'reactant-web';
-import { BroadcastChannel } from 'broadcast-channel';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 import {
   createSharedApp,
   delegate,
   PortDetector,
-} from '..';
+} from 'reactant-share';
 
-const mockBroadcastChannels: MockBroadcastChannel[] = [];
-const postMessage = (data: any) =>
-  mockBroadcastChannels.forEach((mockBroadcastChannel) => {
-    mockBroadcastChannel.onmessage(data);
-  });
-class MockBroadcastChannel {
-  onmessage!: (data: any) => void;
+vi.mock('broadcast-channel', () => {
+  const channels = new Set<BroadcastChannel>();
+  class BroadcastChannel {
+    onmessage?: (data: string) => void;
 
-  constructor() {
-    mockBroadcastChannels.push(this);
+    constructor() {
+      channels.add(this);
+    }
+
+    postMessage(data: string) {
+      for (const channel of channels) channel.onmessage?.(data);
+    }
+
+    close() {
+      channels.delete(this);
+    }
   }
-
-  postMessage = postMessage;
-}
-
-jest.mock('broadcast-channel');
-
-// @ts-ignore
-BroadcastChannel = MockBroadcastChannel;
+  return { BroadcastChannel };
+});
 
 let serverContainer: Element;
 let clientContainer: Element;
@@ -71,11 +71,11 @@ describe('base', () => {
     }
   }
 
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   @injectable({
     name: 'counter',
@@ -151,10 +151,10 @@ describe('base', () => {
   }
 
   test('base server/client port mode with broadcast-channel in SharedTab', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const serverApp = await createSharedApp({
       modules: [],

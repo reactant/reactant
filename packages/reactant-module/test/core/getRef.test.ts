@@ -8,7 +8,7 @@ import {
   ModuleRef,
   initStateKey,
   getRef,
-} from '../..';
+} from 'reactant-module';
 
 test('getRef for base module', () => {
   @injectable()

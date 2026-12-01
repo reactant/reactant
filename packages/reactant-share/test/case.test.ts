@@ -10,7 +10,7 @@ import {
   mockPairTransports,
   PortDetector,
   fork,
-} from '..';
+} from 'reactant-share';
 
 const increaseSymbol = Symbol('increase');
 const isProduction = process.env.NODE_ENV === 'production';
@@ -19,7 +19,7 @@ const assertTemporaryStringError = (callback: () => void) => {
   if (isProduction) {
     return;
   }
-  expect(callback).toThrowError(/a temporary string/);
+  expect(callback).toThrow(/a temporary string/);
 };
 
 @injectable({
@@ -340,16 +340,16 @@ test('delegate error case0', async () => {
 
   expect(() => {
     delegate(client0.instance, increaseSymbol, []);
-  }).toThrowError();
+  }).toThrow();
 
   expect(() => {
     delegate(client0.instance, 'count' as any, []);
-  }).toThrowError();
+  }).toThrow();
 
   expect(() => {
     // @ts-ignore
     delegate(client0.instance, 'increaseFunc', 0);
-  }).toThrowError();
+  }).toThrow();
 
   const portDetector1 = client0.container.get(PortDetector);
   portDetector1.transports.client = null as any;
@@ -597,16 +597,16 @@ test('fork error case0', async () => {
 
   expect(() => {
     fork(server.instance, increaseSymbol, []);
-  }).toThrowError();
+  }).toThrow();
 
   expect(() => {
     fork(server.instance, 'count' as any, []);
-  }).toThrowError();
+  }).toThrow();
 
   expect(() => {
     // @ts-ignore
     fork(server.instance, 'increaseFunc', 0);
-  }).toThrowError();
+  }).toThrow();
 
   const portDetector1 = server.container.get(PortDetector);
   portDetector1.transports.server = null as any;
@@ -619,7 +619,7 @@ test('fork error case0', async () => {
 });
 
 test('fork error case1', async () => {
-  jest.spyOn(console, 'error').mockImplementation(() => {});
+  vi.spyOn(console, 'error').mockImplementation(() => {});
   @injectable()
   class Counter1 extends ViewModule {
     @state
@@ -703,7 +703,7 @@ test('fork error case1', async () => {
 
   expect(() => {
     fork(client0.instance, 'increaseFunc', [], { respond: true });
-  }).toThrowError(/should be running in server port/);
+  }).toThrow(/should be running in server port/);
 });
 
 test('fork error case2', async () => {
@@ -902,7 +902,7 @@ test('fork with args with destroy on Server', async () => {
 
   server.destroy();
   await server.instance.increase();
-  // jest can send message to client after server destroyed
+  // The transport can send message to client after server destroyed
   expect(server.instance.count).toBe(1);
   expect(client0.instance.count).toBe(1);
 

@@ -9,7 +9,7 @@ import {
   getStagedState,
   enablePatchesKey,
   applyMiddleware,
-} from '../..';
+} from 'reactant-module';
 
 const isProduction = process.env.NODE_ENV === 'production';
 
@@ -76,11 +76,11 @@ describe('@action', () => {
     expect(counter.count).toBe(1);
     expect((counter as any)[enablePatchesKey]).toBe(false);
     expect(Object.values(store.getState())).toEqual([{ count: 1 }]);
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {
       //
     });
     counter.noChange();
-    expect(warn).not.toBeCalledWith(
+    expect(warn).not.toHaveBeenCalledWith(
       `There are no state updates to method 'counter.noChange'`
     );
     warn.mockReset();
@@ -108,7 +108,7 @@ describe('@action', () => {
       if (isProduction) {
         expect(runUnexpectedChange).not.toThrow();
       } else {
-        expect(runUnexpectedChange).toThrowError(
+        expect(runUnexpectedChange).toThrow(
           /The return value of the method 'unexpectedChange' is not allowed./
         );
       }
@@ -171,7 +171,7 @@ describe('@action', () => {
     });
     expect(() => {
       store.getState().counter.sum.count = 1;
-    }).toThrowError(/Cannot assign to read only property/);
+    }).toThrow(/Cannot assign to read only property/);
     counter.increase();
     for (const fn of [
       () => {
@@ -180,7 +180,7 @@ describe('@action', () => {
       () => counter.increase1(),
       () => counter.increase2(),
     ]) {
-      expect(fn).toThrowError(/Cannot assign to read only property/);
+      expect(fn).toThrow(/Cannot assign to read only property/);
     }
   });
 
@@ -283,7 +283,7 @@ describe('@action', () => {
         provider: [],
       },
     });
-    const subscribe = jest.fn();
+    const subscribe = vi.fn();
     store.subscribe(subscribe);
     fooBar.foo.increase();
     expect(fooBar.foo.count0).toBe(3);
@@ -360,7 +360,7 @@ describe('@action', () => {
         provider: [],
       },
     });
-    const subscribeFn = jest.fn();
+    const subscribeFn = vi.fn();
     store.subscribe(subscribeFn);
     counter.increase();
     expect(subscribeFn.mock.calls.length).toBe(1);
@@ -438,14 +438,14 @@ describe('@action', () => {
         provider: [],
       },
     });
-    const subscribeFn = jest.fn();
+    const subscribeFn = vi.fn();
     store.subscribe(subscribeFn);
     counter.increase();
     expect(subscribeFn.mock.calls.length).toBe(1);
 
     expect(() => {
       counter.increase();
-    }).toThrowError('something error');
+    }).toThrow('something error');
     expect(getStagedState()).toBeUndefined();
     expect(subscribeFn.mock.calls.length).toBe(1);
 
@@ -481,7 +481,7 @@ describe('@action', () => {
       }
     }
 
-    const actionFn = jest.fn();
+    const actionFn = vi.fn();
 
     const middleware: Middleware = (store) => (next) => (_action) => {
       actionFn(_action);
@@ -595,7 +595,7 @@ describe('@action', () => {
       }
     }
 
-    const actionFn = jest.fn();
+    const actionFn = vi.fn();
 
     const middleware: Middleware = (store) => (next) => (_action) => {
       actionFn(_action);
@@ -634,14 +634,14 @@ describe('@action', () => {
         enableInspector: true,
       },
     });
-    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {
       //
     });
     todoList.noChange();
     if (isProduction) {
-      expect(warn).not.toBeCalled();
+      expect(warn).not.toHaveBeenCalled();
     } else {
-      expect(warn).toBeCalledWith(
+      expect(warn).toHaveBeenCalledWith(
         `There are no state updates to method 'todo.noChange'`
       );
     }
@@ -675,7 +675,7 @@ describe('@action', () => {
       }
     }
 
-    const actionFn = jest.fn();
+    const actionFn = vi.fn();
 
     const middleware: Middleware = (store) => (next) => (_action) => {
       actionFn(_action);
@@ -692,7 +692,7 @@ describe('@action', () => {
       },
     });
     const todoList = container.get(TodoList);
-    const fn = jest.fn();
+    const fn = vi.fn();
     const store = createStore({
       modules,
       container,
@@ -716,7 +716,7 @@ describe('@action', () => {
       },
     });
     todoList.noChange();
-    expect(fn).toBeCalledTimes(1);
+    expect(fn).toHaveBeenCalledTimes(1);
     const options = fn.mock.calls[0][0];
     expect(options.target).toEqual(todoList);
     expect(options.ref.store).toEqual(store);

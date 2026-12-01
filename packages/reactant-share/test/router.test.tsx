@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 /* eslint-disable no-shadow */
 /* eslint-disable react/require-default-props */
 /* eslint-disable react/function-component-definition */
@@ -15,7 +16,7 @@ import {
 } from 'reactant';
 import { unmountComponentAtNode, render, Switch, Route } from 'reactant-web';
 import type { History, LocationListener } from 'history';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 import {
   createSharedApp,
   delegate,
@@ -31,14 +32,14 @@ import {
   StorageOptions,
   IStorageOptions,
   Storage,
-} from '..';
+} from 'reactant-share';
 import { MemoryStorage } from './MemoryStorage';
 
 let serverContainer: Element;
 let clientContainer: Element;
 
 beforeEach(() => {
-  window.location.href = 'http://localhost/';
+  window.history.replaceState(null, '', '/');
   serverContainer = document.createElement('div');
   document.body.appendChild(serverContainer);
   clientContainer = document.createElement('div');
@@ -66,11 +67,11 @@ const listenHashChange = () => {
 };
 
 describe('base', () => {
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   const Link: FunctionComponent<PropsWithChildren<{
     active: boolean;
@@ -189,10 +190,10 @@ describe('base', () => {
     }
   }
   test('base server/client port mode with router', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -302,10 +303,10 @@ describe('base', () => {
   });
 
   test('base server/client port mode with router with go/back button', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
     // TODO: Error: Not implemented: navigation https://github.com/jsdom/jsdom/issues/2112
@@ -407,10 +408,10 @@ describe('base', () => {
   });
 
   test('base server/client port mode in SharedTab', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
     const transports1 = mockPairTransports();
@@ -506,10 +507,10 @@ describe('base', () => {
   });
 
   test('base server/client port mode with different port name in SharedTab', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
     const transports1 = mockPairTransports();
@@ -617,8 +618,8 @@ describe('base', () => {
     expect(serverContainer.querySelector('#count')?.textContent).toBe('2');
     expect(clientContainer.querySelector('#count')?.textContent).toBe('2');
 
-    const sharedApp0Fn = jest.fn();
-    const sharedApp1Fn = jest.fn();
+    const sharedApp0Fn = vi.fn();
+    const sharedApp1Fn = vi.fn();
 
     sharedApp0.instance.counterView.increase1 = () => {
       sharedApp0Fn();
@@ -634,8 +635,8 @@ describe('base', () => {
 
     await new Promise((resolve) => setTimeout(resolve));
 
-    expect(sharedApp0Fn).toBeCalledTimes(0);
-    expect(sharedApp1Fn).toBeCalledTimes(0);
+    expect(sharedApp0Fn).toHaveBeenCalledTimes(0);
+    expect(sharedApp1Fn).toHaveBeenCalledTimes(0);
 
     fork(sharedApp0.instance.counterView, 'increase1' as any, [], {
       clientIds: [sharedApp1.instance.counterView.portDetector.clientId!],
@@ -643,8 +644,8 @@ describe('base', () => {
 
     await new Promise((resolve) => setTimeout(resolve));
 
-    expect(sharedApp0Fn).toBeCalledTimes(0);
-    expect(sharedApp1Fn).toBeCalledTimes(1);
+    expect(sharedApp0Fn).toHaveBeenCalledTimes(0);
+    expect(sharedApp1Fn).toHaveBeenCalledTimes(1);
 
     fork(sharedApp0.instance.counterView, 'increase1' as any, [], {
       clientIds: [sharedApp1.instance.counterView.portDetector.clientId!],
@@ -653,8 +654,8 @@ describe('base', () => {
 
     await new Promise((resolve) => setTimeout(resolve));
 
-    expect(sharedApp0Fn).toBeCalledTimes(0);
-    expect(sharedApp1Fn).toBeCalledTimes(1);
+    expect(sharedApp0Fn).toHaveBeenCalledTimes(0);
+    expect(sharedApp1Fn).toHaveBeenCalledTimes(1);
 
     fork(sharedApp0.instance.counterView, 'increase1' as any, [], {
       clientIds: [sharedApp1.instance.counterView.portDetector.clientId!],
@@ -663,8 +664,8 @@ describe('base', () => {
 
     await new Promise((resolve) => setTimeout(resolve));
 
-    expect(sharedApp0Fn).toBeCalledTimes(0);
-    expect(sharedApp1Fn).toBeCalledTimes(2);
+    expect(sharedApp0Fn).toHaveBeenCalledTimes(0);
+    expect(sharedApp1Fn).toHaveBeenCalledTimes(2);
 
     fork(sharedApp0.instance.counterView, 'increase1' as any, [], {
       clientIds: [Math.random().toString()],
@@ -673,17 +674,17 @@ describe('base', () => {
 
     await new Promise((resolve) => setTimeout(resolve));
 
-    expect(sharedApp0Fn).toBeCalledTimes(0);
-    expect(sharedApp1Fn).toBeCalledTimes(2);
+    expect(sharedApp0Fn).toHaveBeenCalledTimes(0);
+    expect(sharedApp1Fn).toHaveBeenCalledTimes(2);
   });
 });
 
 describe('SharedWorker', () => {
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   const Link: FunctionComponent<PropsWithChildren<{
     active: boolean;
@@ -800,10 +801,10 @@ describe('SharedWorker', () => {
     }
   }
   test('base server/client port mode with router in SharedWorker', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -915,11 +916,11 @@ describe('SharedWorker', () => {
 });
 
 describe('Worker', () => {
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   const Link: FunctionComponent<PropsWithChildren<{
     active: boolean;
@@ -1049,10 +1050,10 @@ describe('Worker', () => {
   }
 
   test('base server/client port mode with router in SharedWorker', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -1208,10 +1209,10 @@ describe('Worker', () => {
   });
 
   test('forcedSyncClient for server/client port mode with router in SharedWorker', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -1320,10 +1321,10 @@ describe('Worker', () => {
   });
 
   test('base SPA mode with router', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const app = await createSharedApp({
       modules: [
@@ -1444,11 +1445,11 @@ describe('base with storage and router', () => {
     }
   }
 
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   const Link: FunctionComponent<PropsWithChildren<{
     active: boolean;
@@ -1600,10 +1601,10 @@ describe('base with storage and router', () => {
         '{"_routers":"{\\"default\\":{\\"location\\":{\\"pathname\\":\\"/counter\\",\\"search\\":\\"\\",\\"hash\\":\\"\\",\\"key\\":\\"w8w2qv\\",\\"query\\":{}},\\"action\\":\\"PUSH\\"}}","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
     });
 
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -1747,10 +1748,10 @@ describe('base with storage and router', () => {
         '{"_routers":"{\\"default\\":{\\"location\\":{\\"pathname\\":\\"/counter\\",\\"search\\":\\"\\",\\"hash\\":\\"\\",\\"key\\":\\"w8w2qv\\",\\"query\\":{}},\\"action\\":\\"PUSH\\"}}","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
     });
 
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -1876,10 +1877,10 @@ describe('base with storage and router', () => {
         '{"_routers":"{\\"default\\":{\\"location\\":{\\"pathname\\":\\"/counter\\",\\"search\\":\\"\\",\\"hash\\":\\"\\",\\"key\\":\\"w8w2qv\\",\\"query\\":{}},\\"action\\":\\"PUSH\\"}}","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
     });
 
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const app = await createSharedApp({
       modules: [
@@ -1923,16 +1924,7 @@ describe('base with storage and router', () => {
       await app.bootstrap(serverContainer);
     });
 
-    for (let i = 0; i < 20; i += 1) {
-      if (app.instance.router.currentPath === '/counter') {
-        break;
-      }
-      await act(async () => {
-        await new Promise((resolve) => setTimeout(resolve));
-      });
-    }
-
-    expect(app.instance.router.currentPath).toBe('/counter');
+    await expect.poll(() => app.instance.router.currentPath).toBe('/counter');
 
     expect(onClientFn.mock.calls.length).toBe(0);
     expect(subscribeOnClientFn.mock.calls.length).toBe(0);
@@ -1984,11 +1976,11 @@ describe('base with storage and router', () => {
 });
 
 describe('SharedWorker - createMemoryHistory', () => {
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   const Link: FunctionComponent<PropsWithChildren<{
     active: boolean;
@@ -2105,10 +2097,10 @@ describe('SharedWorker - createMemoryHistory', () => {
     }
   }
   test('base server/client port mode with router in SharedWorker', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -2219,11 +2211,11 @@ describe('SharedWorker - createMemoryHistory', () => {
 });
 
 describe('Worker - createMemoryHistory', () => {
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   const Link: FunctionComponent<PropsWithChildren<{
     active: boolean;
@@ -2353,10 +2345,10 @@ describe('Worker - createMemoryHistory', () => {
   }
 
   test('base server/client port mode with router in SharedWorker', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -2503,10 +2495,10 @@ describe('Worker - createMemoryHistory', () => {
   });
 
   test('forcedSyncClient for server/client port mode with router in SharedWorker', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -2615,10 +2607,10 @@ describe('Worker - createMemoryHistory', () => {
   });
 
   test('base SPA mode with router', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const app = await createSharedApp({
       modules: [

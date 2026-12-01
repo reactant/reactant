@@ -8,11 +8,11 @@ import {
   action,
   computed,
   untracked,
-} from '../..';
+} from 'reactant-module';
 
 describe('@computed', () => {
   test('base', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
 
     @injectable()
     class Counter0 {
@@ -84,7 +84,7 @@ describe('@computed', () => {
     expect(computedFn.mock.calls.length).toBe(2);
   });
   test('base - action with calling computed - 1', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
     @injectable()
     class Counter {
       @state
@@ -147,7 +147,7 @@ describe('@computed', () => {
     expect(computedFn.mock.calls.length).toBe(3);
   });
   test('base - action with calling computed - 2', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
     @injectable()
     class Counter {
       @state
@@ -210,7 +210,7 @@ describe('@computed', () => {
     expect(computedFn.mock.calls.length).toBe(3);
   });
   test('NaN and object value', () => {
-    const computedCountFn = jest.fn();
+    const computedCountFn = vi.fn();
 
     @injectable()
     class Counter {
@@ -308,7 +308,7 @@ describe('@computed', () => {
       () => Symbol(''),
       () => () => ({}),
     ]) {
-      const computedFn = jest.fn();
+      const computedFn = vi.fn();
 
       @injectable()
       class Counter {
@@ -370,7 +370,7 @@ describe('@computed', () => {
   test('inheritance', () => {
     @injectable()
     class BaseCounter {
-      computedFn = jest.fn();
+      computedFn = vi.fn();
 
       @state
       count = 0;
@@ -461,7 +461,7 @@ describe('@computed', () => {
 
 describe('@computed with automatic dependencies collection', () => {
   test('base', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
     @injectable()
     class Counter {
       @state
@@ -522,7 +522,7 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(2);
   });
   test('base with error', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
     @injectable()
     class Counter {
       @state
@@ -590,7 +590,7 @@ describe('@computed with automatic dependencies collection', () => {
     }
     counter.increase(() => {
       // it will recompute the `num` property
-      expect(() => counter.num).toThrowError();
+      expect(() => counter.num).toThrow();
     });
     expect(counter.num).toBe(4);
     expect(computedFn.mock.calls.length).toBe(4);
@@ -610,7 +610,7 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(6);
   });
   test('base - action with calling computed - 1', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
     @injectable()
     class Counter {
       @state
@@ -675,7 +675,7 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(3);
   });
   test('base - action with calling computed - 2', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
     @injectable()
     class Counter {
       @state
@@ -744,7 +744,7 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(4);
   });
   test('base with multi-state', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
     @injectable()
     class Counter {
       @state
@@ -822,7 +822,7 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(3);
   });
   test('base with multi-state in multi-modules', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
 
     @injectable()
     class Counter0 {
@@ -904,8 +904,8 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(3);
   });
   test('base with multi-computed - 1', () => {
-    const computedFn0 = jest.fn();
-    const computedFn = jest.fn();
+    const computedFn0 = vi.fn();
+    const computedFn = vi.fn();
 
     @injectable()
     class Counter0 {
@@ -997,9 +997,9 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn0.mock.calls.length).toBe(3);
   });
   test('base with multi-computed - 2', () => {
-    const computedFn0 = jest.fn();
-    const computedFn1 = jest.fn();
-    const computedFn = jest.fn();
+    const computedFn0 = vi.fn();
+    const computedFn1 = vi.fn();
+    const computedFn = vi.fn();
     @injectable()
     class Counter0 {
       @state
@@ -1160,7 +1160,7 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn1.mock.calls.length).toBe(5);
   });
   test('base with single-computed in multi-modules', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
 
     @injectable()
     class Counter0 {
@@ -1244,7 +1244,7 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(3);
   });
   test('base mix different computed - 1', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
 
     @injectable()
     class Counter0 {
@@ -1319,7 +1319,7 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(2);
   });
   test('base mix different computed - 2', () => {
-    const computedFn = jest.fn();
+    const computedFn = vi.fn();
 
     @injectable()
     class Counter0 {
@@ -1394,8 +1394,8 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(2);
   });
   test('base mix different computed - 3', () => {
-    const computedFn0 = jest.fn();
-    const computedFn = jest.fn();
+    const computedFn0 = vi.fn();
+    const computedFn = vi.fn();
 
     @injectable()
     class Counter0 {
@@ -1499,7 +1499,7 @@ describe('@computed with automatic dependencies collection', () => {
       null,
       // undefined,
     ]) {
-      const computedFn = jest.fn();
+      const computedFn = vi.fn();
 
       @injectable()
       class Counter {
@@ -1615,7 +1615,7 @@ describe('@computed with automatic dependencies collection', () => {
       null,
       // undefined,
     ]) {
-      const computedFn = jest.fn();
+      const computedFn = vi.fn();
 
       @injectable()
       class Counter {
@@ -1723,7 +1723,7 @@ describe('@computed with automatic dependencies collection', () => {
   test('inheritance', () => {
     @injectable()
     class BaseCounter {
-      computedFn = jest.fn();
+      computedFn = vi.fn();
 
       @state
       count = 0;
@@ -1814,8 +1814,8 @@ describe('@computed with automatic dependencies collection', () => {
     expect(foo.baseCounter.computedFn.mock.calls.length).toBe(2);
   });
   test('untracked', () => {
-    const computedFn0 = jest.fn();
-    const computedFn = jest.fn();
+    const computedFn0 = vi.fn();
+    const computedFn = vi.fn();
 
     @injectable()
     class Counter0 {

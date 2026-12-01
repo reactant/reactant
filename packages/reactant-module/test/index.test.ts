@@ -9,7 +9,7 @@ import {
   inject,
   ModuleRef,
   initStateKey,
-} from '..';
+} from 'reactant-module';
 
 test('base module with @state and @action', () => {
   @injectable()
@@ -136,7 +136,7 @@ test('base module with ModuleRef', () => {
   const todos = container.get(Todos);
   expect(() => {
     todos.add('testing');
-  }).toThrowError();
+  }).toThrow();
   todos.list.push('reading');
   const store = createStore({
     modules,
@@ -170,7 +170,7 @@ test('base module with ModuleRef', () => {
 });
 
 test('module with multiple module injection with same module or others', () => {
-  const computedFn = jest.fn();
+  const computedFn = vi.fn();
   @injectable({
     name: 'foo',
   })
@@ -270,7 +270,7 @@ test('module with multiple module injection with same module or others', () => {
 });
 
 test('Unexpected multi-inject: module with multiple module injection with same module or others', () => {
-  const computedFn = jest.fn();
+  const computedFn = vi.fn();
   @injectable({
     name: 'foo',
   })
@@ -363,10 +363,10 @@ test('check defineProperties error', () => {
     });
   };
   create();
-  jest.spyOn(global.console, 'error');
+  vi.spyOn(global.console, 'error');
 
-  expect(create).toThrowError();
-  expect(console.error).toBeCalledWith(
+  expect(create).toThrow();
+  expect(console.error).toHaveBeenCalledWith(
     "provide: 'options' has unexpected errors."
   );
 });

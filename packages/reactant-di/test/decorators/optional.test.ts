@@ -1,4 +1,4 @@
-import { injectable, createContainer, optional, Optional } from '../..';
+import { injectable, createContainer, optional, Optional } from 'reactant-di';
 
 describe('@optional', () => {
   test('implicit identifier by default', () => {

@@ -1,4 +1,4 @@
-import { injectable, createContainer, inject, optional, multiInject } from '..';
+import { injectable, createContainer, inject, optional, multiInject } from 'reactant-di';
 
 test('decoration for interface', () => {
   interface FooInterface {
@@ -217,5 +217,5 @@ test('Container APIs: got/gotAll', () => {
   expect(() => {
     expect(container.got(FooBar2)).toBeUndefined();
     expect(container.gotAll(FooBar2)).toBeUndefined();
-  }).not.toThrowError();
+  }).not.toThrow();
 });

@@ -12,7 +12,7 @@ import {
   Route,
   MemoryRouter,
 } from 'reactant-web';
-import { act } from '../../../../scripts/jest/act';
+import { act } from '../../../../scripts/vitest/act';
 import {
   ViewModule,
   createApp,
@@ -29,7 +29,7 @@ import {
   autobind,
   subscribe,
   watch,
-} from '../..';
+} from 'reactant';
 
 let container: Element;
 
@@ -166,13 +166,13 @@ describe('base API', () => {
   });
 
   test('ViewModule with state', () => {
-    const renderFn = jest.fn();
-    const sumComputedFn = jest.fn();
-    const sum1ComputedFn = jest.fn();
-    const getPropsFn = jest.fn();
+    const renderFn = vi.fn();
+    const sumComputedFn = vi.fn();
+    const sum1ComputedFn = vi.fn();
+    const getPropsFn = vi.fn();
 
-    const subscribeFn = jest.fn();
-    const watchFn = jest.fn();
+    const subscribeFn = vi.fn();
+    const watchFn = vi.fn();
 
     interface HomeView1Props {
       version?: string;
@@ -405,8 +405,8 @@ describe('base API', () => {
     container = document.createElement('div');
     document.body.appendChild(container);
 
-    const subscribeFn1 = jest.fn();
-    const watchFn1 = jest.fn();
+    const subscribeFn1 = vi.fn();
+    const watchFn1 = vi.fn();
 
     subscribe(app.instance.homeView, subscribeFn1);
     watch(
@@ -415,21 +415,21 @@ describe('base API', () => {
       watchFn1
     );
 
-    expect(subscribeFn).toBeCalledTimes(4);
-    expect(watchFn).toBeCalledTimes(3);
-    expect(subscribeFn1).toBeCalledTimes(0);
-    expect(watchFn1).toBeCalledTimes(0);
+    expect(subscribeFn).toHaveBeenCalledTimes(4);
+    expect(watchFn).toHaveBeenCalledTimes(3);
+    expect(subscribeFn1).toHaveBeenCalledTimes(0);
+    expect(watchFn1).toHaveBeenCalledTimes(0);
     app.instance.homeView.increase(1);
-    expect(subscribeFn).toBeCalledTimes(5);
-    expect(watchFn).toBeCalledTimes(4);
-    expect(subscribeFn1).toBeCalledTimes(1);
-    expect(watchFn1).toBeCalledTimes(1);
+    expect(subscribeFn).toHaveBeenCalledTimes(5);
+    expect(watchFn).toHaveBeenCalledTimes(4);
+    expect(subscribeFn1).toHaveBeenCalledTimes(1);
+    expect(watchFn1).toHaveBeenCalledTimes(1);
     app.destroy();
     app.instance.homeView.increase(1);
-    expect(subscribeFn).toBeCalledTimes(5);
-    expect(watchFn).toBeCalledTimes(4);
-    expect(subscribeFn1).toBeCalledTimes(1);
-    expect(watchFn1).toBeCalledTimes(1);
+    expect(subscribeFn).toHaveBeenCalledTimes(5);
+    expect(watchFn).toHaveBeenCalledTimes(4);
+    expect(subscribeFn1).toHaveBeenCalledTimes(1);
+    expect(watchFn1).toHaveBeenCalledTimes(1);
 
     const app1 = createApp({
       main: HomeView,
@@ -511,7 +511,7 @@ describe('base API', () => {
   });
 
   test('ViewModule dispatch when subclassing', () => {
-    const renderFn = jest.fn();
+    const renderFn = vi.fn();
 
     @injectable()
     class HomeView1 extends ViewModule {
@@ -598,7 +598,7 @@ describe('base API', () => {
     act(() => {
       app.bootstrap(container);
     });
-    const reduxEvent = jest.fn();
+    const reduxEvent = vi.fn();
     app.store!.subscribe(() => {
       reduxEvent();
     });

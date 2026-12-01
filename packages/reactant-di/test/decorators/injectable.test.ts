@@ -1,4 +1,4 @@
-import { injectable, createContainer, inject, Optional } from '../..';
+import { injectable, createContainer, inject, Optional } from 'reactant-di';
 
 describe('@injectable', () => {
   test('no argument', () => {
@@ -156,7 +156,7 @@ describe('@injectable', () => {
           ServiceIdentifiers: new Map(),
           modules: [],
         }).get(Bar);
-      }).toThrowError(/option error/);
+      }).toThrow(/option error/);
     }
   });
 

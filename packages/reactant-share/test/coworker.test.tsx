@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 /* eslint-disable no-promise-executor-return */
 import React from 'react';
 import {
@@ -10,7 +11,7 @@ import {
   optional,
 } from 'reactant';
 import { unmountComponentAtNode, render } from 'reactant-web';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 import {
   createSharedApp,
   delegate,
@@ -22,7 +23,7 @@ import {
   type ICoworkerOptions,
   createCoworker,
   getCoworker,
-} from '..';
+} from 'reactant-share';
 
 let serverContainer: Element;
 let clientContainer: Element;
@@ -55,15 +56,15 @@ describe('base', () => {
     }
   }
 
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
-  let coworkerModuleFn: jest.Mock<any, any>;
-  let coworkerModuleSubscribe: jest.Mock<any, any>;
-  let nonCoworkerModuleSubscribe: jest.Mock<any, any>;
+  let coworkerModuleFn: Mock;
+  let coworkerModuleSubscribe: Mock;
+  let nonCoworkerModuleSubscribe: Mock;
 
   @injectable({
     name: 'counter',
@@ -176,11 +177,11 @@ describe('base', () => {
   test.each([{ type: 'Base' }, { type: 'SharedWorker' }])(
     'coworker - server/client port mode in $type',
     async ({ type }: any) => {
-      onClientFn = jest.fn();
-      subscribeOnClientFn = jest.fn();
-      onServerFn = jest.fn();
-      subscribeOnServerFn = jest.fn();
-      coworkerModuleFn = jest.fn();
+      onClientFn = vi.fn();
+      subscribeOnClientFn = vi.fn();
+      onServerFn = vi.fn();
+      subscribeOnServerFn = vi.fn();
+      coworkerModuleFn = vi.fn();
 
       const transports = mockPairTransports();
       const coworkerTransports = mockPairTransports();
@@ -414,11 +415,11 @@ describe('base', () => {
   );
 
   test('coworker - in base mode ', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
-    coworkerModuleFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
+    coworkerModuleFn = vi.fn();
 
     const transports = mockPairTransports();
     const coworkerTransports = mockPairTransports();
@@ -507,11 +508,11 @@ describe('base', () => {
   });
 
   test('coworker - server/client port mode in SharedTab', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
-    coworkerModuleFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
+    coworkerModuleFn = vi.fn();
 
     const transports = mockPairTransports();
     const transports1 = mockPairTransports();
@@ -696,13 +697,13 @@ describe('base', () => {
   });
 
   test('createCoworker - in base mode ', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
-    coworkerModuleFn = jest.fn();
-    coworkerModuleSubscribe = jest.fn();
-    nonCoworkerModuleSubscribe = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
+    coworkerModuleFn = vi.fn();
+    coworkerModuleSubscribe = vi.fn();
+    nonCoworkerModuleSubscribe = vi.fn();
 
     const transports = mockPairTransports();
     const coworkerTransports = mockPairTransports();
@@ -887,13 +888,13 @@ describe('base', () => {
   });
 
   test('createCoworker for check isolatedModules - in base mode ', async () => {
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
-    coworkerModuleFn = jest.fn();
-    coworkerModuleSubscribe = jest.fn();
-    nonCoworkerModuleSubscribe = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
+    coworkerModuleFn = vi.fn();
+    coworkerModuleSubscribe = vi.fn();
+    nonCoworkerModuleSubscribe = vi.fn();
 
     const transports = mockPairTransports();
     const coworkerTransports = mockPairTransports();

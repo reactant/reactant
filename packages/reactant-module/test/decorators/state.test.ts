@@ -1,4 +1,4 @@
-import { injectable, createContainer, createStore, action, state } from '../..';
+import { injectable, createContainer, createStore, action, state } from 'reactant-module';
 
 describe('@state', () => {
   test('base', () => {

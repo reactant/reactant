@@ -7,7 +7,7 @@ import {
   createStore,
   createState,
   action,
-} from '../..';
+} from 'reactant-module';
 
 test('`dispatch` without action type', () => {
   const type = 'count_increase';
@@ -113,5 +113,5 @@ test('`dispatch` error', () => {
   });
   expect(() => {
     const counter = container.get(Counter);
-  }).toThrowError();
+  }).toThrow();
 });

@@ -1,7 +1,7 @@
 /* eslint-disable no-shadow */
 /* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 
 import {
   ViewModule,
@@ -15,7 +15,7 @@ import {
   subscribe,
 } from 'reactant';
 import { render, unmountComponentAtNode } from 'reactant-web';
-import { Storage, StorageOptions, IStorageOptions } from '..';
+import { Storage, StorageOptions, IStorageOptions } from 'reactant-storage';
 
 class MemoryStorage {
   constructor(public data: Record<string, any> = {}) {}
@@ -43,18 +43,12 @@ class MemoryStorage {
 
 const isProduction = process.env.NODE_ENV === 'production';
 
-const expectStorageValidationError = (callback: () => void) => {
+const expectStorageValidationError = (callback: () => void, message: string) => {
   if (isProduction) {
-    const currentEnv = process.env.NODE_ENV;
-    process.env.NODE_ENV = 'development';
-    try {
-      expect(callback).toThrowErrorMatchingSnapshot();
-    } finally {
-      process.env.NODE_ENV = currentEnv;
-    }
-    return;
+    expect(callback).not.toThrow();
+  } else {
+    expect(callback).toThrow(message);
   }
-  expect(callback).toThrowErrorMatchingSnapshot();
 };
 
 let container: Element;
@@ -230,7 +224,7 @@ describe('base API', () => {
         main: AppView,
         render,
       });
-    });
+    }, "Module 'AppView' is invalid for using 'setStorage', the current module does not have any global state that is decorated with '@state'.");
   });
 
   test('base persistence module with non-string name', async () => {
@@ -268,7 +262,7 @@ describe('base API', () => {
         main: AppView,
         render,
       });
-    });
+    }, "Module 'AppView' is invalid for using 'setStorage', the parameter 'options.name' of the decorator '@injectable(options)' that decorates the 'AppView' module must be specified as a string.");
   });
 
   test('base persistence module without setting name', async () => {
@@ -303,7 +297,7 @@ describe('base API', () => {
         main: AppView,
         render,
       });
-    });
+    }, "Module 'AppView' is invalid for using 'setStorage', the parameter 'options.name' of the decorator '@injectable(options)' that decorates the 'AppView' module must be specified as a string.");
   });
 
   test('base persistence all module without setting name', async () => {
@@ -322,7 +316,7 @@ describe('base API', () => {
       }
     }
 
-    const spy = jest.spyOn(console, 'warn').mockImplementation();
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {});
 
     createApp({
       modules: [
@@ -523,7 +517,7 @@ describe('check with error', () => {
         main: AppView,
         render,
       });
-    });
+    }, "Module 'AppView' is invalid for using 'setStorage', the current module should not customize the state with the key '_persist'.");
   });
 
   test('base persistence with `_persist` module', async () => {
@@ -557,6 +551,6 @@ describe('check with error', () => {
         main: AppView,
         render,
       });
-    });
+    }, "Storage module conflict with the names of other modules, make sure that no module has a name of '_persist'.");
   });
 });

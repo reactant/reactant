@@ -6,15 +6,15 @@ import {
   subscribe,
   watch,
   state,
-} from '../..';
+} from 'reactant-module';
 
 test('subscribe in constructor', () => {
-  const storeSubscribeFn = jest.fn();
-  const subscribeFn = jest.fn();
-  const subscribeFn1 = jest.fn();
-  const subscribeFn2 = jest.fn();
-  const subscribeFn3 = jest.fn();
-  const whenFn = jest.fn();
+  const storeSubscribeFn = vi.fn();
+  const subscribeFn = vi.fn();
+  const subscribeFn1 = vi.fn();
+  const subscribeFn2 = vi.fn();
+  const subscribeFn3 = vi.fn();
+  const whenFn = vi.fn();
 
   @injectable()
   class Foo {
@@ -130,10 +130,10 @@ test('subscribe in constructor', () => {
 });
 
 test('subscribe in non-constructor', () => {
-  const storeSubscribeFn = jest.fn();
-  const subscribeFn = jest.fn();
-  const subscribeFn0 = jest.fn();
-  const whenFn = jest.fn();
+  const storeSubscribeFn = vi.fn();
+  const subscribeFn = vi.fn();
+  const subscribeFn0 = vi.fn();
+  const whenFn = vi.fn();
 
   @injectable()
   class Foo0 {
@@ -249,8 +249,8 @@ test('subscribe in non-constructor', () => {
 });
 
 test('watch multiple values', () => {
-  const watchFn0 = jest.fn();
-  const watchFn1 = jest.fn();
+  const watchFn0 = vi.fn();
+  const watchFn1 = vi.fn();
 
   @injectable()
   class Counter {
@@ -327,7 +327,7 @@ test('watch multiple values', () => {
 
   expect(counter.count0).toBe(0);
   expect(counter.text).toBe('0');
-  const subscribeFn = jest.fn();
+  const subscribeFn = vi.fn();
   store.subscribe(() => {
     subscribeFn();
   });
@@ -365,8 +365,8 @@ test('watch multiple values', () => {
 });
 
 test('watch about define `isEqual`', () => {
-  const watchFn0 = jest.fn();
-  const watchFn1 = jest.fn();
+  const watchFn0 = vi.fn();
+  const watchFn1 = vi.fn();
 
   @injectable()
   class Counter {
@@ -432,7 +432,7 @@ test('watch about define `isEqual`', () => {
 
   expect(counter.count0).toBe(0);
   expect(counter.count1).toBe(0);
-  const subscribeFn = jest.fn();
+  const subscribeFn = vi.fn();
   store.subscribe(() => {
     subscribeFn();
   });

@@ -1,4 +1,4 @@
-import { injectable, createContainer, multiInject } from '../..';
+import { injectable, createContainer, multiInject } from 'reactant-di';
 
 describe('multiInject', () => {
   test('explicit identifier', () => {

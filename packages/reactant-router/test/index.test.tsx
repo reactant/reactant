@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable class-methods-use-this */
 import React, { FC } from 'react';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 
 import {
   unmountComponentAtNode,
@@ -21,13 +21,13 @@ import {
   computed,
   watch,
 } from 'reactant';
-import type { IRouterOptions } from '..';
+import type { IRouterOptions } from 'reactant-router';
 import {
   Router,
   RouterOptions,
   createBrowserHistory,
   createHashHistory,
-} from '..';
+} from 'reactant-router';
 
 let container: Element;
 
@@ -351,7 +351,7 @@ test('`router` module with auto provider with createHashHistory history', () => 
       reduxDevTools: true,
     },
   });
-  const routeFn = jest.fn();
+  const routeFn = vi.fn();
   // eslint-disable-next-line no-unused-expressions
   app.store?.subscribe(() => {
     routeFn(app.store?.getState());
@@ -472,7 +472,7 @@ test('`router` module with auto provider with createBrowserHistory', async () =>
       reduxDevTools: true,
     },
   });
-  const routeFn = jest.fn();
+  const routeFn = vi.fn();
   // eslint-disable-next-line no-unused-expressions
   app.store?.subscribe(() => {
     routeFn(app.store?.getState());
@@ -501,8 +501,8 @@ test('`router` module with auto provider with createBrowserHistory', async () =>
 });
 
 test('`router` module with auto computed', () => {
-  const fn = jest.fn();
-  const computedFn = jest.fn();
+  const fn = vi.fn();
+  const computedFn = vi.fn();
 
   @injectable()
   class Count {

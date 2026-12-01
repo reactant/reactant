@@ -1,7 +1,7 @@
 /* eslint-disable no-shadow */
 /* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 import {
   ViewModule,
   createApp,
@@ -14,7 +14,7 @@ import {
   watch,
 } from 'reactant';
 import { render, unmountComponentAtNode } from 'reactant-web';
-import { ILastActionOptions, LastAction, LastActionOptions } from '..';
+import { ILastActionOptions, LastAction, LastActionOptions } from 'reactant-last-action';
 
 let container: Element;
 
@@ -100,8 +100,8 @@ describe('base API', () => {
   });
 
   test('use LastActionOptions', async () => {
-    const subscribeFn = jest.fn();
-    const watchFn = jest.fn();
+    const subscribeFn = vi.fn();
+    const watchFn = vi.fn();
 
     @injectable({
       name: 'counter',

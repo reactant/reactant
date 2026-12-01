@@ -1,3 +1,4 @@
+import type { Mock } from 'vitest';
 /* eslint-disable no-shadow */
 /* eslint-disable prettier/prettier */
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -15,7 +16,7 @@ import {
   watch,
 } from 'reactant';
 import { unmountComponentAtNode, render } from 'reactant-web';
-import { act } from '../../../scripts/jest/act';
+import { act } from '../../../scripts/vitest/act';
 import {
   createSharedApp,
   delegate,
@@ -24,7 +25,7 @@ import {
   StorageOptions,
   IStorageOptions,
   mockPairTransports,
-} from '..';
+} from 'reactant-share';
 import { MemoryStorage } from './MemoryStorage';
 
 const isProduction = process.env.NODE_ENV === 'production';
@@ -60,11 +61,11 @@ describe('base', () => {
     }
   }
 
-  let onClientFn: jest.Mock<any, any>;
-  let subscribeOnClientFn: jest.Mock<any, any>;
+  let onClientFn: Mock;
+  let subscribeOnClientFn: Mock;
 
-  let onServerFn: jest.Mock<any, any>;
-  let subscribeOnServerFn: jest.Mock<any, any>;
+  let onServerFn: Mock;
+  let subscribeOnServerFn: Mock;
 
   @injectable({
     name: 'counter',
@@ -142,10 +143,10 @@ describe('base', () => {
   test('base server/client port mode with storage', async () => {
     const storage = new MemoryStorage();
 
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -256,10 +257,10 @@ describe('base', () => {
   test('base SPA mode with storage', async () => {
     const storage = new MemoryStorage();
 
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const app = await createSharedApp({
       modules: [
@@ -331,10 +332,10 @@ describe('base', () => {
   test('base server/client port mode with storage for checking error', async () => {
     const storage = new MemoryStorage();
 
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const transports = mockPairTransports();
 
@@ -547,10 +548,10 @@ describe('base', () => {
         '{"count1":"1","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
     });
 
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const app = await createSharedApp({
       modules: [
@@ -662,10 +663,10 @@ describe('base', () => {
         '{"count1":"1","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
     });
 
-    onClientFn = jest.fn();
-    subscribeOnClientFn = jest.fn();
-    onServerFn = jest.fn();
-    subscribeOnServerFn = jest.fn();
+    onClientFn = vi.fn();
+    subscribeOnClientFn = vi.fn();
+    onServerFn = vi.fn();
+    subscribeOnServerFn = vi.fn();
 
     const app = await createSharedApp({
       modules: [

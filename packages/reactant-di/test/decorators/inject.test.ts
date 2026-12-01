@@ -1,4 +1,4 @@
-import { injectable, createContainer, inject, ModuleRef } from '../..';
+import { injectable, createContainer, inject, ModuleRef } from 'reactant-di';
 
 describe('@inject', () => {
   test('implicit identifier', () => {

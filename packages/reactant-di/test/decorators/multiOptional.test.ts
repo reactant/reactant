@@ -1,4 +1,4 @@
-import { injectable, createContainer, multiOptional } from '../..';
+import { injectable, createContainer, multiOptional } from 'reactant-di';
 
 test('@multiOptional for identifier', () => {
   @injectable()
