@@ -9,10 +9,10 @@
   "scripts": {
     "test:prod": "cross-env NODE_ENV=production vitest run",
     "test:dev": "cross-env NODE_ENV=development vitest run",
-    "test": "pnpm test:dev && pnpm test:useES2015",
+    "test": "turbo run //#test:dev //#test:useES2015",
     "test:useDefineForClassFields": "cross-env NODE_ENV=development vitest run --mode define-fields",
     "test:useES2015": "cross-env NODE_ENV=development vitest run --mode es2015",
-    "build": "pnpm --filter \"./packages/*\" -r run build",
+    "build": "turbo run build --filter=\"./packages/*\"",
     "clean": "pnpm --filter \"./packages/*\" exec rimraf dist build",
     "test:generateTestSource:huge": "node scripts/performance/generateTestSourceWithReactant.ts --mode=huge",
     "test:performance:huge": "pnpm test:generateTestSource:huge && pnpm test:run:performance",
@@ -22,9 +22,9 @@
     "test:performance:small": "pnpm test:generateTestSource:small && pnpm test:run:performance",
     "test:run:performance": "node scripts/performance/run.mjs",
     "test:performance": "pnpm test:performance:small && pnpm test:performance:big && pnpm test:performance:huge",
-    "test:treeshaking": "bash ./scripts/test-treeshaking.sh",
-    "test:treeshaking:share": "bash ./scripts/test-treeshaking.sh share",
-    "test:treeshaking:runtime": "bash ./scripts/test-treeshaking.sh runtime",
+    "test:treeshaking": "turbo run verify",
+    "test:treeshaking:share": "turbo run verify --filter=reactant-share-vite-treeshaking",
+    "test:treeshaking:runtime": "turbo run verify --filter=reactant-runtime-vite-treeshaking",
     "build:api": "typedoc --options typedoc.json",
     "commit": "cz",
     "update:version": "changeset version && pnpm install --lockfile-only",
@@ -33,7 +33,11 @@
     "changeset": "changeset",
     "release": "changeset publish",
     "test:watch": "vitest",
-    "typecheck": "tsc -p tsconfig.json && pnpm -r --if-present run typecheck"
+    "typecheck": "turbo run typecheck //#typecheck:core",
+    "build:examples": "turbo run build --filter=\"./examples/*\"",
+    "build:docs": "turbo run build --filter=website",
+    "typecheck:core": "tsc -p tsconfig.json",
+    "check": "turbo run typecheck //#typecheck:core //#test:dev //#test:prod //#test:useDefineForClassFields //#test:useES2015 build verify --concurrency=4"
   },
   "repository": {
     "type": "git",
@@ -92,7 +96,8 @@
     "yargs": "^15.1.0",
     "tsdown": "^0.23.7",
     "@swc/core": "^1.16.22",
-    "@types/yargs": "^15.0.0"
+    "@types/yargs": "^15.0.0",
+    "turbo": "^2.11.13"
   },
   "config": {
     "commitizen": {

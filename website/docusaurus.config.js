@@ -2,8 +2,19 @@
 // @ts-check
 // Note: type annotations allow type checking and IDEs autocompletion
 
+const { cpSync, rmSync } = require('node:fs');
+const path = require('node:path');
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+
+// TypeDoc writes Markdown alongside the guides. Build from a copy so that a
+// production check or a Turbo cache hit never rewrites the tracked sources.
+const docsPath = process.env.NODE_ENV === 'production' ? '.cache/docs' : 'docs';
+if (docsPath !== 'docs') {
+  const destination = path.join(__dirname, docsPath);
+  rmSync(destination, { recursive: true, force: true });
+  cpSync(path.join(__dirname, 'docs'), destination, { recursive: true });
+}
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -37,10 +48,10 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
+          path: docsPath,
           sidebarPath: require.resolve('./sidebars.js'),
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl: 'https://github.com/unadlib/reactant/tree/master/website/',
+          editUrl: ({ docPath }) =>
+            `https://github.com/unadlib/reactant/tree/master/website/docs/${docPath}`,
           remarkPlugins: [
             [require('@docusaurus/remark-plugin-npm2yarn'), { sync: true }],
           ],
@@ -64,6 +75,7 @@ const config = {
     [
       'docusaurus-plugin-typedoc',
       {
+        docsRoot: docsPath,
         readme: 'none',
         sidebar: {
           categoryLabel: 'Base',
@@ -83,6 +95,7 @@ const config = {
     [
       'docusaurus-plugin-typedoc',
       {
+        docsRoot: docsPath,
         readme: 'none',
         sidebar: {
           categoryLabel: 'Dependency Injection',
@@ -108,6 +121,7 @@ const config = {
     [
       'docusaurus-plugin-typedoc',
       {
+        docsRoot: docsPath,
         readme: 'none',
         sidebar: {
           categoryLabel: 'Module Model',
@@ -138,6 +152,7 @@ const config = {
     [
       'docusaurus-plugin-typedoc',
       {
+        docsRoot: docsPath,
         readme: 'none',
         sidebar: {
           categoryLabel: 'Shared App',
@@ -160,6 +175,7 @@ const config = {
     [
       'docusaurus-plugin-typedoc',
       {
+        docsRoot: docsPath,
         readme: 'none',
         sidebar: {
           categoryLabel: 'Router',
@@ -175,6 +191,7 @@ const config = {
     [
       'docusaurus-plugin-typedoc',
       {
+        docsRoot: docsPath,
         readme: 'none',
         sidebar: {
           categoryLabel: 'Storage',

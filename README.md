@@ -156,3 +156,8 @@ for native class-field semantics and `pnpm test:watch` while editing.
 with TypeScript 7. `pnpm build` creates the package bundles with tsdown and
 emits declarations with the same compiler. The TypeDoc generators use private
 JavaScript compiler dependencies for their plugin APIs.
+
+`pnpm build:examples` builds every Vite example and its workspace
+dependencies. To run one locally, use `pnpm exec turbo dev --filter=ts-counter`.
+`pnpm test:treeshaking` checks the production consumer bundles.
+`pnpm check` runs the workspace checks and builds through Turborepo.

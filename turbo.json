@@ -1,0 +1,109 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "globalDependencies": [
+    "tsconfig*.json",
+    ".pnpmfile.cjs"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsdown.config.mjs",
+        "$TURBO_ROOT$/examples/vite.config.mjs",
+        "$TURBO_ROOT$/globals.d.ts"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "website#build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/*/src/**"
+      ],
+      "outputs": [
+        "build/**"
+      ]
+    },
+    "verify": {
+      "dependsOn": [
+        "build"
+      ]
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/globals.d.ts"
+      ]
+    },
+    "//#typecheck:core": {
+      "inputs": [
+        "package.json",
+        "packages/*/package.json",
+        "packages/*/src/**",
+        "packages/*/test/**",
+        "scripts/vitest/**",
+        "vitest.config.mts",
+        "globals.d.ts",
+        "scripts/performance/**"
+      ]
+    },
+    "//#test:dev": {
+      "inputs": [
+        "package.json",
+        "packages/*/package.json",
+        "packages/*/src/**",
+        "packages/*/test/**",
+        "scripts/vitest/**",
+        "vitest.config.mts",
+        "globals.d.ts"
+      ]
+    },
+    "//#test:prod": {
+      "inputs": [
+        "package.json",
+        "packages/*/package.json",
+        "packages/*/src/**",
+        "packages/*/test/**",
+        "scripts/vitest/**",
+        "vitest.config.mts",
+        "globals.d.ts"
+      ]
+    },
+    "//#test:useDefineForClassFields": {
+      "inputs": [
+        "package.json",
+        "packages/*/package.json",
+        "packages/*/src/**",
+        "packages/*/test/**",
+        "scripts/vitest/**",
+        "vitest.config.mts",
+        "globals.d.ts"
+      ]
+    },
+    "//#test:useES2015": {
+      "inputs": [
+        "package.json",
+        "packages/*/package.json",
+        "packages/*/src/**",
+        "packages/*/test/**",
+        "scripts/vitest/**",
+        "vitest.config.mts",
+        "globals.d.ts"
+      ]
+    },
+    "dev": {
+      "dependsOn": [
+        "^build"
+      ],
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

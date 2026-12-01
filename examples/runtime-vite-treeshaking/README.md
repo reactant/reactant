@@ -25,17 +25,7 @@ chunks across multiple entry points.
 From the repository root:
 
 ```bash
-pnpm --filter reactant... build
-pnpm --filter reactant-di... build
-pnpm --filter reactant-last-action... build
-pnpm --filter reactant-model... build
-pnpm --filter reactant-module... build
-pnpm --filter reactant-redux... build
-pnpm --filter reactant-web... build
-pnpm --filter reactant-router-dom... build
-pnpm --filter reactant-router... build
-pnpm --filter reactant-storage... build
-pnpm --filter reactant-ssr... build
+pnpm test:treeshaking:runtime
 ```
 
 Then inside this example:
