@@ -8,7 +8,7 @@ import { Router, PortDetector } from 'reactant-share';
 import type { ClientTransport, ServerTransport } from 'reactant-share';
 import { TodoListView } from './todoList.view';
 import { CounterView } from './counter.view';
-import style from './style.css';
+import style from './style.module.css';
 
 const Link: FunctionComponent<React.PropsWithChildren<{ active: boolean; onClick: () => any }>> = ({
   active,
@@ -71,7 +71,7 @@ export class AppView extends ViewModule {
   }
 
   load() {
-    import(/* webpackChunkName: "lazyModule" */ './lazyModule').then(
+    import('./lazyModule').then(
       ({ fn }) => {
         fn();
       }
@@ -123,7 +123,7 @@ export class AppView extends ViewModule {
           <Route exact path="/">
             <h2
               style={{ color: type === 'Server' ? 'red' : 'green' }}
-              className={style.use().locals.button}
+              className={style.button}
             >
               {`This app is a ${type}`}
             </h2>

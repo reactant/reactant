@@ -17,7 +17,6 @@ createSharedApp({
   share: {
     name: 'BaseWorkerApp',
     type: 'Base',
-    workerURL: 'worker.bundle.js',
   },
 }).then((app) => {
   console.log(app, '====');

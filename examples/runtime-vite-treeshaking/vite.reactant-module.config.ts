@@ -1,4 +1,4 @@
-import { createTreeshakingConfig } from './vite.base';
+import { createTreeshakingConfig } from './vite.base.ts';
 
 export default createTreeshakingConfig(
   './src/reactant-module.ts',

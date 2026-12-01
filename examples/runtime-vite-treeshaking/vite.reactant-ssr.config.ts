@@ -1,7 +1,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeConfig } from 'vite';
-import { createTreeshakingConfig } from './vite.base';
+import { createTreeshakingConfig } from './vite.base.ts';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 

@@ -2,22 +2,19 @@
   "name": "reactant-share-base-coworker",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
-    "start": "webpack-dev-server",
-    "typecheck": "tsc -p tsconfig.json"
+    "start": "vite --config ../vite.config.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "vite --config ../vite.config.mjs",
+    "build": "vite build --config ../vite.config.mjs",
+    "preview": "vite preview --config ../vite.config.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "devDependencies": {
-    "copy-webpack-plugin": "^11.0.0",
-    "node-polyfill-webpack-plugin": "^2.0.1",
-    "ts-loader": "^9.4.1",
     "typescript": "7.0.2",
-    "webpack": "^5.74.0",
-    "webpack-cli": "^4.10.0",
-    "webpack-dev-server": "^4.11.1"
+    "vite": "^8.4.0"
   },
   "dependencies": {
     "localforage": "^1.10.0",
@@ -27,5 +24,6 @@
     "reactant-web": "workspace:*",
     "react-dom": "^18.3.1"
   },
-  "private": true
+  "private": true,
+  "type": "module"
 }

@@ -8,12 +8,13 @@ We recommend using the reactant-cli to quickly create a brand new Reactant proje
 
 ## Using reactant-cli
 
-```bash npm2yarn
-npx reactant-cli init my-app # default use TypeScript
-# use `npx reactant-cli init my-app --language javascript` for creating a Javascript project.
+```bash
+pnpm dlx reactant-cli init my-app
 cd my-app
-npm run start
+pnpm start
 ```
+
+The CLI uses TypeScript by default. Pass `--language javascript` to create a JavaScript project. Both starters use Vite and include the decorator configuration for Reactant.
 
 ## Customize the creation of an Reactant project
 

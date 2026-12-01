@@ -1,4 +1,4 @@
-/* eslint-disable no-new */
+import { worker } from './start-worker';
 import { render } from 'reactant-web';
 import {
   createSharedApp,
@@ -11,14 +11,6 @@ import {
 import type { IStorageOptions, IRouterOptions } from 'reactant-share';
 import localForage from 'localforage';
 import { AppView } from './app.view';
-
-const a = () => {
-  new SharedWorker(
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    new URL(/* webpackChunkName: "worker" */ './worker.ts', import.meta.url)
-  );
-};
 
 createSharedApp({
   modules: [
@@ -44,9 +36,7 @@ createSharedApp({
     name: 'SharedWorkerApp',
     port: 'client',
     type: 'SharedWorker',
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    worker: global.__worker__,
+    worker,
     forcedSyncClient: false,
     portName:
       globalThis.location.pathname === '/index.html' ? 'other' : 'default',

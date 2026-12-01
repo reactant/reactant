@@ -9,7 +9,7 @@ A command line interface for Reactant
 * Create a Reactant project:
 
 ```bash
-npx reactant-cli init my-app
+pnpm dlx reactant-cli init my-app
 ```
 
 * Generate a service file:

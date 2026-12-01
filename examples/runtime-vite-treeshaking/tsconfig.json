@@ -5,7 +5,8 @@
       "node",
       "react",
       "vite/client"
-    ]
+    ],
+    "allowImportingTsExtensions": true
   },
   "include": [
     "src",

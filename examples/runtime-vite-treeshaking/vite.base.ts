@@ -15,7 +15,7 @@ export const createTreeshakingConfig = (entryFile: string, outDir: string) =>
         entry: path.resolve(rootDir, entryFile),
         formats: ['es'],
       },
-      rollupOptions: {
+      rolldownOptions: {
         output: {
           entryFileNames: 'index.js',
           chunkFileNames: 'chunks/[name].js',

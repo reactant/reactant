@@ -8,15 +8,7 @@ Code-splitting is important for many large projects, and Reactant supports dynam
 
 ## Configuration
 
-Reactant supports dynamic module imports, make sure you set:
-
-- `comments: true` in `.babalrc` (this is the default).
-- `chunkFilename: '[name].bundle.js'` in your webpack config.
-
-If you are using Typescript, also make sure:
-
-- `removeComments: false` under compilerOptions in `tsconfig.json`(this is the default).
-- `module: "esnext"` in `tsconfig.json`.
+Reactant loads dynamic modules with the standard `import()` expression. Vite generates a separate chunk for the dynamically imported module during the production build.
 
 ## Usage
 
@@ -63,9 +55,7 @@ class AppView extends ViewModule {
   }
 
   loadCounter = async () => {
-    const { CounterService } = await import(
-      /* webpackChunkName: "Counter.service" */ './Counter.service'
-    );
+    const { CounterService } = await import('./Counter.service');
     await load(this, [{ provide: 'counter', useClass: CounterService }]);
   };
 

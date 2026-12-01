@@ -7,11 +7,13 @@
     "build": "vite build",
     "verify": "node ./verify-bundle.mjs",
     "test": "pnpm build && pnpm verify",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "dev": "vite",
+    "preview": "vite preview"
   },
   "devDependencies": {
     "typescript": "7.0.2",
-    "vite": "^6.2.0"
+    "vite": "^8.4.0"
   },
   "dependencies": {
     "reactant-share": "workspace:*"

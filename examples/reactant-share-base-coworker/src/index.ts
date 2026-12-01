@@ -39,8 +39,7 @@ createSharedApp({
       provide: CoworkerOptions,
       useValue: {
         useModules: [ProxyCounter],
-        // @ts-ignore
-        worker: new Worker(new URL('./coworker.ts', import.meta.url)),
+        worker: new Worker(new URL('./coworker.ts', import.meta.url), { type: 'module' }),
         isCoworker: false,
       } as ICoworkerOptions,
     },
@@ -53,8 +52,7 @@ createSharedApp({
       provide: CounterWorkerOptions,
       useValue: {
         useModules: ['NewProxyCounter'],
-        // @ts-ignore
-        worker: new Worker(new URL('./counter-coworker.ts', import.meta.url)),
+        worker: new Worker(new URL('./counter-coworker.ts', import.meta.url), { type: 'module' }),
         isCoworker: false,
       } as ICoworkerOptions,
     },

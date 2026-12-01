@@ -1,7 +1,10 @@
 /* eslint-disable no-console */
 import { Command } from 'commander';
 import chalk from 'chalk';
-import { generateProject } from 'installation';
+import path from 'path';
+import fs from 'fs-extra';
+import spawn from 'cross-spawn';
+import { checkAppName, isSafeToCreateProjectIn } from 'installation';
 import { PackageJson } from './index';
 
 export const supportLanguageMap = {
@@ -87,23 +90,40 @@ export const createInitCommand = (
           );
           process.exit(1);
         }
-        generateProject({
-          name: projectName,
-          verbose,
-          type,
-          language: supportLanguageMap[language],
-          useNpm,
-          usePnp,
-          appType: chalk.cyan(appType),
-          checkAppNames: [
-            'react',
-            'react-dom',
-            'reactant',
-            'reactant-web',
-            'reactant-native',
-          ],
-          templatePackageName: 'reactant-template',
+        const root = path.resolve(projectName);
+        const name = path.basename(root);
+        const template = path.resolve(
+          path.dirname(require.resolve('reactant-template/package.json')),
+          'templates', type, supportLanguageMap[language]
+        );
+        const manifest = fs.readJsonSync(path.join(template, 'template.json'));
+        checkAppName(name, [...Object.keys(manifest.dependencies), 'reactant-cli', 'reactant-native']);
+        fs.ensureDirSync(root);
+        if (!isSafeToCreateProjectIn(root, name)) {
+          process.exitCode = 1;
+          return;
+        }
+
+        fs.copySync(path.join(template, 'template'), root, {
+          overwrite: false,
+          filter: (file) => path.basename(file) !== 'gitignore',
         });
+        fs.appendFileSync(path.join(root, '.gitignore'), fs.readFileSync(path.join(template, 'template/gitignore')));
+        fs.writeJsonSync(path.join(root, 'package.json'), {
+          name, version: '0.0.1', private: true, ...manifest,
+        }, { spaces: 2 });
+
+        const manager = useNpm ? 'npm' : usePnp ? 'yarn' : 'pnpm';
+        const args = ['install'];
+        if (manager === 'yarn') args.push('--enable-pnp');
+        if (verbose) args.push(manager === 'pnpm' ? '--reporter=append-only' : '--verbose');
+        const result = spawn.sync(manager, args, { cwd: root, stdio: 'inherit' });
+        if (result.error) throw result.error;
+        if (result.status !== 0) {
+          process.exitCode = result.status ?? 1;
+          return;
+        }
+        console.log(`Created ${name}. Run ${manager} start in ${root} to start Vite.`);
       }
     );
 };

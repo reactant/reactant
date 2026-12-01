@@ -4,17 +4,15 @@ sidebar_position: 1
 
 # Reactant CLI
 
-We recommend that you use `npx` to create Reactant projects.
-
-```bash
-npx reactant-cli
-```
-
 ## Create a Reactant project
 
 ```bash
-npx reactant-cli init my-app
+pnpm dlx reactant-cli init my-app
+cd my-app
+pnpm start
 ```
+
+The CLI installs dependencies with pnpm by default. The generated project includes Vite for development and production builds and Vitest for tests. Run `pnpm build` or `pnpm test` from the project directory.
 
 * Use `-l <language>`or `--language <language>` for specifying a language, support `js`, `ts`, `javascript`, and `typescript`, the default is `typescript`.
 
@@ -27,17 +25,17 @@ npx reactant-cli init my-app
 ### Generate a service file
 
 ```bash
-npx reactant-cli generate service FooBar
+pnpm dlx reactant-cli generate service FooBar
 # or alias
-npx reactant-cli g s FooBar
+pnpm dlx reactant-cli g s FooBar
 ```
 
 ### Generate a view file
 
 ```bash
-npx reactant-cli generate view FooBarView
+pnpm dlx reactant-cli generate view FooBarView
 # or alias
-npx reactant-cli g v FooBarView
+pnpm dlx reactant-cli g v FooBarView
 ```
 
 ---

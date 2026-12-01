@@ -39,8 +39,7 @@ createSharedApp({
         useModules: [ProxyCounter],
         enablePatchesChecker: true,
         ignoreSyncStateKeys: ['count1'],
-        // @ts-ignore
-        worker: new SharedWorker(new URL('./coworker.ts', import.meta.url)),
+        worker: new SharedWorker(new URL('./coworker.ts', import.meta.url), { type: 'module' }),
       } as ICoworkerOptions,
     },
   ],
@@ -50,7 +49,7 @@ createSharedApp({
     name: 'SharedWorkerApp',
     port: 'client',
     type: 'SharedWorker',
-    workerURL: 'worker.bundle.js',
+    worker: typeof SharedWorker === 'undefined' ? undefined : new SharedWorker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
     forcedSyncClient: false,
     portName:
       globalThis.location.pathname === '/index.html' ? 'other' : 'default',

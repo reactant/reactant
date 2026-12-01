@@ -66,7 +66,7 @@ If you are upgrading an existing codebase, see the [reactant-share Migration Gui
 You can use `reactant-cli` to quickly create a `reactant-share` project.
 
 ```bash
-npx reactant-cli init shared-app-demo -t shared-worker
+pnpm dlx reactant-cli init shared-app-demo -t shared-worker
 # support type: shared-tab & shared-worker
 ```
 

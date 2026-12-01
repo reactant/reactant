@@ -18,7 +18,7 @@ createSharedApp({
     name: 'SharedWorkerApp',
     port: 'client',
     type: 'SharedWorker',
-    workerURL: 'worker.bundle.js',
+    worker: typeof SharedWorker === 'undefined' ? undefined : new SharedWorker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
     portName:
       globalThis.location.pathname === '/index.html' ? 'other' : 'default',
   },

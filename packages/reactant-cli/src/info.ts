@@ -23,7 +23,7 @@ export const createInfoCommand = (
         .run(
           {
             System: ['OS', 'CPU'],
-            Binaries: ['Node', 'npm', 'Yarn'],
+            Binaries: ['Node', 'npm', 'pnpm', 'Yarn'],
             Browsers: [
               'Chrome',
               'Edge',

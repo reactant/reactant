@@ -16,7 +16,6 @@ createSharedApp({
   share: {
     name: 'SharedWorkerApp',
     type: 'Base',
-    workerURL: 'worker.bundle.js',
     enablePatchesFilter: true,
   },
 }).then((app) => {
