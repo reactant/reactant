@@ -26,7 +26,7 @@
     "test:treeshaking:share": "bash ./scripts/test-treeshaking.sh share",
     "test:treeshaking:runtime": "bash ./scripts/test-treeshaking.sh runtime",
     "build:api": "pnpm clean && ts-node scripts/typedoc.ts",
-    "commit": "pnpm git-cz",
+    "commit": "cz",
     "update:version": "lerna version --amend --no-git-tag-version",
     "publish": "lerna exec --no-private --no-bail -- npm publish",
     "publish:docs": "pnpm clean && cd website && GIT_USER=unadlib USE_SSH=true pnpm run deploy",
@@ -63,7 +63,7 @@
     "@typescript-eslint/eslint-plugin": "^5.56.0",
     "@typescript-eslint/parser": "^5.56.0",
     "chalk": "^3.0.0",
-    "commitizen": "^4.3.0",
+    "commitizen": "^4.3.2",
     "cross-env": "^7.0.3",
     "eslint": "^8.34.0",
     "eslint-config-airbnb": "^19.0.4",
@@ -95,11 +95,12 @@
     "reactant": "workspace:*",
     "reactant-web": "workspace:*",
     "react-redux": "^8.1.3",
-    "redux": "^4.1.0"
+    "redux": "^4.1.0",
+    "cz-conventional-changelog": "^3.3.0"
   },
   "config": {
     "commitizen": {
-      "path": "cz-conventional-changelog"
+      "path": "./node_modules/cz-conventional-changelog"
     }
   }
 }

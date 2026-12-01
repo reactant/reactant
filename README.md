@@ -134,3 +134,10 @@ You can visit [reactant.js.org](https://reactant.js.org/) for more documentation
 ## License
 
 Reactant is [MIT licensed](https://github.com/unadlib/reactant/blob/master/LICENSE).
+
+## Contributing
+
+Use Node.js 22.18+ (22.x) or 24.11+ and the pnpm version pinned in
+`package.json`. Install the workspace with `pnpm install --frozen-lockfile`.
+Stage the files for one change and run `pnpm commit` to compose a Conventional
+Commit with Commitizen.
