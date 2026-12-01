@@ -8,7 +8,7 @@
   "types": "dist/index.d.ts",
   "sideEffects": false,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"
   },
   "keywords": [
     "Reactant",
@@ -35,5 +35,10 @@
     "path-to-regexp": "^1.8.0",
     "react-router": "^5.3.1",
     "react-router-dom": "^5.3.1"
-  }
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.ts"
+  ]
 }

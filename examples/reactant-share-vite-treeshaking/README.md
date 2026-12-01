@@ -18,7 +18,7 @@ published package.
 ```bash
 cd /path/to/reactant
 pnpm install
-pnpm build -p packages/reactant-share
+pnpm --filter reactant-share... build
 
 cd examples/reactant-share-vite-treeshaking
 pnpm install

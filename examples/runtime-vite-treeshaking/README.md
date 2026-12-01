@@ -25,17 +25,17 @@ chunks across multiple entry points.
 From the repository root:
 
 ```bash
-pnpm build -p packages/reactant
-pnpm build -p packages/reactant-di
-pnpm build -p packages/reactant-last-action
-pnpm build -p packages/reactant-model
-pnpm build -p packages/reactant-module
-pnpm build -p packages/reactant-redux
-pnpm build -p packages/reactant-web
-pnpm build -p packages/reactant-router-dom
-pnpm build -p packages/reactant-router
-pnpm build -p packages/reactant-storage
-pnpm build -p packages/reactant-ssr
+pnpm --filter reactant... build
+pnpm --filter reactant-di... build
+pnpm --filter reactant-last-action... build
+pnpm --filter reactant-model... build
+pnpm --filter reactant-module... build
+pnpm --filter reactant-redux... build
+pnpm --filter reactant-web... build
+pnpm --filter reactant-router-dom... build
+pnpm --filter reactant-router... build
+pnpm --filter reactant-storage... build
+pnpm --filter reactant-ssr... build
 ```
 
 Then inside this example:

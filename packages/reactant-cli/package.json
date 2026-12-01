@@ -9,9 +9,6 @@
     "reactant-cli": "./dist/index.cjs.js",
     "reactant": "./dist/index.cjs.js"
   },
-  "build": [
-    "cjs"
-  ],
   "homepage": "https://reactant.js.org/",
   "repository": {
     "type": "git",
@@ -31,5 +28,13 @@
     "envinfo": "^7.7.3",
     "fs-extra": "8.1.0",
     "installation": "^0.2.18"
-  }
+  },
+  "scripts": {
+    "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "templates"
+  ]
 }

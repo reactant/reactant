@@ -17,7 +17,7 @@
     "directory": "packages/reactant-module"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"
   },
   "keywords": [
     "Reactant",
@@ -35,5 +35,10 @@
   },
   "devDependencies": {
     "react": "^18.3.1"
-  }
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.ts"
+  ]
 }

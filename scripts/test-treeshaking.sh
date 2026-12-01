@@ -1,56 +1,18 @@
 #!/usr/bin/env bash
-
 set -euo pipefail
+cd "$(dirname "$0")/.."
 
-ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-
-run_example() {
-  local example_path="$1"
-  pnpm --dir "$example_path" test
+run_probe() {
+  pnpm --filter "$1^..." run build
+  pnpm --filter "$1" test
 }
-
-run_share_example() {
-  pnpm build -p packages/reactant-share
-  run_example examples/reactant-share-vite-treeshaking
-}
-
-run_runtime_example() {
-  local packages=(
-    packages/reactant
-    packages/reactant-di
-    packages/reactant-last-action
-    packages/reactant-model
-    packages/reactant-module
-    packages/reactant-redux
-    packages/reactant-router
-    packages/reactant-router-dom
-    packages/reactant-ssr
-    packages/reactant-storage
-    packages/reactant-web
-  )
-
-  for package_path in "${packages[@]}"; do
-    pnpm build -p "$package_path"
-  done
-
-  run_example examples/runtime-vite-treeshaking
-}
-
-cd "$ROOT_DIR"
 
 case "${1:-all}" in
-  share)
-    run_share_example
-    ;;
-  runtime)
-    run_runtime_example
-    ;;
+  share) run_probe reactant-share-vite-treeshaking ;;
+  runtime) run_probe reactant-runtime-vite-treeshaking ;;
   all)
-    run_share_example
-    run_runtime_example
+    run_probe reactant-share-vite-treeshaking
+    run_probe reactant-runtime-vite-treeshaking
     ;;
-  *)
-    echo "Usage: $0 [share|runtime|all]" >&2
-    exit 1
-    ;;
+  *) echo "Usage: $0 [share|runtime|all]" >&2; exit 1 ;;
 esac

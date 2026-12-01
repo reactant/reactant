@@ -11,7 +11,7 @@
     "entryPoint": "src/index.ts"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"
   },
   "keywords": [
     "Reactant",
@@ -34,5 +34,10 @@
   "devDependencies": {
     "mutative": "^2.0.2",
     "reactant-module": "workspace:^"
-  }
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.ts"
+  ]
 }

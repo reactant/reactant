@@ -9,4 +9,4 @@ export * from './watch';
 export * from './load';
 export * from './applyMiddleware';
 export * from './getRef';
-export { untracked, Signal, signal } from './signal';
+export { untracked, type Signal, signal } from './signal';

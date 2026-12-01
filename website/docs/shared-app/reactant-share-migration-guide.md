@@ -199,7 +199,7 @@ This repo includes a minimal reproduction and verification example:
 From the repository root:
 
 ```bash
-pnpm build -p packages/reactant-share
+pnpm --filter reactant-share... build
 cd examples/reactant-share-vite-treeshaking
 pnpm install
 pnpm build

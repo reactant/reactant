@@ -11,7 +11,7 @@
     "entryPoint": "src/index.ts"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"
   },
   "keywords": [
     "Reactant",
@@ -35,7 +35,8 @@
   "dependencies": {
     "connected-react-router": "^6.9.3",
     "history": "^4.10.1",
-    "react-router": "^5.3.1"
+    "react-router": "^5.3.1",
+    "@types/history": "^4.7.11"
   },
   "devDependencies": {
     "react": "^18.3.1",
@@ -43,5 +44,10 @@
     "reactant-module": "workspace:^",
     "redux": "^4.1.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "files": [
+    "dist",
+    "src",
+    "index.ts"
+  ]
 }

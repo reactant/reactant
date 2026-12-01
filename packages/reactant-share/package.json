@@ -25,7 +25,7 @@
     "directory": "packages/reactant-share"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"
   },
   "keywords": [
     "Reactant",
@@ -48,10 +48,17 @@
     "reactant-router": "workspace:^",
     "reactant-storage": "workspace:^",
     "history": "^4.10.1",
-    "redux": "^4.1.0"
+    "redux": "^4.1.0",
+    "@types/history": "^4.7.11"
   },
   "devDependencies": {
     "react": "^18.3.1",
     "reactant-web": "workspace:^"
-  }
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.ts",
+    "workflow.jpg"
+  ]
 }

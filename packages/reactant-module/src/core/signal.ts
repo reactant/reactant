@@ -284,6 +284,6 @@ export {
   signal,
   computed,
   untracked,
-  ExternalComputed as Computed,
-  ExternalSignal as Signal,
+  type ExternalComputed as Computed,
+  type ExternalSignal as Signal,
 };

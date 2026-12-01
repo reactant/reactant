@@ -15,7 +15,7 @@
   },
   "homepage": "https://reactant.js.org/",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"
   },
   "repository": {
     "type": "git",
@@ -47,5 +47,10 @@
     "next": "^12.1.0",
     "react": "^18.3.1",
     "reactant-web": "workspace:^"
-  }
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.ts"
+  ]
 }

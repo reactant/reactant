@@ -2,11 +2,6 @@
   "name": "reactant-template",
   "version": "0.150.0",
   "description": "A templates collection for Reactant",
-  "main": "index.js",
-  "build": [],
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
   "keywords": [
     "Reactant"
   ],
@@ -19,5 +14,8 @@
   "authors": [
     "Michael Lin <unadlib@gmail.com> (https://github.com/unadlib)"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "files": [
+    "templates"
+  ]
 }

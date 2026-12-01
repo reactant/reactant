@@ -11,7 +11,7 @@
     "entryPoint": "src/index.ts"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"
   },
   "keywords": [
     "Reactant",
@@ -31,5 +31,10 @@
   "dependencies": {
     "inversify": "^5.1.1",
     "reflect-metadata": "^0.1.13"
-  }
+  },
+  "files": [
+    "dist",
+    "src",
+    "index.ts"
+  ]
 }

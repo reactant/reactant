@@ -12,7 +12,7 @@ import { ReducersMapObject } from 'redux';
 import {
   LastActionOptions,
   ILastActionData,
-  ILastActionOptions,
+  type ILastActionOptions,
   ILastActionState,
 } from './options';
 
