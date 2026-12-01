@@ -6,12 +6,11 @@ ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 run_example() {
   local example_path="$1"
-  yarn --cwd "$example_path" install --non-interactive
-  yarn --cwd "$example_path" test
+  pnpm --dir "$example_path" test
 }
 
 run_share_example() {
-  yarn build -p packages/reactant-share
+  pnpm build -p packages/reactant-share
   run_example examples/reactant-share-vite-treeshaking
 }
 
@@ -31,7 +30,7 @@ run_runtime_example() {
   )
 
   for package_path in "${packages[@]}"; do
-    yarn build -p "$package_path"
+    pnpm build -p "$package_path"
   done
 
   run_example examples/runtime-vite-treeshaking

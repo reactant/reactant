@@ -135,7 +135,7 @@ npm install react-redux@^8.1.3
 or
 
 ```bash
-yarn add react-redux@^8.1.3
+pnpm add react-redux@^8.1.3
 ```
 
 ### 4. Runtime packages now expose preserved-module ESM
@@ -323,7 +323,7 @@ This repository now includes verification examples:
 From the repository root:
 
 ```bash
-yarn test:treeshaking
+pnpm test:treeshaking
 ```
 
 ## Recommended validation after upgrading
@@ -331,9 +331,9 @@ yarn test:treeshaking
 At minimum, run:
 
 ```bash
-yarn test
-yarn build
-yarn test:treeshaking
+pnpm test
+pnpm build
+pnpm test:treeshaking
 ```
 
 If you maintain a Vite application, also verify the bundle directly with your own production config.

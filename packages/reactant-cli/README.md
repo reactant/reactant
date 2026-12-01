@@ -39,7 +39,7 @@ npm install -g reactant-cli
 or you can install `reactant-cli` to your project.
 
 ```bash
-yarn add -D reactant-cli
+pnpm add -D reactant-cli
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

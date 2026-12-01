@@ -21,6 +21,9 @@
     "webpack-dev-server": "^4.11.1"
   },
   "dependencies": {
-    "react": "^18.3.1"
+    "react": "^18.3.1",
+    "reactant-web": "workspace:*",
+    "reactant": "workspace:*",
+    "react-dom": "^18.3.1"
   }
 }

@@ -9,7 +9,7 @@ A module model for Reactant
 ```bash
 npm install reactant-module
 # or
-yarn add reactant-module
+pnpm add reactant-module
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

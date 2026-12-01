@@ -28,7 +28,7 @@
     "react-dom": "^16.14.0 || ^17 || ^18"
   },
   "dependencies": {
-    "reactant-router-dom": "^0.150.0"
+    "reactant-router-dom": "workspace:^"
   },
   "devDependencies": {
     "react-dom": "^18.3.1"

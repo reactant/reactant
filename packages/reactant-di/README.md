@@ -9,7 +9,7 @@ A dependency injection lib for Reactant
 ```bash
 npm install reactant-di
 # or
-yarn add reactant-di
+pnpm add reactant-di
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

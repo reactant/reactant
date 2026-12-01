@@ -199,11 +199,11 @@ This repo includes a minimal reproduction and verification example:
 From the repository root:
 
 ```bash
-yarn build -p packages/reactant-share
+pnpm build -p packages/reactant-share
 cd examples/reactant-share-vite-treeshaking
-yarn install
-yarn build
-yarn verify
+pnpm install
+pnpm build
+pnpm verify
 ```
 
 The example imports only `useLock` from `reactant-share` and checks that the generated Vite bundle does not contain unrelated shared-app runtime markers.

@@ -17,11 +17,11 @@ published package.
 
 ```bash
 cd /path/to/reactant
-yarn install
-yarn build -p packages/reactant-share
+pnpm install
+pnpm build -p packages/reactant-share
 
 cd examples/reactant-share-vite-treeshaking
-yarn install
-yarn build
-yarn verify
+pnpm install
+pnpm build
+pnpm verify
 ```

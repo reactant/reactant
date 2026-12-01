@@ -9,7 +9,7 @@ A Reactant plugin for staging last action
 ```bash
 npm install reactant-last-action
 # or
-yarn add reactant-last-action
+pnpm add reactant-last-action
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

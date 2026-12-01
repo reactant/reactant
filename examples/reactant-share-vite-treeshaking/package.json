@@ -6,10 +6,13 @@
   "scripts": {
     "build": "vite build",
     "verify": "node ./verify-bundle.mjs",
-    "test": "yarn build && yarn verify"
+    "test": "pnpm build && pnpm verify"
   },
   "devDependencies": {
     "typescript": "~5.7.2",
     "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "reactant-share": "workspace:*"
   }
 }

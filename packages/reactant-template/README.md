@@ -9,7 +9,7 @@ A templates collection for Reactant
 ```bash
 npm install -D reactant-template
 # or
-yarn add -D reactant-template
+pnpm add -D reactant-template
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

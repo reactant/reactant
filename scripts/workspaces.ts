@@ -22,8 +22,7 @@ export type Handler = (
 ) => Promise<void>;
 
 export const handleWorkspaces = async (handler: Handler) => {
-  const { workspaces }: Package = fs.readJSONSync(path.resolve('package.json'));
-  for (const pattern of workspaces) {
+  for (const pattern of ['packages/*']) {
     const packageParentDir = path.resolve(globParent(pattern));
     const packageChildDirs = fs.readdirSync(packageParentDir);
     for (const packageChildDir of packageChildDirs) {

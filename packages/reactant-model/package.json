@@ -33,6 +33,6 @@
   },
   "devDependencies": {
     "mutative": "^2.0.2",
-    "reactant-module": "^0.150.0"
+    "reactant-module": "workspace:^"
   }
 }

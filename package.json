@@ -1,37 +1,36 @@
 {
+  "name": "reactant-monorepo",
+  "packageManager": "pnpm@10.34.5",
   "private": true,
-  "workspaces": [
-    "packages/*"
-  ],
   "engines": {
-    "node": ">=18"
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
   "description": "A framework for building React web applications",
   "scripts": {
     "test:prod": "cross-env NODE_ENV=production jest --config ./scripts/jest/prod.config.json",
     "test:dev": "cross-env NODE_ENV=development jest --config ./scripts/jest/dev.config.json",
-    "test": "yarn test:dev && yarn test:useES2015",
+    "test": "pnpm test:dev && pnpm test:useES2015",
     "test:useDefineForClassFields": "cross-env NODE_ENV=development jest --config ./scripts/jest/useDefineForClassFields.config.json",
     "test:useES2015": "cross-env NODE_ENV=development jest --config ./scripts/jest/useES2015.config.json",
     "build": "cross-env NODE_ENV=production ts-node scripts/build.ts",
     "clean": "lerna exec rimraf ./dist ./build",
     "test:generateTestSource:huge": "ts-node scripts/performance/generateTestSourceWithReactant.ts --mode=huge",
-    "test:performance:huge": "yarn test:generateTestSource:huge && yarn test:run:performance",
+    "test:performance:huge": "pnpm test:generateTestSource:huge && pnpm test:run:performance",
     "test:generateTestSource:big": "ts-node scripts/performance/generateTestSourceWithReactant.ts --mode=big",
-    "test:performance:big": "yarn test:generateTestSource:big && yarn test:run:performance",
+    "test:performance:big": "pnpm test:generateTestSource:big && pnpm test:run:performance",
     "test:generateTestSource:small": "ts-node scripts/performance/generateTestSourceWithReactant.ts --mode=small",
-    "test:performance:small": "yarn test:generateTestSource:small && yarn test:run:performance",
+    "test:performance:small": "pnpm test:generateTestSource:small && pnpm test:run:performance",
     "test:run:performance": "ts-node packages/reactant/test/performance.tsx",
-    "test:performance": "yarn test:performance:small && yarn test:performance:big && yarn test:performance:huge",
+    "test:performance": "pnpm test:performance:small && pnpm test:performance:big && pnpm test:performance:huge",
     "test:treeshaking": "bash ./scripts/test-treeshaking.sh",
     "test:treeshaking:share": "bash ./scripts/test-treeshaking.sh share",
     "test:treeshaking:runtime": "bash ./scripts/test-treeshaking.sh runtime",
-    "build:api": "yarn clean && ts-node scripts/typedoc.ts",
-    "commit": "yarn git-cz",
+    "build:api": "pnpm clean && ts-node scripts/typedoc.ts",
+    "commit": "pnpm git-cz",
     "update:version": "lerna version --amend --no-git-tag-version",
     "publish": "lerna exec --no-private --no-bail -- npm publish",
-    "publish:docs": "yarn clean && cd website && GIT_USER=unadlib USE_SSH=true yarn run deploy",
-    "start:docs": "cd website && yarn run start"
+    "publish:docs": "pnpm clean && cd website && GIT_USER=unadlib USE_SSH=true pnpm run deploy",
+    "start:docs": "cd website && pnpm run start"
   },
   "repository": {
     "type": "git",
@@ -90,11 +89,13 @@
     "typedoc": "^0.27.5",
     "typedoc-plugin-markdown": "^4.3.3",
     "typescript": "^5.8.3",
-    "yargs": "^15.1.0"
-  },
-  "resolutions": {
-    "@types/react": "^18.3.1",
-    "@types/react-dom": "^18.3.1"
+    "yargs": "^15.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "reactant": "workspace:*",
+    "reactant-web": "workspace:*",
+    "react-redux": "^8.1.3",
+    "redux": "^4.1.0"
   },
   "config": {
     "commitizen": {

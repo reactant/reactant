@@ -50,7 +50,7 @@ It can architect a variety of large React projects. Reactant advocates a lightwe
 ```bash
 npx reactant-cli init my-app
 cd my-app
-yarn start
+pnpm start
 ```
 
 ## Example

@@ -22,6 +22,10 @@
   },
   "dependencies": {
     "localforage": "^1.10.0",
-    "react": "^18.3.1"
+    "react": "^18.3.1",
+    "reactant-web": "workspace:*",
+    "reactant-share": "workspace:*",
+    "reactant": "workspace:*",
+    "react-dom": "^18.3.1"
   }
 }

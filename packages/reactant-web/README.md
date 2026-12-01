@@ -9,7 +9,7 @@ A Web application with react-dom for Reactant
 ```bash
 npm install reactant-web
 # or
-yarn add reactant-web
+pnpm add reactant-web
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

@@ -39,11 +39,11 @@
   },
   "dependencies": {
     "react-redux": "^8.1.3",
-    "reactant-module": "^0.150.0"
+    "reactant-module": "workspace:^"
   },
   "devDependencies": {
     "react": "^18.3.1",
-    "reactant-storage": "^0.150.0",
-    "reactant-web": "^0.150.0"
+    "reactant-storage": "workspace:^",
+    "reactant-web": "workspace:^"
   }
 }

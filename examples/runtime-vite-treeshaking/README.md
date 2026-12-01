@@ -25,45 +25,45 @@ chunks across multiple entry points.
 From the repository root:
 
 ```bash
-yarn build -p packages/reactant
-yarn build -p packages/reactant-di
-yarn build -p packages/reactant-last-action
-yarn build -p packages/reactant-model
-yarn build -p packages/reactant-module
-yarn build -p packages/reactant-redux
-yarn build -p packages/reactant-web
-yarn build -p packages/reactant-router-dom
-yarn build -p packages/reactant-router
-yarn build -p packages/reactant-storage
-yarn build -p packages/reactant-ssr
+pnpm build -p packages/reactant
+pnpm build -p packages/reactant-di
+pnpm build -p packages/reactant-last-action
+pnpm build -p packages/reactant-model
+pnpm build -p packages/reactant-module
+pnpm build -p packages/reactant-redux
+pnpm build -p packages/reactant-web
+pnpm build -p packages/reactant-router-dom
+pnpm build -p packages/reactant-router
+pnpm build -p packages/reactant-storage
+pnpm build -p packages/reactant-ssr
 ```
 
 Then inside this example:
 
 ```bash
-yarn install
-yarn build:reactant-di
-yarn verify:reactant-di
-yarn build:reactant-module
-yarn verify:reactant-module
-yarn build:reactant-last-action
-yarn verify:reactant-last-action
-yarn build:reactant
-yarn verify:reactant
-yarn build:reactant-redux
-yarn verify:reactant-redux
-yarn build:reactant-model
-yarn verify:reactant-model
-yarn build:reactant-web
-yarn verify:reactant-web
-yarn build:reactant-storage
-yarn verify:reactant-storage
-yarn build:reactant-router
-yarn verify:reactant-router
-yarn build:reactant-router-dom
-yarn verify:reactant-router-dom
-yarn build:reactant-ssr
-yarn verify:reactant-ssr
+pnpm install
+pnpm build:reactant-di
+pnpm verify:reactant-di
+pnpm build:reactant-module
+pnpm verify:reactant-module
+pnpm build:reactant-last-action
+pnpm verify:reactant-last-action
+pnpm build:reactant
+pnpm verify:reactant
+pnpm build:reactant-redux
+pnpm verify:reactant-redux
+pnpm build:reactant-model
+pnpm verify:reactant-model
+pnpm build:reactant-web
+pnpm verify:reactant-web
+pnpm build:reactant-storage
+pnpm verify:reactant-storage
+pnpm build:reactant-router
+pnpm verify:reactant-router
+pnpm build:reactant-router-dom
+pnpm verify:reactant-router-dom
+pnpm build:reactant-ssr
+pnpm verify:reactant-ssr
 ```
 
 Not covered in this Vite example:

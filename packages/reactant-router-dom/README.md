@@ -9,7 +9,7 @@ A react router dom for Reactant
 ```bash
 npm install reactant-router-dom
 # or
-yarn add reactant-router-dom
+pnpm add reactant-router-dom
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

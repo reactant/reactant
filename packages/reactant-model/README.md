@@ -9,7 +9,7 @@ A model lib for Reactant
 ```bash
 npm install reactant-model
 # or
-yarn add reactant-model
+pnpm add reactant-model
 ```
 
 ## Example

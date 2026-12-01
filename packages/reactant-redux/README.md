@@ -9,7 +9,7 @@ A redux lib for Reactant
 ```bash
 npm install reactant-redux
 # or
-yarn add reactant-redux
+pnpm add reactant-redux
 ```
 
 ## Example

@@ -9,7 +9,7 @@ A mobile application with react-native for Reactant
 ```bash
 npm install reactant-native
 # or
-yarn add reactant-native
+pnpm add reactant-native
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

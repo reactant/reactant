@@ -29,11 +29,11 @@
   "license": "MIT",
   "dependencies": {
     "mutative": "^2.0.2",
-    "reactant-di": "^0.150.0",
-    "redux": "^4.1.0"
+    "reactant-di": "workspace:^",
+    "redux": "^4.1.0",
+    "redux-devtools-extension": "^2.13.8"
   },
   "devDependencies": {
-    "react": "^18.3.1",
-    "redux-devtools-extension": "^2.13.8"
+    "react": "^18.3.1"
   }
 }

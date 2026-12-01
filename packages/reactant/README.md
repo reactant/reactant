@@ -9,7 +9,7 @@ A framework for building React applications
 ```bash
 npx reactant-cli init my-app
 cd my-app
-yarn start
+pnpm start
 ```
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.

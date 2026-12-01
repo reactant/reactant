@@ -20,7 +20,7 @@ If you are upgrading from older umbrella imports, see the [reactant-share Migrat
 ```bash
 npm install reactant-share
 # or
-yarn add reactant-share
+pnpm add reactant-share
 ```
 
 Here is the counter example, it uses `reactant-share` ShareWorker mode:

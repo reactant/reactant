@@ -1,9 +1,9 @@
 ## Start Up
 
-Make sure the root directory is running `yarn install && yarn build`.
+Make sure the root directory is running `pnpm install && pnpm build`.
 
 ```bash
 cd examples/ts-bookstore
-yarn
-yarn start
+pnpm
+pnpm start
 ```
