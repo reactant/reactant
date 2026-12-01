@@ -9,7 +9,11 @@ import {
   Coworker,
   CoworkerOptions,
 } from 'reactant-share';
-import type { IStorageOptions, IRouterOptions, ICoworkerOptions } from 'reactant-share';
+import type {
+  IStorageOptions,
+  IRouterOptions,
+  ICoworkerOptions,
+} from 'reactant-share';
 import localForage from 'localforage';
 import { AppView } from './app.view';
 import { ProxyCounter } from './proxyCounter';
@@ -39,7 +43,9 @@ createSharedApp({
         useModules: [ProxyCounter],
         enablePatchesChecker: true,
         ignoreSyncStateKeys: ['count1'],
-        worker: new SharedWorker(new URL('./coworker.ts', import.meta.url), { type: 'module' }),
+        worker: new SharedWorker(new URL('./coworker.ts', import.meta.url), {
+          type: 'module',
+        }),
       } as ICoworkerOptions,
     },
   ],
@@ -49,7 +55,12 @@ createSharedApp({
     name: 'SharedWorkerApp',
     port: 'client',
     type: 'SharedWorker',
-    worker: typeof SharedWorker === 'undefined' ? undefined : new SharedWorker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
+    worker:
+      typeof SharedWorker === 'undefined'
+        ? undefined
+        : new SharedWorker(new URL('./worker.ts', import.meta.url), {
+            type: 'module',
+          }),
     forcedSyncClient: false,
     portName:
       globalThis.location.pathname === '/index.html' ? 'other' : 'default',

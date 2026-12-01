@@ -37,8 +37,8 @@ And then add babel config in `babel.config.js`:
 module.exports = {
   presets: ['module:metro-react-native-babel-preset'],
   plugins: [
-    ['@babel/plugin-proposal-decorators', {legacy: true}],
-    ['@babel/plugin-proposal-class-properties', {loose: true}],
+    ['@babel/plugin-proposal-decorators', { legacy: true }],
+    ['@babel/plugin-proposal-class-properties', { loose: true }],
   ],
 };
 ```
@@ -60,7 +60,7 @@ import {
   state,
 } from 'reactant';
 import { render } from 'reactant-native';
-import { View, Text, Button} from 'react-native';
+import { View, Text, Button } from 'react-native';
 import { name as appName } from './app.json';
 
 @injectable()

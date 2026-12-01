@@ -10,7 +10,11 @@ import {
   CoworkerOptions,
   createCoworker,
 } from 'reactant-share';
-import type { IStorageOptions, IRouterOptions, ICoworkerOptions } from 'reactant-share';
+import type {
+  IStorageOptions,
+  IRouterOptions,
+  ICoworkerOptions,
+} from 'reactant-share';
 import localForage from 'localforage';
 import { AppView } from './app.view';
 import { ProxyCounter } from './proxyCounter';
@@ -39,7 +43,9 @@ createSharedApp({
       provide: CoworkerOptions,
       useValue: {
         useModules: [ProxyCounter],
-        worker: new Worker(new URL('./coworker.ts', import.meta.url), { type: 'module' }),
+        worker: new Worker(new URL('./coworker.ts', import.meta.url), {
+          type: 'module',
+        }),
         isCoworker: false,
       } as ICoworkerOptions,
     },
@@ -52,7 +58,9 @@ createSharedApp({
       provide: CounterWorkerOptions,
       useValue: {
         useModules: ['NewProxyCounter'],
-        worker: new Worker(new URL('./counter-coworker.ts', import.meta.url), { type: 'module' }),
+        worker: new Worker(new URL('./counter-coworker.ts', import.meta.url), {
+          type: 'module',
+        }),
         isCoworker: false,
       } as ICoworkerOptions,
     },

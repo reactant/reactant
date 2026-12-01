@@ -1,7 +1,3 @@
-/* eslint-disable @typescript-eslint/ban-ts-ignore */
-/* eslint-disable no-bitwise */
-/* eslint-disable prettier/prettier */
-/* eslint-disable no-unused-expressions */
 import { writeFileSync } from 'fs';
 import yargs from 'yargs';
 
@@ -13,26 +9,28 @@ const {
   computedTime = (50000 / classAmount) | 0, // 1000 -> Run out of memory
   allCheckedState = true,
 } = argv.mode
-  ? ({
-      small: {
-        classAmount: 100,
-        oneClassReducerAmount: 20,
-        computedTime: 1000,
-        allCheckedState: true,
-      },
-      big: {
-        classAmount: 200,
-        oneClassReducerAmount: 30,
-        computedTime: 1000,
-        allCheckedState: true,
-      },
-      huge: {
-        classAmount: 300,
-        oneClassReducerAmount: 100,
-        computedTime: 1000,
-        allCheckedState: true,
-      },
-    } as any)[argv.mode]
+  ? (
+      {
+        small: {
+          classAmount: 100,
+          oneClassReducerAmount: 20,
+          computedTime: 1000,
+          allCheckedState: true,
+        },
+        big: {
+          classAmount: 200,
+          oneClassReducerAmount: 30,
+          computedTime: 1000,
+          allCheckedState: true,
+        },
+        huge: {
+          classAmount: 300,
+          oneClassReducerAmount: 100,
+          computedTime: 1000,
+          allCheckedState: true,
+        },
+      } as any
+    )[argv.mode]
   : argv;
 
 // const checkedState = allCheckedState ? '' : '(this as any)[storeKey].getState()';
@@ -122,8 +120,8 @@ const service${i} = new Service${i}(service${i - 1});
 const app = {};
 class App extends ViewModule {
   constructor(public service${classAmount - 1}: Service${
-  classAmount - 1
-}, public service0: Service0) {
+    classAmount - 1
+  }, public service0: Service0) {
     super();
   }
 

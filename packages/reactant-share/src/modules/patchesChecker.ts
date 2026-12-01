@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable no-console */
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   PluginModule,
   ReactantAction,
@@ -36,10 +33,10 @@ export class PatchesChecker extends PluginModule {
     }
   }
 
-  middleware: Middleware = (store) => (next) => (_action: ReactantAction) => {
+  middleware: Middleware = () => (next) => (_action: ReactantAction) => {
     const { _patches, type, method } = _action;
     let hasIsolatedState: boolean;
-    _patches?.forEach(({ path, op, value }, index) => {
+    _patches?.forEach(({ path }, index) => {
       const _hasIsolatedState = this.portDetector.hasIsolatedState(
         `${path[0]}`
       );

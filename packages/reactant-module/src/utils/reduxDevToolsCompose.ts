@@ -21,7 +21,7 @@ export const getComposeEnhancers = (
           ...reduxDevToolsOptions,
         })
       : compose;
-  } catch (e) {
+  } catch {
     return compose;
   }
 };

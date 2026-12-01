@@ -111,7 +111,10 @@ describe('@inject', () => {
 
     @injectable()
     class Bar {
-      constructor(public foo: Foo, @inject('Foo1') public foo1: Foo) {}
+      constructor(
+        public foo: Foo,
+        @inject('Foo1') public foo1: Foo
+      ) {}
 
       public get test() {
         return this.foo.test;
@@ -155,7 +158,6 @@ describe('@inject', () => {
       constructor(public moduleRef: ModuleRef) {}
 
       get bar() {
-        // eslint-disable-next-line no-use-before-define
         return this.moduleRef.get(Bar);
       }
     }
@@ -295,7 +297,10 @@ describe('@inject', () => {
 
     @injectable()
     class Bar {
-      constructor(public foo0: Foo0, public foo: Foo) {}
+      constructor(
+        public foo0: Foo0,
+        public foo: Foo
+      ) {}
     }
 
     @injectable()

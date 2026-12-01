@@ -26,7 +26,7 @@ import { stateKey } from '../constants';
 export function state(
   target: object,
   key: string | symbol,
-  descriptor?: PropertyDescriptor<any>
+  _descriptor?: PropertyDescriptor<any>
 ) {
   const service: Service = target;
   if (__DEV__ && typeof key !== 'string') {

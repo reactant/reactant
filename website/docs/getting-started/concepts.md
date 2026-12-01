@@ -124,7 +124,7 @@ import {
 } from 'reactant-storage';
 
 @injectable({
-  name: 'bar'
+  name: 'bar',
 })
 class HomeView extends ViewModule {
   constructor(public storage: Storage) {

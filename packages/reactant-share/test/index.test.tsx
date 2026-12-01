@@ -1,5 +1,5 @@
 import type { Mock } from 'vitest';
-/* eslint-disable no-promise-executor-return */
+
 import React from 'react';
 import {
   injectable,

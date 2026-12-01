@@ -1,5 +1,4 @@
-/* eslint-disable no-shadow */
-import React, { FC } from 'react';
+import React from 'react';
 import { unmountComponentAtNode, render } from 'reactant-web';
 import { act } from '../../../scripts/vitest/act';
 import {
@@ -80,6 +79,7 @@ describe('useConnector', () => {
         expectedRenderCallList.map((item) => [item])
       );
     }
+    unsubscribe?.();
   });
   test('selector for primitive and null value', () => {
     const renderFn = vi.fn();

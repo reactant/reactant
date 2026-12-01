@@ -1,12 +1,4 @@
 {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "[javascript]": {
-      "editor.defaultFormatter": "esbenp.prettier-vscode"
-    },
-    "cSpell.words": [
-      "inversify",
-      "middlewares",
-      "persistor",
-      "unsubscriptions"
-    ]
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "cSpell.words": ["inversify", "middlewares", "persistor", "unsubscriptions"]
 }

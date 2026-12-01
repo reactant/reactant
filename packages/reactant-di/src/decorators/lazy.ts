@@ -67,8 +67,8 @@ export const getLazyDecorator =
       } else {
         console.warn(`
           Disable cache and the property ${key.toString()} in class "${
-          this.constructor.name
-        }" instance failed to set value.
+            this.constructor.name
+          }" instance failed to set value.
         `);
       }
     }

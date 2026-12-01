@@ -1,5 +1,4 @@
-/* eslint-disable consistent-return */
-import { containerKey, identifierKey, Service, watch } from 'reactant';
+import { containerKey, identifierKey, Service } from 'reactant';
 import { proxyClientActionName, proxyExecutorKey } from './constants';
 import type { ProxyExec, ProxyExecutor } from './interfaces';
 import { PortDetector } from './modules/portDetector';

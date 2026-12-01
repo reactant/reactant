@@ -9,12 +9,8 @@
       "@docusaurus/theme-classic"
     ],
     "paths": {
-      "@site/*": [
-        "./*"
-      ]
+      "@site/*": ["./*"]
     }
   },
-  "include": [
-    "src"
-  ]
+  "include": ["src"]
 }

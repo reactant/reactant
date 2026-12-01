@@ -1,5 +1,3 @@
-/* eslint-disable react/function-component-definition */
-/* eslint-disable react/jsx-one-expression-per-line */
 import React, { FunctionComponent, PropsWithChildren } from 'react';
 import { unmountComponentAtNode, render } from 'reactant-web';
 import { AppProps } from 'next/app';

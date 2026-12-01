@@ -1,4 +1,10 @@
-import { injectable, createContainer, createStore, action, state } from 'reactant-module';
+import {
+  injectable,
+  createContainer,
+  createStore,
+  action,
+  state,
+} from 'reactant-module';
 
 describe('@state', () => {
   test('base', () => {
@@ -27,7 +33,7 @@ describe('@state', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -96,7 +102,7 @@ describe('@state', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {},
+      load: (..._args: any[]) => {},
       dynamicModules: new Map(),
       pluginHooks: {
         middleware: [],

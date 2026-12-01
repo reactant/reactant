@@ -45,7 +45,7 @@ test('getRef for base module', () => {
   @injectable()
   class Foo {
     constructor(public moduleRef: ModuleRef) {
-      const foolist = this.moduleRef.get(Todos).list;
+      void this.moduleRef.get(Todos).list;
     }
   }
 
@@ -100,7 +100,7 @@ test('getRef for base module', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),

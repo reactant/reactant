@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable consistent-return */
 import { containerKey, actionIdentifier } from 'reactant';
 import type { Container } from 'reactant';
 import { LastAction } from 'reactant-last-action';

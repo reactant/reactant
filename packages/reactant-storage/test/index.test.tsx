@@ -1,5 +1,3 @@
-/* eslint-disable no-shadow */
-/* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
 import { act } from '../../../scripts/vitest/act';
 
@@ -43,7 +41,10 @@ class MemoryStorage {
 
 const isProduction = process.env.NODE_ENV === 'production';
 
-const expectStorageValidationError = (callback: () => void, message: string) => {
+const expectStorageValidationError = (
+  callback: () => void,
+  message: string
+) => {
   if (isProduction) {
     expect(callback).not.toThrow();
   } else {
@@ -136,7 +137,10 @@ describe('base API', () => {
 
     @injectable()
     class AppView extends ViewModule {
-      constructor(public bar: Bar, public dashboardView: DashboardView) {
+      constructor(
+        public bar: Bar,
+        public dashboardView: DashboardView
+      ) {
         super();
       }
 
@@ -413,7 +417,10 @@ describe('base API', () => {
 
     @injectable()
     class AppView extends ViewModule {
-      constructor(public bar: Bar, public dashboardView: DashboardView) {
+      constructor(
+        public bar: Bar,
+        public dashboardView: DashboardView
+      ) {
         super();
       }
 

@@ -8,8 +8,8 @@ Reactant provides a plugin for persistence: `reactant-storage`.
 
 ## API
 
-* [Storage](../api/reactant-storage/classes/Storage.md)
-* [IStorageOptions](../api/reactant-storage/interfaces/IStorageOptions.md)
+- [Storage](../api/reactant-storage/classes/Storage.md)
+- [IStorageOptions](../api/reactant-storage/interfaces/IStorageOptions.md)
 
 ## Installation
 

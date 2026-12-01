@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "vite --config ../vite.config.mjs",
     "build": "vite build --config ../vite.config.mjs",
-    "lint": "eslint .",
     "preview": "vite preview --config ../vite.config.mjs",
     "typecheck": "tsc -p tsconfig.json",
     "start": "vite --config ../vite.config.mjs"
@@ -18,15 +17,9 @@
     "reactant": "workspace:*"
   },
   "devDependencies": {
-    "@eslint/js": "^9.21.0",
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
-    "eslint": "^9.21.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.19",
-    "globals": "^15.15.0",
     "typescript": "7.0.2",
-    "typescript-eslint": "^8.24.1",
     "vite": "^8.4.0"
   }
 }

@@ -1,9 +1,3 @@
-/* eslint-disable no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable no-console */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable no-param-reassign */
 import {
   injectable,
   applyPatches,
@@ -124,12 +118,12 @@ export class Coworker extends PluginModule {
 
     if (this.isCoworker && this.enablePatchesChecker) {
       // stricter checks to prevent cross-module state updates.
-      this.middleware = (store) => (next) => (_action: ReactantAction) => {
+      this.middleware = () => (next) => (_action: ReactantAction) => {
         const { _patches, type, method } = _action;
         // skip check for storage module change any state
         if (type === storageModuleName) return next(_action);
         let hasCoworkerState: boolean | undefined;
-        _patches?.forEach(({ path, op, value }, index) => {
+        _patches?.forEach(({ path }, index) => {
           const _hasCoworkerState = this.proxyModuleKeys.includes(`${path[0]}`);
           // ignore first patch
           if (!index) {
@@ -467,8 +461,8 @@ export class Coworker extends PluginModule {
         if (this.portDetector.isolatedModules.includes(module)) {
           throw new Error(`
             The module "${serviceIdentifier.toString()}" is isolated, and cannot be used as a proxy module in '${
-            this.name
-          }' coworker.
+              this.name
+            }' coworker.
           `);
         }
         if (__DEV__ && module[coworkerKey]) {

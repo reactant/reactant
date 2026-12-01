@@ -5,7 +5,11 @@ const { code } = await transformFile('packages/reactant/test/performance.tsx', {
   jsc: {
     parser: { syntax: 'typescript', tsx: true, decorators: true },
     target: 'es2021',
-    transform: { legacyDecorator: true, decoratorMetadata: true, useDefineForClassFields: false },
+    transform: {
+      legacyDecorator: true,
+      decoratorMetadata: true,
+      useDefineForClassFields: false,
+    },
   },
   module: { type: 'commonjs' },
 });

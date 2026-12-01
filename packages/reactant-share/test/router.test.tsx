@@ -1,9 +1,5 @@
 import type { Mock } from 'vitest';
-/* eslint-disable no-shadow */
-/* eslint-disable react/require-default-props */
-/* eslint-disable react/function-component-definition */
-/* eslint-disable no-promise-executor-return */
-/* eslint-disable jsx-a11y/anchor-is-valid */
+
 import React, { FunctionComponent, PropsWithChildren } from 'react';
 import {
   injectable,
@@ -73,11 +69,13 @@ describe('base', () => {
   let onServerFn: Mock;
   let subscribeOnServerFn: Mock;
 
-  const Link: FunctionComponent<PropsWithChildren<{
-    active: boolean;
-    onClick: () => any;
-    id?: string;
-  }>> = ({ active, children, onClick, id }) => {
+  const Link: FunctionComponent<
+    PropsWithChildren<{
+      active: boolean;
+      onClick: () => any;
+      id?: string;
+    }>
+  > = ({ active, children, onClick, id }) => {
     return (
       <div
         onClick={onClick}
@@ -144,7 +142,10 @@ describe('base', () => {
     name: 'appView',
   })
   class AppView extends ViewModule {
-    constructor(public counterView: CounterView, public router: Router) {
+    constructor(
+      public counterView: CounterView,
+      public router: Router
+    ) {
       super();
     }
 
@@ -314,7 +315,6 @@ describe('base', () => {
     const MockRouterHistory = {
       provide: 'MockRouterHistory',
       useFactory: (router: Router) => {
-        // eslint-disable-next-line prefer-destructuring
         const history: History = (router as any).history;
         const { listen } = history;
         history.listen = (callback) => {
@@ -686,11 +686,13 @@ describe('SharedWorker', () => {
   let onServerFn: Mock;
   let subscribeOnServerFn: Mock;
 
-  const Link: FunctionComponent<PropsWithChildren<{
-    active: boolean;
-    onClick: () => any;
-    id?: string;
-  }>> = ({ active, children, onClick, id }) => {
+  const Link: FunctionComponent<
+    PropsWithChildren<{
+      active: boolean;
+      onClick: () => any;
+      id?: string;
+    }>
+  > = ({ active, children, onClick, id }) => {
     return (
       <div
         onClick={onClick}
@@ -755,7 +757,10 @@ describe('SharedWorker', () => {
     name: 'appView',
   })
   class AppView extends ViewModule {
-    constructor(public counterView: CounterView, public router: Router) {
+    constructor(
+      public counterView: CounterView,
+      public router: Router
+    ) {
       super();
     }
 
@@ -922,11 +927,13 @@ describe('Worker', () => {
   let onServerFn: Mock;
   let subscribeOnServerFn: Mock;
 
-  const Link: FunctionComponent<PropsWithChildren<{
-    active: boolean;
-    onClick: () => any;
-    id?: string;
-  }>> = ({ active, children, onClick, id }) => {
+  const Link: FunctionComponent<
+    PropsWithChildren<{
+      active: boolean;
+      onClick: () => any;
+      id?: string;
+    }>
+  > = ({ active, children, onClick, id }) => {
     return (
       <div
         onClick={onClick}
@@ -991,7 +998,10 @@ describe('Worker', () => {
     name: 'appView',
   })
   class AppView extends ViewModule {
-    constructor(public counterView: CounterView, public router: Router) {
+    constructor(
+      public counterView: CounterView,
+      public router: Router
+    ) {
       super();
     }
 
@@ -1451,11 +1461,13 @@ describe('base with storage and router', () => {
   let onServerFn: Mock;
   let subscribeOnServerFn: Mock;
 
-  const Link: FunctionComponent<PropsWithChildren<{
-    active: boolean;
-    onClick: () => any;
-    id?: string;
-  }>> = ({ active, children, onClick, id }) => {
+  const Link: FunctionComponent<
+    PropsWithChildren<{
+      active: boolean;
+      onClick: () => any;
+      id?: string;
+    }>
+  > = ({ active, children, onClick, id }) => {
     return (
       <div
         onClick={onClick}
@@ -1548,7 +1560,10 @@ describe('base with storage and router', () => {
     name: 'appView',
   })
   class AppView extends ViewModule {
-    constructor(public counterView: CounterView, public router: Router) {
+    constructor(
+      public counterView: CounterView,
+      public router: Router
+    ) {
       super();
     }
 
@@ -1982,11 +1997,13 @@ describe('SharedWorker - createMemoryHistory', () => {
   let onServerFn: Mock;
   let subscribeOnServerFn: Mock;
 
-  const Link: FunctionComponent<PropsWithChildren<{
-    active: boolean;
-    onClick: () => any;
-    id?: string;
-  }>> = ({ active, children, onClick, id }) => {
+  const Link: FunctionComponent<
+    PropsWithChildren<{
+      active: boolean;
+      onClick: () => any;
+      id?: string;
+    }>
+  > = ({ active, children, onClick, id }) => {
     return (
       <div
         onClick={onClick}
@@ -2051,7 +2068,10 @@ describe('SharedWorker - createMemoryHistory', () => {
     name: 'appView',
   })
   class AppView extends ViewModule {
-    constructor(public counterView: CounterView, public router: Router) {
+    constructor(
+      public counterView: CounterView,
+      public router: Router
+    ) {
       super();
     }
 
@@ -2217,11 +2237,13 @@ describe('Worker - createMemoryHistory', () => {
   let onServerFn: Mock;
   let subscribeOnServerFn: Mock;
 
-  const Link: FunctionComponent<PropsWithChildren<{
-    active: boolean;
-    onClick: () => any;
-    id?: string;
-  }>> = ({ active, children, onClick, id }) => {
+  const Link: FunctionComponent<
+    PropsWithChildren<{
+      active: boolean;
+      onClick: () => any;
+      id?: string;
+    }>
+  > = ({ active, children, onClick, id }) => {
     return (
       <div
         onClick={onClick}
@@ -2286,7 +2308,10 @@ describe('Worker - createMemoryHistory', () => {
     name: 'appView',
   })
   class AppView extends ViewModule {
-    constructor(public counterView: CounterView, public router: Router) {
+    constructor(
+      public counterView: CounterView,
+      public router: Router
+    ) {
       super();
     }
 

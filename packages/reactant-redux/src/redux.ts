@@ -17,7 +17,7 @@ type Actions<T extends Record<string, (...args: any[]) => any>> = {
 
 export const redux = <
   S extends Record<string, any>,
-  A extends Record<string, (...args: any[]) => (dispatch: Dispatch) => void>
+  A extends Record<string, (...args: any[]) => (dispatch: Dispatch) => void>,
 >(
   scheme: Scheme<S, A>
 ): Actions<A> & Service<State<S>> & State<S> => {

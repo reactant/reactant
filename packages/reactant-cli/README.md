@@ -6,13 +6,13 @@ A command line interface for Reactant
 
 ## Usage
 
-* Create a Reactant project:
+- Create a Reactant project:
 
 ```bash
 pnpm dlx reactant-cli init my-app
 ```
 
-* Generate a service file:
+- Generate a service file:
 
 ```bash
 npx reactant-cli generate service Foo
@@ -20,7 +20,7 @@ npx reactant-cli generate service Foo
 npx reactant-cli g s FooBarView
 ```
 
-* Generate a view file:
+- Generate a view file:
 
 ```bash
 npx reactant-cli generate view FooBarView

@@ -1,6 +1,3 @@
-/* eslint-disable import/no-unresolved */
-/* eslint-disable global-require */
-/* eslint-disable @typescript-eslint/no-var-requires */
 import React from 'react';
 import clsx from 'clsx';
 import styles from './styles.module.css';

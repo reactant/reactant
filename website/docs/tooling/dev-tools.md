@@ -6,8 +6,8 @@ sidebar_position: 2
 
 ## Todo
 
-* Browser dev tools
-* VS Code dev extensions
-* C4 model tools
-* Bundler
-* SSR
+- Browser dev tools
+- VS Code dev extensions
+- C4 model tools
+- Bundler
+- SSR

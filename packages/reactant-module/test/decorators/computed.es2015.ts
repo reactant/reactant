@@ -55,12 +55,12 @@ describe('@computed', () => {
       },
     });
     const counter = container.get(Counter);
-    const store = createStore({
+    createStore({
       modules,
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),

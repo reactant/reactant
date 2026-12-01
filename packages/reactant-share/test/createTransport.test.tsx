@@ -1,7 +1,5 @@
 import type { Mock } from 'vitest';
-/* eslint-disable no-use-before-define */
-/* eslint-disable no-promise-executor-return */
-/* eslint-disable @typescript-eslint/ban-ts-comment */
+
 import React from 'react';
 import {
   injectable,
@@ -14,11 +12,7 @@ import {
 } from 'reactant';
 import { unmountComponentAtNode, render } from 'reactant-web';
 import { act } from '../../../scripts/vitest/act';
-import {
-  createSharedApp,
-  delegate,
-  PortDetector,
-} from 'reactant-share';
+import { createSharedApp, delegate, PortDetector } from 'reactant-share';
 
 vi.mock('broadcast-channel', () => {
   const channels = new Set<BroadcastChannel>();

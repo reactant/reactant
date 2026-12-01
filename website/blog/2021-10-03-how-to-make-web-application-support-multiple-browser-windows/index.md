@@ -76,7 +76,7 @@ The overall workflow of the reactant-share is shown in the figure below. Here is
 - First, we define a counter app module and view module in `app.view.tsx`
 
 ```tsx
-import React from "react";
+import React from 'react';
 import {
   ViewModule,
   createApp,
@@ -84,10 +84,10 @@ import {
   useConnector,
   action,
   state,
-} from "reactant";
-import { delegate } from "reactant-share";
+} from 'reactant';
+import { delegate } from 'reactant-share';
 
-@injectable({ name: "counter" })
+@injectable({ name: 'counter' })
 class Counter {
   @state
   count = 0;
@@ -107,7 +107,10 @@ export class AppView extends ViewModule {
   component() {
     const count = useConnector(() => this.counter.count);
     return (
-      <button type="button" onClick={() => delegate(this.counter, "increase", [])}>
+      <button
+        type="button"
+        onClick={() => delegate(this.counter, 'increase', [])}
+      >
         {count}
       </button>
     );
@@ -118,31 +121,31 @@ export class AppView extends ViewModule {
 - Next, we use `createSharedApp()` to create the client app, whose options must contain `workerURL`, the worker url that will create a shared worker (if it hasn't been created yet).
 
 ```tsx
-import { render } from "reactant-web";
-import { createSharedApp } from "reactant-share";
-import { AppView } from "./app.view";
+import { render } from 'reactant-web';
+import { createSharedApp } from 'reactant-share';
+import { AppView } from './app.view';
 
 createSharedApp({
   modules: [],
   main: AppView,
   render,
   share: {
-    name: "SharedWorkerApp",
-    port: "client",
-    type: "SharedWorker",
-    workerURL: "worker.bundle.js",
+    name: 'SharedWorkerApp',
+    port: 'client',
+    type: 'SharedWorker',
+    workerURL: 'worker.bundle.js',
   },
 }).then((app) => {
   // render only
-  app.bootstrap(document.getElementById("app"));
+  app.bootstrap(document.getElementById('app'));
 });
 ```
 
 - Finally, we just create the worker file `worker.tsx` and build it as `worker.bundle.js` for the `workerURL` option.
 
 ```tsx
-import { createSharedApp } from "reactant-share";
-import { AppView } from "./app.view";
+import { createSharedApp } from 'reactant-share';
+import { AppView } from './app.view';
 
 createSharedApp({
   modules: [],
@@ -151,9 +154,9 @@ createSharedApp({
     //
   },
   share: {
-    name: "SharedWorkerApp",
-    port: "server",
-    type: "SharedWorker",
+    name: 'SharedWorkerApp',
+    port: 'server',
+    type: 'SharedWorker',
   },
 }).then((app) => {
   // render less
@@ -201,11 +204,11 @@ But if we need direct communication between the client app and the server app, t
 class Counter {
   constructor(public portDetector: PortDetector) {
     this.portDetector.onServer(async (transport) => {
-      const result = await transport.emit("test", 42);
+      const result = await transport.emit('test', 42);
       // result should be `hello, 42`
     });
     this.portDetector.onClient((transport) => {
-      transport.listen("test", (num) => `hello, ${num}`);
+      transport.listen('test', (num) => `hello, ${num}`);
     });
   }
 }
@@ -303,9 +306,9 @@ createSharedApp({
   main: AppView,
   render,
   share: {
-    name: "SharedWorkerApp",
-    port: "client",
-    type: "SharedWorker",
+    name: 'SharedWorkerApp',
+    port: 'client',
+    type: 'SharedWorker',
     transports: {
       client: transports[0],
     },
@@ -313,7 +316,7 @@ createSharedApp({
 }).then((app) => {
   const clientApp = app;
   // render only
-  app.bootstrap(document.getElementById("app"));
+  app.bootstrap(document.getElementById('app'));
 });
 
 createSharedApp({
@@ -323,9 +326,9 @@ createSharedApp({
     //
   },
   share: {
-    name: "SharedWorkerApp",
-    port: "server",
-    type: "SharedWorker",
+    name: 'SharedWorkerApp',
+    port: 'server',
+    type: 'SharedWorker',
     transports: {
       client: transports[1],
     },

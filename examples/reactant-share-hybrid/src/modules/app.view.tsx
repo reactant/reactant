@@ -1,5 +1,3 @@
-/* eslint-disable react/function-component-definition */
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import React, { useState, FunctionComponent } from 'react';
 import { Switch, Route } from 'reactant-web';
 import { ViewModule, injectable, useConnector, watch } from 'reactant';
@@ -7,11 +5,9 @@ import { PortDetector, Router } from 'reactant-share';
 import { TodoListView } from './todoList.view';
 import { CounterView } from './counter.view';
 
-const Link: FunctionComponent<React.PropsWithChildren<{ active: boolean; onClick: () => any }>> = ({
-  active,
-  children,
-  onClick,
-}) => {
+const Link: FunctionComponent<
+  React.PropsWithChildren<{ active: boolean; onClick: () => any }>
+> = ({ active, children, onClick }) => {
   return (
     <div onClick={onClick} style={{ color: active ? 'red' : 'black' }}>
       {children}

@@ -47,7 +47,7 @@ class Foo {
 
 ## Tips
 
-* Both `@state` and `@action` support inheritance
+- Both `@state` and `@action` support inheritance
 
 ```ts
 @injectable()
@@ -74,7 +74,7 @@ class Foo1 extends Foo {
 }
 ```
 
-* `@action` supports calling other actions that execute other update states and merge updates into the UI (They must be the current module state, cross-module states will still be updated one by one).
+- `@action` supports calling other actions that execute other update states and merge updates into the UI (They must be the current module state, cross-module states will still be updated one by one).
 
 ```ts
 @injectable()

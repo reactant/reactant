@@ -43,12 +43,10 @@ And then add babel config in `package.json`:
 
 ```json
 {
-  "presets": [
-    "react-app"
-  ],
+  "presets": ["react-app"],
   "plugins": [
     ["@babel/plugin-proposal-decorators", { "legacy": true }],
-    ["@babel/plugin-proposal-class-properties", { "loose" : true }]
+    ["@babel/plugin-proposal-class-properties", { "loose": true }]
   ]
 }
 ```

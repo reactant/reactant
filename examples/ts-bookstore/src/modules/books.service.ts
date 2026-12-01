@@ -1,6 +1,13 @@
 import { injectable, action, state, computed } from 'reactant';
 import { schema, normalize } from 'normalizr';
-import type { IComments, IComment, IUsers, IUser, IBooks, IBook } from '../model';
+import type {
+  IComments,
+  IComment,
+  IUsers,
+  IUser,
+  IBooks,
+  IBook,
+} from '../model';
 import { Comments } from './comments.service';
 
 export type IBookList = IBook['id'][];

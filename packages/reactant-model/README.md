@@ -25,7 +25,7 @@ const counter = model({
     increase: (num) => (state) => {
       state.count += num;
     },
-  }
+  },
 });
 ```
 

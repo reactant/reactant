@@ -12,7 +12,7 @@ Reactant - A framework for building React applications
 
 React is a JavaScript library for building user interfaces, but when we want to develop applications based on React, we often have to do a lot of building configuration and many other libraries choices(Picking and learning a React state library and router library, etc.). We also need to consider how our business logic should be abstracted and structured. Everyone who uses React practices their own perception of how React is built, but it doesn't allow us to quickly focus on the business logic itself. As the application business grows in size, we urgently need a framework that can be easily understood and maintained.
 
-And for the structured design of the application's business logic, separation of concern is a good idea. It requires clear boundaries of liability to avoid low maintainability when UI logic and business logic are mixed. We always want to focus on business logic when building applications. It is one of the business core values of an application. We want it to be easy to maintain, and test. Redux remains most popular state library in React. It is fully accord with immutable principles for React. Redux is just a state container, and we're often at a loss for how to really manage those states. We need a framework for scalable, loosely coupled and easily maintainable React applications. 
+And for the structured design of the application's business logic, separation of concern is a good idea. It requires clear boundaries of liability to avoid low maintainability when UI logic and business logic are mixed. We always want to focus on business logic when building applications. It is one of the business core values of an application. We want it to be easy to maintain, and test. Redux remains most popular state library in React. It is fully accord with immutable principles for React. Redux is just a state container, and we're often at a loss for how to really manage those states. We need a framework for scalable, loosely coupled and easily maintainable React applications.
 
 ---
 
@@ -55,7 +55,7 @@ pnpm start
 
 ## Example
 
-* [TodoMVC](https://stackblitz.com/edit/reactant-todomvc)
+- [TodoMVC](https://stackblitz.com/edit/reactant-todomvc)
 
 ---
 
@@ -65,7 +65,14 @@ Here is the counter example:
 
 ```tsx
 import React from 'react';
-import { ViewModule, createApp, injectable, useConnector, action, state } from 'reactant';
+import {
+  ViewModule,
+  createApp,
+  injectable,
+  useConnector,
+  action,
+  state,
+} from 'reactant';
 import { render } from 'reactant-web';
 
 @injectable()
@@ -104,6 +111,7 @@ app.bootstrap(document.getElementById('app'));
 ```
 
 ## Packages
+
 - reactant
 - reactant-cli
 - reactant-di
@@ -123,11 +131,11 @@ app.bootstrap(document.getElementById('app'));
 
 ## Documentation
 
-* [Getting Started](https://reactant.js.org/docs/intro)
-* [Tutorial](https://reactant.js.org/docs/category/basic-tutorial)
-* [Concepts](https://reactant.js.org/docs/getting-started/concepts)
-* [Advanced Guides](https://reactant.js.org/docs/category/advanced-guides)
-* [API Reference](https://reactant.js.org/docs/api/reactant/modules/createApp)
+- [Getting Started](https://reactant.js.org/docs/intro)
+- [Tutorial](https://reactant.js.org/docs/category/basic-tutorial)
+- [Concepts](https://reactant.js.org/docs/getting-started/concepts)
+- [Advanced Guides](https://reactant.js.org/docs/category/advanced-guides)
+- [API Reference](https://reactant.js.org/docs/api/reactant/modules/createApp)
 
 You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.
 
@@ -139,6 +147,8 @@ Reactant is [MIT licensed](https://github.com/unadlib/reactant/blob/master/LICEN
 
 Use Node.js 22.22.2+ (22.x) or 24.15+ and the pnpm version pinned in
 `package.json`. Install the workspace with `pnpm install --frozen-lockfile`.
+Run `pnpm lint` and `pnpm format:check` to check the source with Oxlint and
+Oxfmt. Use `pnpm format` to apply formatting.
 Stage the files for one change and run `pnpm commit` to compose a Conventional
 Commit with Commitizen.
 

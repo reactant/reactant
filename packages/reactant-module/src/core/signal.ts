@@ -1,8 +1,3 @@
-/* eslint-disable no-shadow */
-/* eslint-disable consistent-return */
-/* eslint-disable no-else-return */
-/* eslint-disable @typescript-eslint/no-this-alias */
-/* eslint-disable no-use-before-define */
 const enum ComputedFlags {
   Running,
   Notified,
@@ -176,6 +171,7 @@ class Computed<T = unknown> extends Signal<T> {
     const prevContext = evalContext;
     try {
       this.prepareSources();
+      // oxlint-disable-next-line typescript/no-this-alias -- signals register their reads against the active computation.
       evalContext = this;
       const value = this._compute();
       if (

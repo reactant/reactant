@@ -1,4 +1,3 @@
-/* eslint-disable consistent-return */
 import React, { PropsWithChildren, FunctionComponent } from 'react';
 import {
   PluginModule,
@@ -68,7 +67,7 @@ class ReactantRouter extends PluginModule {
     this.autoCreateHistory = this.options?.autoCreateHistory ?? true;
     if (this.autoCreateHistory) {
       this.history = this.options.createHistory();
-      this.middleware = (store) => (next) => (action: RouterAction) => {
+      this.middleware = () => (next) => (action: RouterAction) => {
         if (action.type !== CALL_HISTORY_METHOD) {
           return next(action);
         }

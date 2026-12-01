@@ -1,5 +1,3 @@
-/* eslint-disable no-unused-expressions */
-/* eslint-disable no-use-before-define */
 import {
   injectable,
   createContainer,
@@ -58,7 +56,7 @@ describe('@computed', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -118,7 +116,7 @@ describe('@computed', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -181,7 +179,7 @@ describe('@computed', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -270,7 +268,7 @@ describe('@computed', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -339,12 +337,12 @@ describe('@computed', () => {
         },
       });
       const counter = container.get(Counter);
-      const store = createStore({
+      createStore({
         modules,
         container,
         ServiceIdentifiers,
         loadedModules: new Set(),
-        load: (...args: any[]) => {
+        load: (..._args: any[]) => {
           //
         },
         dynamicModules: new Map(),
@@ -392,7 +390,10 @@ describe('@computed', () => {
 
     @injectable()
     class Foo {
-      constructor(public counter: Counter, public baseCounter: BaseCounter) {}
+      constructor(
+        public counter: Counter,
+        public baseCounter: BaseCounter
+      ) {}
     }
 
     const ServiceIdentifiers = new Map();
@@ -405,12 +406,12 @@ describe('@computed', () => {
       },
     });
     const foo = container.get(Foo);
-    const store = createStore({
+    createStore({
       modules,
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -493,7 +494,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -558,7 +559,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -584,8 +585,8 @@ describe('@computed with automatic dependencies collection', () => {
     expect(computedFn.mock.calls.length).toBe(1);
     counter.increase();
     try {
-      counter.num;
-    } catch (error) {
+      void counter.num;
+    } catch {
       //
     }
     counter.increase(() => {
@@ -597,8 +598,8 @@ describe('@computed with automatic dependencies collection', () => {
     counter.increase();
     counter.increase(() => {
       try {
-        counter.num;
-      } catch (error) {
+        void counter.num;
+      } catch {
         //
       }
     });
@@ -643,7 +644,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -709,7 +710,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -784,7 +785,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -868,7 +869,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -957,7 +958,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -1072,7 +1073,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -1210,7 +1211,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -1290,7 +1291,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -1365,7 +1366,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -1447,7 +1448,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -1513,8 +1514,7 @@ describe('@computed with automatic dependencies collection', () => {
 
         @computed
         get sum() {
-          // eslint-disable-next-line no-unused-expressions
-          this.value;
+          void this.value;
           computedFn();
           return this.others.list.reduce((sum, item) => sum + item, this.count);
         }
@@ -1558,7 +1558,7 @@ describe('@computed with automatic dependencies collection', () => {
         container,
         ServiceIdentifiers,
         loadedModules: new Set(),
-        load: (...args: any[]) => {
+        load: (..._args: any[]) => {
           //
         },
         dynamicModules: new Map(),
@@ -1629,8 +1629,7 @@ describe('@computed with automatic dependencies collection', () => {
 
         @computed
         get sum() {
-          // eslint-disable-next-line no-unused-expressions
-          this.value;
+          void this.value;
           computedFn();
           return this.others.list.reduce((sum, item) => sum + item, this.count);
         }
@@ -1674,7 +1673,7 @@ describe('@computed with automatic dependencies collection', () => {
         container,
         ServiceIdentifiers,
         loadedModules: new Set(),
-        load: (...args: any[]) => {
+        load: (..._args: any[]) => {
           //
         },
         dynamicModules: new Map(),
@@ -1745,7 +1744,10 @@ describe('@computed with automatic dependencies collection', () => {
 
     @injectable()
     class Foo {
-      constructor(public counter: Counter, public baseCounter: BaseCounter) {}
+      constructor(
+        public counter: Counter,
+        public baseCounter: BaseCounter
+      ) {}
     }
 
     const ServiceIdentifiers = new Map();
@@ -1758,12 +1760,12 @@ describe('@computed with automatic dependencies collection', () => {
       },
     });
     const foo = container.get(Foo);
-    const store = createStore({
+    createStore({
       modules,
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -1866,7 +1868,7 @@ describe('@computed with automatic dependencies collection', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),

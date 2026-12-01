@@ -68,13 +68,7 @@ import {
 #### After
 
 ```ts
-import {
-  ViewModule,
-  injectable,
-  useConnector,
-  action,
-  state,
-} from 'reactant';
+import { ViewModule, injectable, useConnector, action, state } from 'reactant';
 import { createTransport } from 'data-transport';
 import { LastAction } from 'reactant-last-action';
 import { createSharedApp, delegate } from 'reactant-share';
@@ -106,13 +100,7 @@ import {
 #### After
 
 ```ts
-import {
-  ViewModule,
-  injectable,
-  useConnector,
-  action,
-  state,
-} from 'reactant';
+import { ViewModule, injectable, useConnector, action, state } from 'reactant';
 import { delegate } from 'reactant-share';
 ```
 
@@ -250,21 +238,21 @@ These are additive, not breaking, but they matter for migration and refactoring:
 
 Use this ownership rule when migrating old code:
 
-| Package | Import here if the API is... |
-| --- | --- |
-| `reactant` | a general framework primitive |
-| `reactant-share` | specific to Shared App behavior |
-| `data-transport` | a low-level transport factory or transport utility |
-| `reactant-last-action` | specific to last-action staging or sequencing |
+| Package                | Import here if the API is...                       |
+| ---------------------- | -------------------------------------------------- |
+| `reactant`             | a general framework primitive                      |
+| `reactant-share`       | specific to Shared App behavior                    |
+| `data-transport`       | a low-level transport factory or transport utility |
+| `reactant-last-action` | specific to last-action staging or sequencing      |
 
 ### Typical API mapping
 
-| Package | Common APIs |
-| --- | --- |
-| `reactant` | `ViewModule`, `createApp`, `injectable`, `useConnector`, `action`, `state`, `computed`, `watch`, `subscribe`, `testBed` |
-| `reactant-share` | `createSharedApp`, `delegate`, `useLock`, `PortDetector`, `Router`, `RouterOptions`, `Storage`, `StorageOptions`, `Coworker`, `CoworkerOptions`, `createCoworker`, `getCoworker`, `fork`, `mockPairTransports`, `createBroadcastTransport` |
-| `data-transport` | `createTransport` and other transport-level helpers |
-| `reactant-last-action` | `LastAction`, `LastActionOptions`, `ILastActionOptions` |
+| Package                | Common APIs                                                                                                                                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `reactant`             | `ViewModule`, `createApp`, `injectable`, `useConnector`, `action`, `state`, `computed`, `watch`, `subscribe`, `testBed`                                                                                                                    |
+| `reactant-share`       | `createSharedApp`, `delegate`, `useLock`, `PortDetector`, `Router`, `RouterOptions`, `Storage`, `StorageOptions`, `Coworker`, `CoworkerOptions`, `createCoworker`, `getCoworker`, `fork`, `mockPairTransports`, `createBroadcastTransport` |
+| `data-transport`       | `createTransport` and other transport-level helpers                                                                                                                                                                                        |
+| `reactant-last-action` | `LastAction`, `LastActionOptions`, `ILastActionOptions`                                                                                                                                                                                    |
 
 ## Detailed migration checklist
 

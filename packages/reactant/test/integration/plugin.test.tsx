@@ -1,10 +1,13 @@
-/* eslint-disable import/no-extraneous-dependencies */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable class-methods-use-this */
-import React, { FC, PropsWithChildren } from 'react';
+import React, { PropsWithChildren } from 'react';
 import { unmountComponentAtNode, render } from 'reactant-web';
 import { act } from '../../../../scripts/vitest/act';
-import { ViewModule, createApp, injectable, PluginModule, state } from 'reactant';
+import {
+  ViewModule,
+  createApp,
+  injectable,
+  PluginModule,
+  state,
+} from 'reactant';
 
 let container: Element;
 

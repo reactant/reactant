@@ -31,7 +31,7 @@ describe('createStore', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -71,7 +71,7 @@ describe('createStore', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -129,7 +129,7 @@ describe('createStore', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -186,12 +186,12 @@ describe('createStore', () => {
     });
     container.get(Counter);
     const providers: React.FunctionComponent[] = [];
-    const store = createStore({
+    createStore({
       modules,
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -236,12 +236,12 @@ describe('createStore', () => {
     });
     container.get(Counter);
     const providers: React.FunctionComponent[] = [];
-    const store = createStore({
+    createStore({
       modules,
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -299,7 +299,7 @@ describe('createStore', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),

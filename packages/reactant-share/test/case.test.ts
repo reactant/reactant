@@ -1,8 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable prefer-destructuring */
-/* eslint-disable @typescript-eslint/no-empty-function */
 import { injectable, state, action, ViewModule } from 'reactant';
 import {
   createSharedApp,
@@ -667,14 +662,13 @@ test('fork error case1', async () => {
     expect(console.error).not.toHaveBeenCalled();
   } else {
     expect(console.error).toHaveBeenCalled();
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+
     // @ts-ignore
     expect(console.error.mock.calls[0][0]).toContain(
       `The decorator for class Counter1 should set "@injectable({ name: 'Counter1' })".`
     );
   }
 
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
   // @ts-ignore
   console.error.mockRestore();
 

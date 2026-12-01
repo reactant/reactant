@@ -1,4 +1,3 @@
-/* eslint-disable no-restricted-globals */
 import {
   createSharedApp,
   Router,
@@ -8,7 +7,11 @@ import {
   createHashHistory,
   createCoworker,
 } from 'reactant-share';
-import type { IStorageOptions, IRouterOptions, ICoworkerOptions } from 'reactant-share';
+import type {
+  IStorageOptions,
+  IRouterOptions,
+  ICoworkerOptions,
+} from 'reactant-share';
 import localForage from 'localforage';
 import { AppView } from './app.view';
 import { ProxyCounter } from './proxyCounter';

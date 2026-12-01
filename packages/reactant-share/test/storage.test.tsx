@@ -1,8 +1,5 @@
 import type { Mock } from 'vitest';
-/* eslint-disable no-shadow */
-/* eslint-disable prettier/prettier */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable no-promise-executor-return */
+
 import React from 'react';
 import {
   injectable,
@@ -424,7 +421,7 @@ describe('base', () => {
           ) {
             (sharedApp as { destroy: () => void }).destroy();
           }
-        } catch (e) {
+        } catch {
           //
         }
       } else {

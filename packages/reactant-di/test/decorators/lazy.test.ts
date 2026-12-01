@@ -33,7 +33,7 @@ describe('@lazy', () => {
 
     container.bind('foo').to(Foo);
     expect(bar.foo?.test).toBe('test');
-    // eslint-disable-next-line no-self-compare
+
     expect(bar.foo === bar.foo).toBeTruthy();
     const foo = new Foo();
     bar.foo = foo;

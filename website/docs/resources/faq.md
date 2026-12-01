@@ -8,7 +8,7 @@ sidebar_position: 2
 
 Yes.
 
-So almost all of the libraries in React's ecosystem can be integrated and used in Reactant. For example, Reactant already provides `reactant-storage`, which is a plugin module for Reactant based on `redux-persist`; and also provides `reactant-router`, which is another plugin module for Reactant based on `react-router`, and so on. 
+So almost all of the libraries in React's ecosystem can be integrated and used in Reactant. For example, Reactant already provides `reactant-storage`, which is a plugin module for Reactant based on `redux-persist`; and also provides `reactant-router`, which is another plugin module for Reactant based on `react-router`, and so on.
 
 In fact, using concepts such as Reactant's `PluginModule`, you can encapsulate almost any React ecosystem based library to achieve a complete modular model for your own use.
 

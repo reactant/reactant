@@ -8,16 +8,18 @@ export default function ParticlesContainer() {
     void initParticlesEngine(loadLinksPreset).then(() => setReady(true));
   }, []);
 
-  return ready && (
-    <Particles
-      style={{ height: '310px' }}
-      options={{
-        preset: 'links',
-        background: { color: { value: '#3fa9f5' } },
-        fullScreen: { enable: false },
-        detectRetina: true,
-        particles: { size: { value: { min: 1, max: 2.5 } } },
-      }}
-    />
+  return (
+    ready && (
+      <Particles
+        style={{ height: '310px' }}
+        options={{
+          preset: 'links',
+          background: { color: { value: '#3fa9f5' } },
+          fullScreen: { enable: false },
+          detectRetina: true,
+          particles: { size: { value: { min: 1, max: 2.5 } } },
+        }}
+      />
+    )
   );
 }

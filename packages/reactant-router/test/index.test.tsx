@@ -1,7 +1,4 @@
-/* eslint-disable import/no-extraneous-dependencies */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable class-methods-use-this */
-import React, { FC } from 'react';
+import React from 'react';
 import { act } from '../../../scripts/vitest/act';
 
 import {
@@ -311,7 +308,7 @@ test('`router` module with auto provider with createHashHistory history', () => 
     }
 
     component() {
-      const { ConnectedRouter } = this.router;
+      void this.router.ConnectedRouter;
       return (
         <>
           <ul>
@@ -352,7 +349,7 @@ test('`router` module with auto provider with createHashHistory history', () => 
     },
   });
   const routeFn = vi.fn();
-  // eslint-disable-next-line no-unused-expressions
+
   app.store?.subscribe(() => {
     routeFn(app.store?.getState());
   });
@@ -432,7 +429,7 @@ test('`router` module with auto provider with createBrowserHistory', async () =>
     }
 
     component() {
-      const { ConnectedRouter } = this.router;
+      void this.router.ConnectedRouter;
       return (
         <>
           <ul>
@@ -473,7 +470,7 @@ test('`router` module with auto provider with createBrowserHistory', async () =>
     },
   });
   const routeFn = vi.fn();
-  // eslint-disable-next-line no-unused-expressions
+
   app.store?.subscribe(() => {
     routeFn(app.store?.getState());
   });

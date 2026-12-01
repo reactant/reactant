@@ -1,5 +1,3 @@
-/* eslint-disable no-nested-ternary */
-/* eslint-disable no-shadow */
 import React, { FunctionComponent, StrictMode, Context } from 'react';
 import { Provider } from 'react-redux';
 import {
@@ -105,8 +103,8 @@ function createApp<T, S extends any[], R extends Renderer<S>>({
         typeof module === 'function'
           ? module
           : typeof module === 'object'
-          ? module.provide
-          : undefined;
+            ? module.provide
+            : undefined;
       if (serviceIdentifier) {
         return (
           multipleInjectMap.has(serviceIdentifier) ||
@@ -127,7 +125,7 @@ function createApp<T, S extends any[], R extends Renderer<S>>({
       pluginHooks,
       preloadedState: undefined,
       devOptions,
-      // eslint-disable-next-line no-use-before-define
+
       originalStore: store,
       beforeReplaceReducer: () => {
         beforeReplaceReducer?.(container);

@@ -33,7 +33,6 @@ describe('@action', () => {
         this.count = count;
       }
 
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-ignore
       @action
       unexpectedChange(): any {
@@ -58,7 +57,7 @@ describe('@action', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -154,7 +153,7 @@ describe('@action', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -251,7 +250,10 @@ describe('@action', () => {
 
     @injectable()
     class FooBar {
-      constructor(public foo: Foo, public foo0: Foo0) {}
+      constructor(
+        public foo: Foo,
+        public foo0: Foo0
+      ) {}
     }
 
     const ServiceIdentifiers = new Map();
@@ -269,7 +271,7 @@ describe('@action', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -346,7 +348,7 @@ describe('@action', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -379,7 +381,6 @@ describe('@action', () => {
       @action
       addItem(num: number) {
         if (num === 1) {
-          // eslint-disable-next-line no-throw-literal
           throw 'something error';
         } else {
           this.list.push(num);
@@ -424,7 +425,7 @@ describe('@action', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -483,7 +484,7 @@ describe('@action', () => {
 
     const actionFn = vi.fn();
 
-    const middleware: Middleware = (store) => (next) => (_action) => {
+    const middleware: Middleware = () => (next) => (_action) => {
       actionFn(_action);
       return next(_action);
     };
@@ -503,7 +504,7 @@ describe('@action', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -597,7 +598,7 @@ describe('@action', () => {
 
     const actionFn = vi.fn();
 
-    const middleware: Middleware = (store) => (next) => (_action) => {
+    const middleware: Middleware = () => (next) => (_action) => {
       actionFn(_action);
       return next(_action);
     };
@@ -612,12 +613,12 @@ describe('@action', () => {
       },
     });
     const todoList = container.get(TodoList);
-    const store = createStore({
+    createStore({
       modules,
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),
@@ -677,7 +678,7 @@ describe('@action', () => {
 
     const actionFn = vi.fn();
 
-    const middleware: Middleware = (store) => (next) => (_action) => {
+    const middleware: Middleware = () => (next) => (_action) => {
       actionFn(_action);
       return next(_action);
     };
@@ -698,7 +699,7 @@ describe('@action', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),

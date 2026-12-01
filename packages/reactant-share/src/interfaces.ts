@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable no-use-before-define */
 import type {
   BaseInteraction,
   EmitParameter,
@@ -119,8 +117,11 @@ export interface ISharedAppOptions {
   forcedShare?: boolean;
 }
 
-export interface Config<T, S extends any[], R extends Renderer<S>>
-  extends BaseConfig<T, S, R> {
+export interface Config<
+  T,
+  S extends any[],
+  R extends Renderer<S>,
+> extends BaseConfig<T, S, R> {
   /**
    * Reactant shared app options.
    */
@@ -217,39 +218,48 @@ export type FunctionKeys<T> = Exclude<
 
 type ProxyArgs<
   F extends (...args: any[]) => any,
-  O extends EmitParameter<any>['respond']
-> = Parameters<F> extends []
-  ? [
-      /**
-       * Pass in the parameters for this method.
-       */
-      args?: Parameters<F>,
-      /**
-       * proxy execution options
-       */
-      options?: { respond?: O; portName?: string; clientIds?: string[] } & Pick<
-        EmitParameter<any>,
-        Exclude<keyof EmitParameter<any>, 'name' | 'respond'>
-      >
-    ]
-  : [
-      /**
-       * Pass in the parameters for this method.
-       */
-      args: Parameters<F>,
-      /**
-       * proxy execution options
-       */
-      options?: { respond?: O; portName?: string; clientIds?: string[] } & Pick<
-        EmitParameter<any>,
-        Exclude<keyof EmitParameter<any>, 'name' | 'respond'>
-      >
-    ];
+  O extends EmitParameter<any>['respond'],
+> =
+  Parameters<F> extends []
+    ? [
+        /**
+         * Pass in the parameters for this method.
+         */
+        args?: Parameters<F>,
+        /**
+         * proxy execution options
+         */
+        options?: {
+          respond?: O;
+          portName?: string;
+          clientIds?: string[];
+        } & Pick<
+          EmitParameter<any>,
+          Exclude<keyof EmitParameter<any>, 'name' | 'respond'>
+        >,
+      ]
+    : [
+        /**
+         * Pass in the parameters for this method.
+         */
+        args: Parameters<F>,
+        /**
+         * proxy execution options
+         */
+        options?: {
+          respond?: O;
+          portName?: string;
+          clientIds?: string[];
+        } & Pick<
+          EmitParameter<any>,
+          Exclude<keyof EmitParameter<any>, 'name' | 'respond'>
+        >,
+      ];
 
 export type ProxyExec = <
   T extends Record<string | number | symbol, any>,
   K extends FunctionKeys<T>,
-  O extends EmitParameter<any>['respond']
+  O extends EmitParameter<any>['respond'],
 >(
   /**
    * Designate an execution module from the server side.
@@ -263,11 +273,11 @@ export type ProxyExec = <
 ) => O extends false
   ? void
   : ReturnType<T[K]> extends Promise<infer R>
-  ? Promise<R>
-  : Promise<ReturnType<T[K]>>;
+    ? Promise<R>
+    : Promise<ReturnType<T[K]>>;
 
 export type SymmetricTransport<
-  T extends Record<string, (...args: any[]) => any>
+  T extends Record<string, (...args: any[]) => any>,
 > = Transport<{
   emit: T;
   listen: T;

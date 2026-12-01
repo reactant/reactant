@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable func-names */
-/* eslint-disable prefer-rest-params */
 import { areShallowEqualWithArray } from './isEqual';
 
 export function defaultMemoize(func: (...args: any) => any) {

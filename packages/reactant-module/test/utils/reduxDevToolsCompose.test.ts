@@ -63,7 +63,7 @@ test('base module for reduxDevToolsCompose', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -189,7 +189,7 @@ test('base module with error for reduxDevToolsCompose', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),

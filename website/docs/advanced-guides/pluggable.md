@@ -8,9 +8,9 @@ sidebar_position: 3
 
 ## API
 
-* [Pluggable](../api/reactant-module/classes/core_plugin.PluginModule.md)
+- [Pluggable](../api/reactant-module/classes/core_plugin.PluginModule.md)
 
 ## Example
 
-* [reactant-router](https://github.com/unadlib/reactant/blob/master/packages/reactant-router/)
-* [reactant-storage](https://github.com/unadlib/reactant/blob/master/packages/reactant-storage/)
+- [reactant-router](https://github.com/unadlib/reactant/blob/master/packages/reactant-router/)
+- [reactant-storage](https://github.com/unadlib/reactant/blob/master/packages/reactant-storage/)

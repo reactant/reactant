@@ -44,7 +44,7 @@ test('base module with @state and @action', () => {
   @injectable()
   class Foo {
     constructor(public moduleRef: ModuleRef) {
-      const foolist = this.moduleRef.get(Todos).list;
+      void this.moduleRef.get(Todos).list;
     }
   }
 
@@ -72,7 +72,7 @@ test('base module with @state and @action', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -143,7 +143,7 @@ test('base module with ModuleRef', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -226,7 +226,7 @@ test('module with multiple module injection with same module or others', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -300,7 +300,10 @@ test('Unexpected multi-inject: module with multiple module injection with same m
 
   @injectable()
   class FooBar {
-    constructor(@inject('FooIdentifier') public foos: Foo, public foo: Foo) {}
+    constructor(
+      @inject('FooIdentifier') public foos: Foo,
+      public foo: Foo
+    ) {}
   }
 
   const ServiceIdentifiers = new Map();
@@ -347,7 +350,7 @@ test('check defineProperties error', () => {
       container,
       ServiceIdentifiers,
       loadedModules: new Set(),
-      load: (...args: any[]) => {
+      load: (..._args: any[]) => {
         //
       },
       dynamicModules: new Map(),

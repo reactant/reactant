@@ -1,5 +1,3 @@
-/* eslint-disable default-param-last */
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   PluginModule,
   injectable,

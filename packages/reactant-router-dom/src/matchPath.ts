@@ -32,7 +32,7 @@ const compilePath = (
 };
 
 export const matchPath: typeof ReactRouter.matchPath = <
-  Params extends { [K in keyof Params]?: string } = {}
+  Params extends { [K in keyof Params]?: string } = {},
 >(
   pathname: string,
   options: string | string[] | ReactRouter.RouteProps = {},
@@ -50,34 +50,37 @@ export const matchPath: typeof ReactRouter.matchPath = <
   } = currentOptions;
   const paths = ([] as string[]).concat(path ?? []);
 
-  return paths.reduce<ReactRouter.match<Params> | null>((matched, currentPath) => {
-    if (!currentPath && currentPath !== '') return null;
-    if (matched) return matched;
+  return paths.reduce<ReactRouter.match<Params> | null>(
+    (matched, currentPath) => {
+      if (!currentPath && currentPath !== '') return null;
+      if (matched) return matched;
 
-    const { regexp, keys } = compilePath(currentPath, {
-      end: exact,
-      strict,
-      sensitive,
-    });
-    const matchedValues = regexp.exec(pathname);
+      const { regexp, keys } = compilePath(currentPath, {
+        end: exact,
+        strict,
+        sensitive,
+      });
+      const matchedValues = regexp.exec(pathname);
 
-    if (!matchedValues) return null;
+      if (!matchedValues) return null;
 
-    const [url, ...values] = matchedValues;
-    const isExact = pathname === url;
+      const [url, ...values] = matchedValues;
+      const isExact = pathname === url;
 
-    if (exact && !isExact) return null;
+      if (exact && !isExact) return null;
 
-    const params = keys.reduce<Record<string, string>>((memo, key, index) => {
-      memo[String(key.name)] = values[index];
-      return memo;
-    }, {});
+      const params = keys.reduce<Record<string, string>>((memo, key, index) => {
+        memo[String(key.name)] = values[index];
+        return memo;
+      }, {});
 
-    return {
-      path: currentPath,
-      url: currentPath === '/' && url === '' ? '/' : url,
-      isExact,
-      params: params as Params,
-    };
-  }, null);
+      return {
+        path: currentPath,
+        url: currentPath === '/' && url === '' ? '/' : url,
+        isExact,
+        params: params as Params,
+      };
+    },
+    null
+  );
 };

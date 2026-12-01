@@ -85,12 +85,12 @@ We will create a Counter application using Coworker based on the 'Base' pattern.
 Its calling method, `delegate(this.proxyCounter, 'increase', [])`, is identical to that used in general Shared Web Apps. Whether it is executed with a proxy in the Coworker depends on the configuration of `createApp`.
 
 ```tsx
-import React from "react";
-import { ViewModule, injectable, useConnector, action, state } from "reactant";
-import { delegate } from "reactant-share";
+import React from 'react';
+import { ViewModule, injectable, useConnector, action, state } from 'reactant';
+import { delegate } from 'reactant-share';
 
 @injectable({
-  name: "ProxyCounter",
+  name: 'ProxyCounter',
 })
 export class ProxyCounter {
   @state
@@ -103,7 +103,7 @@ export class ProxyCounter {
 }
 
 @injectable({
-  name: "AppView",
+  name: 'AppView',
 })
 export class AppView extends ViewModule {
   constructor(public proxyCounter: ProxyCounter) {
@@ -127,14 +127,14 @@ export class AppView extends ViewModule {
     return (
       <>
         <div>{count}</div>
-        <button type="button" onClick={() => delegate(this, "increase", [])}>
+        <button type="button" onClick={() => delegate(this, 'increase', [])}>
           +
         </button>
         <p>proxy in coworker</p>
         <div>{proxyCount}</div>
         <button
           type="button"
-          onClick={() => delegate(this.proxyCounter, "increase", [])}
+          onClick={() => delegate(this.proxyCounter, 'increase', [])}
         >
           +
         </button>

@@ -4,7 +4,9 @@ module.exports = {
   hooks: {
     readPackage(pkg) {
       if (pkg.name === 'typedoc') {
-        const compiler = { '0.23': '4.8.4', '0.28': '6.0.3' }[pkg.version.split('.').slice(0, 2).join('.')];
+        const compiler = { 0.23: '4.8.4', 0.28: '6.0.3' }[
+          pkg.version.split('.').slice(0, 2).join('.')
+        ];
         if (compiler) {
           delete pkg.peerDependencies.typescript;
           pkg.dependencies.typescript = compiler;

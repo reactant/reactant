@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/.docusaurus/**",
+    "**/.turbo/**",
+    "docs/apis/**",
+    "website/docs/api/**",
+    "pnpm-lock.yaml",
+    "packages/reactant/test/performance.tsx"
+  ]
+}

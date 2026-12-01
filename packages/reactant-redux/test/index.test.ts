@@ -1,4 +1,3 @@
-/* eslint-disable default-param-last */
 import {
   injectable,
   inject,
@@ -74,7 +73,7 @@ test('base redux with `useValue`', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -173,7 +172,7 @@ test('base redux with `useFactory`', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),

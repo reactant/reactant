@@ -17,7 +17,7 @@ export const lazy: Lazy = getLazyDecorator(
     try {
       const services = target![containerKey]!.getAll(serviceIdentifier);
       return services.length === 1 ? services[0] : services;
-    } catch (e) {
+    } catch {
       if (__DEV__ && target?.[storeKey]) {
         console.warn(
           `Failed to get instance of lazy loading module ${serviceIdentifier.toString()}.`

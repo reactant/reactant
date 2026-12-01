@@ -88,7 +88,14 @@ The overall workflow of the reactant-share is shown in the figure below. Here is
 
 ```tsx
 import React from 'react';
-import { ViewModule, createApp, injectable, useConnector, action, state } from 'reactant';
+import {
+  ViewModule,
+  createApp,
+  injectable,
+  useConnector,
+  action,
+  state,
+} from 'reactant';
 import { delegate } from 'reactant-share';
 
 @injectable({ name: 'counter' })
@@ -111,7 +118,10 @@ export class AppView extends ViewModule {
   component() {
     const count = useConnector(() => this.counter.count);
     return (
-      <button type="button" onClick={() => delegate(this.counter, 'increase', [])}>
+      <button
+        type="button"
+        onClick={() => delegate(this.counter, 'increase', [])}
+      >
         {count}
       </button>
     );

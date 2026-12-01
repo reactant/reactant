@@ -1,5 +1,5 @@
 import type { Mock } from 'vitest';
-/* eslint-disable no-promise-executor-return */
+
 import React from 'react';
 import {
   injectable,
@@ -549,9 +549,14 @@ describe('base', () => {
       expect(serverApp.instance.counter.num).toBe(4);
       expect(result2).toBe(4);
 
-      const result3 = await delegate(clientApp.instance.counter, 'setNum', [5], {
-        respond: false,
-      });
+      const result3 = await delegate(
+        clientApp.instance.counter,
+        'setNum',
+        [5],
+        {
+          respond: false,
+        }
+      );
 
       expect(serverApp.container.get(PortDetector).lastAction.sequence).toBe(3);
       expect(clientApp.container.get(PortDetector).lastAction.sequence).toBe(3);

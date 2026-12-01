@@ -110,7 +110,10 @@ describe('@optional', () => {
 
     @injectable()
     class Bar1 extends Bar {
-      constructor(@optional() public foo: Foo, @optional() public foo1: Foo1) {
+      constructor(
+        @optional() public foo: Foo,
+        @optional() public foo1: Foo1
+      ) {
         super(foo);
       }
     }
@@ -150,7 +153,10 @@ describe('@optional', () => {
 
     @injectable()
     class FooBar {
-      constructor(public bar: Bar, public foo: Foo) {}
+      constructor(
+        public bar: Bar,
+        public foo: Foo
+      ) {}
     }
 
     const fooBar = createContainer({
@@ -172,7 +178,10 @@ describe('@optional', () => {
 
     @injectable()
     class FooBar {
-      constructor(public bar: Bar, public foo: Foo) {}
+      constructor(
+        public bar: Bar,
+        public foo: Foo
+      ) {}
     }
 
     const fooBar = createContainer({
@@ -200,7 +209,11 @@ describe('@optional', () => {
 
     @injectable()
     class FooBar {
-      constructor(public bar: Bar, public bar1: Bar1, public foo: Foo) {}
+      constructor(
+        public bar: Bar,
+        public bar1: Bar1,
+        public foo: Foo
+      ) {}
     }
 
     const fooBar = createContainer({

@@ -19,11 +19,14 @@ const compilePath = (path: string) => {
   return generator;
 };
 
-export const generatePath: typeof ReactRouterDom.generatePath = <S extends string>(
+export const generatePath: typeof ReactRouterDom.generatePath = <
+  S extends string,
+>(
   path: S = '/' as S,
   params?: ExtractRouteParams<S, string | number | boolean>
 ) => {
-  const nextParams = params ?? ({} as ExtractRouteParams<S, string | number | boolean>);
+  const nextParams =
+    params ?? ({} as ExtractRouteParams<S, string | number | boolean>);
 
   return path === '/' ? path : compilePath(path)(nextParams, { pretty: true });
 };

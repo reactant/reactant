@@ -1,9 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable no-param-reassign */
-/* eslint-disable no-shadow */
-/* eslint-disable no-async-promise-executor */
 import {
   App,
   createApp as createReactantApp,
@@ -182,17 +176,16 @@ const createSharedTabApp = async <T, S extends any[], R extends Renderer<S>>(
         });
       });
     }),
-    new Promise<App<T, S, R>>(async (resolve) => {
-      // `isServer` is a variable that is not updated synchronously.
-      // and low version safari will trigger event itself.
-      const isClient = await options.share.transports?.client?.emit(
-        isClientName
-      );
-      if (isClient && !isServer) {
-        options.share.port = 'client';
-        const app = createBaseApp(options);
-        resolve(app);
-      }
+    new Promise<App<T, S, R>>((resolve, reject) => {
+      Promise.resolve(options.share.transports?.client?.emit(isClientName))
+        .then((isClient) => {
+          // The lock may have made this tab the server while the client was waiting.
+          if (isClient && !isServer) {
+            options.share.port = 'client';
+            resolve(createBaseApp(options));
+          }
+        })
+        .catch(reject);
     }),
   ]);
   return app;
@@ -265,7 +258,7 @@ const createSharedTabApp = async <T, S extends any[], R extends Renderer<S>>(
 export const createSharedApp = async <
   T,
   S extends any[],
-  R extends Renderer<S>
+  R extends Renderer<S>,
 >(
   options: Config<T, S, R>
 ): Promise<App<T, S, R>> => {
@@ -329,7 +322,7 @@ export const createSharedApp = async <
         app = createBaseApp(options);
       } catch (e) {
         console.warn(e);
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+
         const { port, workerURL, name, ...shareOptions } = options.share;
         app = await createSharedTabApp({
           ...options,

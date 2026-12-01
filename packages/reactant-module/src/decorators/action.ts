@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable func-names */
 import { create } from 'mutative';
 import { Patches, ReactantAction, Service } from '../interfaces';
 import { actionIdentifier } from '../constants';

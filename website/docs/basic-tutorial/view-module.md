@@ -8,7 +8,6 @@ We can be used to implement a module with a View by inheriting the `ViewModule` 
 
 It is possible to inject any method of the current `ViewModule` in its `component`, and also to inject the current shared module state or other dependent module state using [useConnector](../api/reactant/modules/hooks_useConnector.md):
 
-
 ```tsx
 interface Todo {
   text: string;
@@ -58,7 +57,6 @@ const { list, visibilityFilter } = useConnector(() => ({
 
 It should be noted that while the `ViewModule` supports inheritance, function components based on `component` method implementations must be called in the same way as components based on superclass `component` methods, not using the jsx:
 
-
 ```tsx
 @injectable()
 class BaseFooView extends ViewModule {
@@ -81,5 +79,3 @@ class FooView extends BaseFooView {
   }
 }
 ```
-
-

@@ -1,7 +1,3 @@
-/* eslint-disable prefer-destructuring */
-/* eslint-disable no-shadow */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable consistent-return */
 import {
   injectable,
   inject,
@@ -473,7 +469,6 @@ class ReactantRouter extends BaseReactantRouter {
     return new Promise((resolve) => {
       const route = () => {
         if (name === this.portDetector.name) {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
           // @ts-ignore
           super[action](...args);
           resolve(this.router);

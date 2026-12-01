@@ -70,10 +70,7 @@ const configs = {
     ],
   },
   'reactant-storage': {
-    expected: [
-      'reactant-storage tree-shaking probe',
-      'typeof getRehydrated',
-    ],
+    expected: ['reactant-storage tree-shaking probe', 'typeof getRehydrated'],
     unexpected: [
       'PersistGate',
       'persistStore',
@@ -92,10 +89,7 @@ const configs = {
     ],
   },
   'reactant-router-dom': {
-    expected: [
-      'reactant-router-dom tree-shaking probe',
-      'typeof generatePath',
-    ],
+    expected: ['reactant-router-dom tree-shaking probe', 'typeof generatePath'],
     unexpected: ['BrowserRouter', 'NavLink', 'StaticRouter'],
   },
   'reactant-ssr': {

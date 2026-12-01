@@ -1,9 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable no-param-reassign */
-/* eslint-disable default-param-last */
-/* eslint-disable guard-for-in */
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable no-loop-func */
 import { create } from 'mutative';
 import {
   Container,
@@ -112,7 +106,7 @@ export function createStore<T = any>({
     try {
       const services = container!.getAll(key);
       module.value = !module.multiple ? services[0] : services;
-    } catch (e) {
+    } catch {
       //
     }
   });
@@ -135,13 +129,13 @@ export function createStore<T = any>({
     let aDeps = [];
     try {
       aDeps = Reflect.getMetadata(METADATA_KEY.paramtypes, a) ?? [];
-    } catch (e) {
+    } catch {
       //
     }
     let bDeps = [];
     try {
       bDeps = Reflect.getMetadata(METADATA_KEY.paramtypes, b) ?? [];
-    } catch (e) {
+    } catch {
       //
     }
     return aDeps.length - bDeps.length;
@@ -231,7 +225,7 @@ export function createStore<T = any>({
             };
             for (const key in service[stateKey]) {
               const descriptor = Object.getOwnPropertyDescriptor(service, key);
-              // eslint-disable-next-line no-continue
+
               if (typeof descriptor === 'undefined') continue;
               Object.assign(service[stateKey], {
                 [key]: descriptor.value,
@@ -251,7 +245,7 @@ export function createStore<T = any>({
                     try {
                       // Manual update signal value when the state is changed outside the common reducer.
                       signalMap[key].value = current;
-                    } catch (e) {
+                    } catch {
                       if (
                         JSON.stringify(signalMap[key].value) !==
                         JSON.stringify(current)

@@ -1,5 +1,3 @@
-/* eslint-disable no-shadow */
-/* eslint-disable import/no-extraneous-dependencies */
 import React from 'react';
 import { act } from '../../../scripts/vitest/act';
 import {
@@ -14,7 +12,11 @@ import {
   watch,
 } from 'reactant';
 import { render, unmountComponentAtNode } from 'reactant-web';
-import { ILastActionOptions, LastAction, LastActionOptions } from 'reactant-last-action';
+import {
+  ILastActionOptions,
+  LastAction,
+  LastActionOptions,
+} from 'reactant-last-action';
 
 let container: Element;
 

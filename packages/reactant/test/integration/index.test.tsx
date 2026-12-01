@@ -1,8 +1,3 @@
-/* eslint-disable no-shadow */
-/* eslint-disable import/no-extraneous-dependencies */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/ban-ts-ignore */
-/* eslint-disable class-methods-use-this */
 import React from 'react';
 import {
   unmountComponentAtNode,
@@ -44,14 +39,6 @@ afterEach(() => {
 });
 
 describe('base API', () => {
-  interface AppViewProps {
-    bar: string;
-  }
-
-  interface AppViewProps {
-    version: string;
-  }
-
   interface DashboardViewProps {
     version?: string;
     test?: string;
@@ -224,7 +211,7 @@ describe('base API', () => {
         return this.state.list1.reduce((sum, item) => sum + item.count, 0);
       }
 
-      component(props: HomeView1Props) {
+      component(_props: HomeView1Props) {
         const data = useConnector(() => this.getProps());
         renderFn();
         return (

@@ -1,6 +1,3 @@
-/* eslint-disable no-undef-init */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { multiOptional, ServiceIdentifier } from 'reactant-di';
 
 import {
@@ -55,7 +52,7 @@ export const dynamic: Dynamic =
       try {
         const services = this[containerKey]!.getAll(serviceIdentifierOrName);
         value = !multipleInject ? services[0] : services;
-      } catch (e) {
+      } catch {
         //
       }
       dynamicModules.set(serviceIdentifierOrName, {

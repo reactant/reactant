@@ -62,7 +62,7 @@ test('subscribe in constructor', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -188,7 +188,7 @@ test('subscribe in non-constructor', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -308,7 +308,7 @@ test('watch multiple values', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -412,7 +412,7 @@ test('watch about define `isEqual`', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),

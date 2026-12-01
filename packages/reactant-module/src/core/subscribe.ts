@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-asserted-optional-chain */
 import { Unsubscribe } from 'redux';
 import { Subscribe } from '../interfaces';
 import { storeKey, subscriptionsKey, unsubscriptionsKey } from '../constants';
@@ -41,7 +40,8 @@ const subscribe: Subscribe = (service, listener, { immediate } = {}) => {
     throw new Error(`The 'listener' should be a function.`);
   }
   let unsubscribe: Unsubscribe;
-  if (service[storeKey]) {
+  const store = service[storeKey];
+  if (store) {
     if (immediate) {
       try {
         listener();
@@ -49,7 +49,7 @@ const subscribe: Subscribe = (service, listener, { immediate } = {}) => {
         console.error(error);
       }
     }
-    unsubscribe = service[storeKey]?.subscribe(listener)!;
+    unsubscribe = store.subscribe(listener);
   } else {
     // When constructing
     const subscriptions = service[subscriptionsKey] ?? [];
@@ -62,7 +62,7 @@ const subscribe: Subscribe = (service, listener, { immediate } = {}) => {
           console.error(error);
         }
       }
-      _unsubscribe = service[storeKey]?.subscribe(listener)!;
+      _unsubscribe = service[storeKey]!.subscribe(listener);
     });
     unsubscribe = () => {
       return _unsubscribe();

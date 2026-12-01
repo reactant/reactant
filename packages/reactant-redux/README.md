@@ -23,7 +23,7 @@ const counter = redux({
       type === 'increase' ? state + payload : state,
   },
   actions: {
-    increase: num => dispatch =>
+    increase: (num) => (dispatch) =>
       dispatch({
         type: 'increase',
         payload: num,

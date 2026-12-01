@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  ViewModule,
-  injectable,
-  useConnector,
-  action,
-  state,
-} from 'reactant';
+import { ViewModule, injectable, useConnector, action, state } from 'reactant';
 import { delegate } from 'reactant-share';
 
 @injectable({

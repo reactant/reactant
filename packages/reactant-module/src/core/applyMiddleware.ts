@@ -31,7 +31,6 @@ const applyMiddleware = (...args: Middleware[]) => {
   return class extends PluginModule {
     readonly [storeKey]?: Store;
 
-    // eslint-disable-next-line prefer-spread
     enhancer = applyMiddlewareWithRedux.apply(null, args);
   };
 };

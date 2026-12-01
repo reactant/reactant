@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable no-param-reassign */
 import {
   injectable,
   inject,
@@ -55,7 +53,7 @@ test('base model with `useValue`', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -128,7 +126,7 @@ test('base model with `useFactory`', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {},
+    load: (..._args: any[]) => {},
     dynamicModules: new Map(),
     pluginHooks: {
       middleware: [],
@@ -180,7 +178,7 @@ test('base model with `useValue` and `enablePatches`', () => {
   const actionFn = vi.fn();
 
   class Logger extends PluginModule {
-    middleware: ReactantMiddleware = (store) => (next) => (_action) => {
+    middleware: ReactantMiddleware = () => (next) => (_action) => {
       actionFn(_action);
       return next(_action);
     };
@@ -201,7 +199,7 @@ test('base model with `useValue` and `enablePatches`', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),

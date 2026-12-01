@@ -8,8 +8,8 @@ Reactant provides a plugin for routing: reactant-router.
 
 ## API
 
-* [ReactantRouter](../api/reactant-router/classes/Router.md)
-* [IRouterOptions](../api/reactant-router/interfaces/IRouterOptions.md)
+- [ReactantRouter](../api/reactant-router/classes/Router.md)
+- [IRouterOptions](../api/reactant-router/interfaces/IRouterOptions.md)
 
 ## Installation
 
@@ -29,9 +29,7 @@ import { Router } from 'reactant-router';
 import { HomeView } from './views';
 
 const app = createApp({
-  modules: [
-    Router,
-  ],
+  modules: [Router],
   main: HomeView,
   render,
   devOptions: {

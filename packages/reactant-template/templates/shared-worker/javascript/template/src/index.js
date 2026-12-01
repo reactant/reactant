@@ -10,7 +10,12 @@ createSharedApp({
     name: 'SharedWorkerApp',
     port: 'client',
     type: 'SharedWorker',
-    worker: typeof SharedWorker === 'undefined' ? undefined : new SharedWorker(new URL('./worker.js', import.meta.url), { type: 'module' }),
+    worker:
+      typeof SharedWorker === 'undefined'
+        ? undefined
+        : new SharedWorker(new URL('./worker.js', import.meta.url), {
+            type: 'module',
+          }),
   },
 }).then((app) => {
   app.bootstrap(document.getElementById('app'));

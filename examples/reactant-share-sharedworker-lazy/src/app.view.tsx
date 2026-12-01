@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/* eslint-disable react/function-component-definition */
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import React, { useState, FunctionComponent } from 'react';
 import { Switch, Route } from 'reactant-web';
 import { ViewModule, injectable, useConnector } from 'reactant';
@@ -10,11 +7,9 @@ import { TodoListView } from './todoList.view';
 import { CounterView } from './counter.view';
 import style from './style.module.css';
 
-const Link: FunctionComponent<React.PropsWithChildren<{ active: boolean; onClick: () => any }>> = ({
-  active,
-  children,
-  onClick,
-}) => {
+const Link: FunctionComponent<
+  React.PropsWithChildren<{ active: boolean; onClick: () => any }>
+> = ({ active, children, onClick }) => {
   return (
     <div onClick={onClick} style={{ color: active ? 'red' : 'black' }}>
       {children}
@@ -71,11 +66,9 @@ export class AppView extends ViewModule {
   }
 
   load() {
-    import('./lazyModule').then(
-      ({ fn }) => {
-        fn();
-      }
-    );
+    import('./lazyModule').then(({ fn }) => {
+      fn();
+    });
   }
 
   component() {

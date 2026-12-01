@@ -106,8 +106,8 @@ export class CounterView extends ViewModule {
 2. Add custom Next.js app in `pages/_app.tsx` file.
 
 ```tsx
-import { createServerApp } from "reactant-ssr";
-import { CounterView } from "../src/index";
+import { createServerApp } from 'reactant-ssr';
+import { CounterView } from '../src/index';
 
 export const app = createServerApp({
   modules: [CounterView],
@@ -119,8 +119,8 @@ export default app.bootstrap;
 3. Add home page routing page in `pages/index.tsx` file.
 
 ```tsx
-import { CounterView } from "../src/index";
-import { app } from "./_app";
+import { CounterView } from '../src/index';
+import { app } from './_app';
 
 export default app.container.get(CounterView).component;
 ```

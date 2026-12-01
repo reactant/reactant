@@ -1,4 +1,3 @@
-/* eslint-disable camelcase */
 import type { ReactNode } from 'react';
 import * as ReactDom from 'react-dom';
 
@@ -13,7 +12,10 @@ type RootNode = {
 };
 type ReactDomClient = {
   createRoot?: (container: Element | DocumentFragment) => RootNode;
-  hydrateRoot?: (container: Element | Document, children: ReactNode) => RootNode;
+  hydrateRoot?: (
+    container: Element | Document,
+    children: ReactNode
+  ) => RootNode;
 };
 type ReactDomInternals = {
   usingClientEntryPoint?: boolean;
@@ -31,7 +33,10 @@ const reactDomInternals = (
 ).__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
 
 const invokeClientEntryPoint = <T>(callback: () => T): T => {
-  if (!reactDomInternals || typeof reactDomInternals.usingClientEntryPoint !== 'boolean') {
+  if (
+    !reactDomInternals ||
+    typeof reactDomInternals.usingClientEntryPoint !== 'boolean'
+  ) {
     return callback();
   }
   reactDomInternals.usingClientEntryPoint = true;
@@ -48,7 +53,10 @@ const invokeCallback = (callback?: () => void) => {
   }
 };
 
-const renderWithCallback = (renderAction: () => void, callback?: () => void) => {
+const renderWithCallback = (
+  renderAction: () => void,
+  callback?: () => void
+) => {
   if (typeof ReactDom.flushSync === 'function') {
     ReactDom.flushSync(() => {
       renderAction();
@@ -69,7 +77,10 @@ export const createRoot = (container: Element | DocumentFragment) => {
   return root;
 };
 
-export const hydrateRoot = (container: Element | Document, children: ReactNode) => {
+export const hydrateRoot = (
+  container: Element | Document,
+  children: ReactNode
+) => {
   if (!hydrateConcurrentRoot) {
     throw new Error(`'hydrateRoot' requires react-dom@18 or above.`);
   }
@@ -121,7 +132,10 @@ export const hydrate: LegacyHydrate = ((
   let hydratedRoot: RootNode | undefined;
   renderWithCallback(() => {
     hydratedRoot = invokeClientEntryPoint(() =>
-      hydrateConcurrentRoot(container as Element | Document, element as ReactNode)
+      hydrateConcurrentRoot(
+        container as Element | Document,
+        element as ReactNode
+      )
     );
   }, callback);
   if (!hydratedRoot) {
@@ -131,20 +145,20 @@ export const hydrate: LegacyHydrate = ((
   return null;
 }) as LegacyHydrate;
 
-export const unmountComponentAtNode: LegacyUnmountComponentAtNode = (
-  (container: Parameters<LegacyUnmountComponentAtNode>[0]) => {
-    const root = roots.get(container as RootContainer);
-    if (root) {
-      root.unmount();
-      roots.delete(container as RootContainer);
-      return true;
-    }
-    if (createConcurrentRoot) {
-      return false;
-    }
-    return ReactDom.unmountComponentAtNode(container);
+export const unmountComponentAtNode: LegacyUnmountComponentAtNode = ((
+  container: Parameters<LegacyUnmountComponentAtNode>[0]
+) => {
+  const root = roots.get(container as RootContainer);
+  if (root) {
+    root.unmount();
+    roots.delete(container as RootContainer);
+    return true;
   }
-) as LegacyUnmountComponentAtNode;
+  if (createConcurrentRoot) {
+    return false;
+  }
+  return ReactDom.unmountComponentAtNode(container);
+}) as LegacyUnmountComponentAtNode;
 
 export const {
   findDOMNode,

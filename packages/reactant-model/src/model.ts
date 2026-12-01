@@ -24,7 +24,7 @@ type Actions<T extends Record<string, (...args: any[]) => any>> = {
 
 export const model = <
   S extends Record<string, any>,
-  A extends Record<string, (...args: any[]) => (state: S) => void>
+  A extends Record<string, (...args: any[]) => (state: S) => void>,
 >(
   scheme: Scheme<S, A>
 ): Actions<A> & Service<S> & S => {

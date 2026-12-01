@@ -109,7 +109,10 @@ describe('@injectable', () => {
     class Bar {
       public foo: Foo;
 
-      constructor(foo: any, public fooBar: FooBar) {
+      constructor(
+        foo: any,
+        public fooBar: FooBar
+      ) {
         this.foo = foo;
       }
     }
@@ -152,7 +155,7 @@ describe('@injectable', () => {
             this.optionalFoos = optionalFoos;
           }
         }
-        const bar = createContainer({
+        createContainer({
           ServiceIdentifiers: new Map(),
           modules: [],
         }).get(Bar);
@@ -184,7 +187,7 @@ describe('@injectable', () => {
         Foo,
         { provide: Foo0 },
         { provide: 'Foo1' },
-        { provide: 'Foo2', optional: true },
+        { provide: Foo2.name, optional: true },
         { provide: 'Foos', multi: true },
         { provide: 'OptionalFoos', multi: true, optional: true },
       ],
@@ -336,7 +339,11 @@ describe('@injectable', () => {
       deps: [Bar, Bar1, Foo],
     })
     class FooBar {
-      constructor(public bar: any, public bar1: any, public foo: any) {}
+      constructor(
+        public bar: any,
+        public bar1: any,
+        public foo: any
+      ) {}
     }
 
     const fooBar = createContainer({
@@ -377,7 +384,8 @@ describe('@injectable', () => {
       ],
     }).get(FooBar);
 
-    expect(fooBar.bar.foo instanceof Foo0).toBeTruthy();
+    expect(fooBar.bar.foo).toBeInstanceOf(Foo0);
+    expect(fooBar.bar.foo).not.toBeInstanceOf(Foo);
   });
 
   test('without metadata mode for changing deps other module with config', () => {

@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable no-use-before-define */
 import type {
   Store as ReduxStore,
   PreloadedState,
@@ -186,7 +184,10 @@ type Selector<T> = () => T;
 
 type Watcher<T> = (newValue: T, oldValue: T) => void;
 
-export type Watch = <P extends boolean, T extends P extends true ? any[] : any>(
+export type Watch = <
+  P extends boolean,
+  T extends (P extends true ? any[] : any),
+>(
   /**
    * Module instance
    */
@@ -268,9 +269,8 @@ export type PartialKeys<T, K extends keyof T> = Pick<T, Exclude<keyof T, K>> &
  * // counter.ts: `export const list = [''];`
  * type List = ImportType<typeof import('./counter'), 'list'>;
  */
-export type ImportType<T, K extends keyof T> = T extends Record<K, infer R>
-  ? R
-  : never;
+export type ImportType<T, K extends keyof T> =
+  T extends Record<K, infer R> ? R : never;
 
 /**
  * It's used to infer the type of `import()` class type
@@ -280,11 +280,12 @@ export type ImportType<T, K extends keyof T> = T extends Record<K, infer R>
  * // counter.ts: `export class Counter {}`
  * type Counter = ImportClass<typeof import('./counter'), 'Counter'>;
  */
-export type ImportClass<T, K extends keyof T> = T extends Record<K, infer S>
-  ? S extends new (...args: any[]) => infer R
-    ? R
-    : never
-  : never;
+export type ImportClass<T, K extends keyof T> =
+  T extends Record<K, infer S>
+    ? S extends new (...args: any[]) => infer R
+      ? R
+      : never
+    : never;
 export type Store = ReduxStore;
 
 export type DynamicModules = Map<any, { multiple: boolean; value: any }>;

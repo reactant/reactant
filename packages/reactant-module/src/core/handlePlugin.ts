@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable no-param-reassign */
 import { ReducersMapObject, Reducer, PreloadedState } from 'redux';
 import { type FunctionComponent } from 'react';
 import { PluginModule } from './plugin';

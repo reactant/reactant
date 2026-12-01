@@ -1,4 +1,4 @@
-/* eslint-disable no-console */
+import { isValidIdentifier } from '@babel/types';
 import { Command } from 'commander';
 import path from 'path';
 import chalk from 'chalk';
@@ -42,7 +42,7 @@ export const createGenerateCommand = (command: Command) => {
         let projectRootPath = currentPath;
         try {
           projectRootPath = lookupRoot(currentPath);
-        } catch (e) {
+        } catch {
           console.log(
             chalk.red('The command requires to be run in an Reactant project: ')
           );
@@ -92,10 +92,7 @@ export const createGenerateCommand = (command: Command) => {
           `../templates/${templateType}/${templateTestName}`
         );
         for (const file of files) {
-          try {
-            // eslint-disable-next-line no-eval
-            eval(`var ${file};`);
-          } catch (e) {
+          if (!isValidIdentifier(file)) {
             console.error(chalk.red(`${file} is not a valid name.`));
             break;
           }

@@ -2,51 +2,21 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "paths": {
-      "reactant": [
-        "./packages/reactant/src/index.ts"
-      ],
-      "reactant-di": [
-        "./packages/reactant-di/src/index.ts"
-      ],
-      "reactant-last-action": [
-        "./packages/reactant-last-action/src/index.ts"
-      ],
-      "reactant-model": [
-        "./packages/reactant-model/src/index.ts"
-      ],
-      "reactant-module": [
-        "./packages/reactant-module/src/index.ts"
-      ],
-      "reactant-native": [
-        "./packages/reactant-native/src/index.ts"
-      ],
-      "reactant-redux": [
-        "./packages/reactant-redux/src/index.ts"
-      ],
-      "reactant-router": [
-        "./packages/reactant-router/src/index.ts"
-      ],
-      "reactant-router-dom": [
-        "./packages/reactant-router-dom/src/index.ts"
-      ],
-      "reactant-share": [
-        "./packages/reactant-share/src/index.ts"
-      ],
-      "reactant-ssr": [
-        "./packages/reactant-ssr/src/index.ts"
-      ],
-      "reactant-storage": [
-        "./packages/reactant-storage/src/index.ts"
-      ],
-      "reactant-web": [
-        "./packages/reactant-web/src/index.ts"
-      ]
+      "reactant": ["./packages/reactant/src/index.ts"],
+      "reactant-di": ["./packages/reactant-di/src/index.ts"],
+      "reactant-last-action": ["./packages/reactant-last-action/src/index.ts"],
+      "reactant-model": ["./packages/reactant-model/src/index.ts"],
+      "reactant-module": ["./packages/reactant-module/src/index.ts"],
+      "reactant-native": ["./packages/reactant-native/src/index.ts"],
+      "reactant-redux": ["./packages/reactant-redux/src/index.ts"],
+      "reactant-router": ["./packages/reactant-router/src/index.ts"],
+      "reactant-router-dom": ["./packages/reactant-router-dom/src/index.ts"],
+      "reactant-share": ["./packages/reactant-share/src/index.ts"],
+      "reactant-ssr": ["./packages/reactant-ssr/src/index.ts"],
+      "reactant-storage": ["./packages/reactant-storage/src/index.ts"],
+      "reactant-web": ["./packages/reactant-web/src/index.ts"]
     },
-    "types": [
-      "node",
-      "react",
-      "vitest/globals"
-    ]
+    "types": ["node", "react", "vitest/globals"]
   },
   "include": [
     "globals.d.ts",
@@ -56,7 +26,5 @@
     "vitest.config.mts",
     "scripts/performance/*.ts"
   ],
-  "exclude": [
-    "packages/reactant/test/performance.tsx"
-  ]
+  "exclude": ["packages/reactant/test/performance.tsx"]
 }

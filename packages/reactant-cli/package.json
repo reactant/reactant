@@ -23,13 +23,14 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "@babel/types": "^7.29.15",
     "chalk": "3.0.0",
     "commander": "^5.1.0",
+    "cross-spawn": "^7.0.6",
     "envinfo": "^7.7.3",
     "fs-extra": "8.1.0",
     "installation": "^0.2.18",
-    "reactant-template": "workspace:^",
-    "cross-spawn": "^7.0.6"
+    "reactant-template": "workspace:^"
   },
   "scripts": {
     "build": "rimraf dist && tsdown --config ../../tsdown.config.mjs && tsc -p tsconfig.build.json"

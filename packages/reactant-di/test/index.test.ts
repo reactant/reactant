@@ -1,4 +1,10 @@
-import { injectable, createContainer, inject, optional, multiInject } from 'reactant-di';
+import {
+  injectable,
+  createContainer,
+  inject,
+  optional,
+  multiInject,
+} from 'reactant-di';
 
 test('decoration for interface', () => {
   interface FooInterface {
@@ -74,7 +80,7 @@ test('with useValue and useFactory config', () => {
   }
 
   @injectable()
-  class Bar {
+  class Bar implements BarInterface {
     constructor(
       @inject('Foo') public foo: FooInterface,
       @optional('Foo1') public foo1: FooInterface,
@@ -149,7 +155,10 @@ test('mix @optional/@inject about inheritance', () => {
 
   @injectable()
   class Bar1 extends Bar {
-    constructor(@optional() public foo: Foo, public foo1: Foo1) {
+    constructor(
+      @optional() public foo: Foo,
+      public foo1: Foo1
+    ) {
       super(foo);
     }
   }

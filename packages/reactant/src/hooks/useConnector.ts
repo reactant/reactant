@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 import { useContext } from 'react';
 import { useSelector, useStore } from 'react-redux';
 import { areShallowEqualWithObject, Container } from 'reactant-module';
@@ -58,7 +57,7 @@ export function useConnector<T>(
   } catch (e) {
     try {
       useStore();
-    } catch (error) {
+    } catch {
       console.error(`No class with a field decorated by '@state' is injected.`);
       throw e;
     }

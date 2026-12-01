@@ -13,10 +13,7 @@ if (!bundleFile) {
 const bundlePath = path.resolve(distAssetsDir, bundleFile);
 const bundle = fs.readFileSync(bundlePath, 'utf8');
 
-const expected = [
-  'reactant-share tree-shaking probe',
-  'typeof useLock',
-];
+const expected = ['reactant-share tree-shaking probe', 'typeof useLock'];
 
 const unexpected = [
   'reactant-share-app-lock:',

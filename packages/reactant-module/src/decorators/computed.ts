@@ -1,7 +1,3 @@
-/* eslint-disable no-return-assign */
-/* eslint-disable prefer-const */
-/* eslint-disable no-console */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSelectorWithArray } from '../utils';
 import { type Computed, computed as signalComputed } from '../core/signal';
 import { storeKey, enableAutoComputedKey } from '../constants';
@@ -70,7 +66,7 @@ export function computed(...args: any[]) {
         (that: Service) => {
           return [that[storeKey]?.getState()];
         },
-        // eslint-disable-next-line func-names
+
         function (this: Service) {
           return depsCallback(this);
         }

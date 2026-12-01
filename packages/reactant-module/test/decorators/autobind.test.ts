@@ -39,12 +39,12 @@ test('base `@autobind` decorate', () => {
     },
   });
   const counter = container.get(Counter);
-  const store = createStore({
+  createStore({
     modules,
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -117,12 +117,12 @@ test('`@autobind` decorate about inheritance', () => {
     },
   });
   const counter = container.get(Counter);
-  const store = createStore({
+  createStore({
     modules,
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {
+    load: (..._args: any[]) => {
       //
     },
     dynamicModules: new Map(),
@@ -167,7 +167,7 @@ test('`@autobind` decorate error', () => {
         defaultScope: 'Singleton',
       },
     });
-    const counter = container.get(Counter);
+    container.get(Counter);
   }).toThrow(
     /only be decorated by '@action' as a class method|Invalid property descriptor/
   );

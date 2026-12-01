@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-empty-function */
 import {
   injectable,
   createContainer,
@@ -51,7 +50,7 @@ test('`dispatch` without action type', () => {
     container,
     ServiceIdentifiers,
     loadedModules: new Set(),
-    load: (...args: any[]) => {},
+    load: (..._args: any[]) => {},
     dynamicModules: new Map(),
     pluginHooks: {
       middleware: [],
@@ -112,6 +111,6 @@ test('`dispatch` error', () => {
     },
   });
   expect(() => {
-    const counter = container.get(Counter);
+    container.get(Counter);
   }).toThrow();
 });

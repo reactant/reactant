@@ -12,6 +12,4 @@ createSharedApp({
     port: 'server',
     type: 'SharedWorker',
   },
-}).then((app) => {
-  // renderless
 });

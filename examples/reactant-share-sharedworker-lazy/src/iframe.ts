@@ -1,5 +1,9 @@
 import { render } from 'reactant-web';
-import { createSharedApp, RouterOptions, createHashHistory } from 'reactant-share';
+import {
+  createSharedApp,
+  RouterOptions,
+  createHashHistory,
+} from 'reactant-share';
 import type { IRouterOptions } from 'reactant-share';
 import { CounterView } from './counter.view';
 
@@ -18,7 +22,12 @@ createSharedApp({
     name: 'SharedWorkerApp',
     port: 'client',
     type: 'SharedWorker',
-    worker: typeof SharedWorker === 'undefined' ? undefined : new SharedWorker(new URL('./worker.ts', import.meta.url), { type: 'module' }),
+    worker:
+      typeof SharedWorker === 'undefined'
+        ? undefined
+        : new SharedWorker(new URL('./worker.ts', import.meta.url), {
+            type: 'module',
+          }),
     portName:
       globalThis.location.pathname === '/index.html' ? 'other' : 'default',
   },

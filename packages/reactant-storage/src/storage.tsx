@@ -1,5 +1,3 @@
-/* eslint-disable react/jsx-no-useless-fragment */
-/* eslint-disable consistent-return */
 import React, { PropsWithChildren, ReactNode } from 'react';
 import {
   PluginModule,
@@ -11,7 +9,6 @@ import {
   nameKey,
   storeKey,
   getRef,
-  watch,
   signalMapKey,
   enableAutoComputedKey,
 } from 'reactant-module';
@@ -126,7 +123,7 @@ class ReactantStorage extends PluginModule {
     });
   }
 
-  middleware: Middleware = (store) => (next) => (_action) => {
+  middleware: Middleware = () => (next) => (_action) => {
     if (
       (this as Service)[enableAutoComputedKey] &&
       _action.type === REHYDRATE &&
@@ -227,7 +224,7 @@ class ReactantStorage extends PluginModule {
   afterCreateStore(store: Store) {
     this.paused = this.manualPersist;
     const { replaceReducer } = store;
-    // eslint-disable-next-line no-param-reassign
+
     store.replaceReducer = (reducer: Reducer) => {
       this.rehydrated = false;
       replaceReducer(reducer);

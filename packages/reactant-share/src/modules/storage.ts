@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-empty-interface */
 import { injectable, inject } from 'reactant';
 import {
   Storage as BaseReactantStorage,

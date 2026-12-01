@@ -6,7 +6,10 @@ import { BookView } from './book.view';
 
 @injectable()
 class BookListView extends ViewModule {
-  constructor(private books: Books, private bookView: BookView) {
+  constructor(
+    private books: Books,
+    private bookView: BookView
+  ) {
     super();
   }
 

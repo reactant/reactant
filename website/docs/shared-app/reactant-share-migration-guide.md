@@ -51,12 +51,12 @@ Use this rule of thumb when migrating:
 
 These lists are representative rather than exhaustive.
 
-| Import from | Typical APIs |
-| --- | --- |
-| `reactant` | `ViewModule`, `createApp`, `injectable`, `useConnector`, `action`, `state`, `computed`, `subscribe`, `watch`, `testBed` |
-| `reactant-share` | `createSharedApp`, `delegate`, `useLock`, `PortDetector`, `Router`, `RouterOptions`, `Storage`, `StorageOptions`, `Coworker`, `CoworkerOptions`, `createCoworker`, `getCoworker`, `fork`, `mockPairTransports`, `createBroadcastTransport` |
-| `data-transport` | `createTransport` and other low-level transport factory APIs |
-| `reactant-last-action` | `LastAction`, `LastActionOptions`, `ILastActionOptions` |
+| Import from            | Typical APIs                                                                                                                                                                                                                               |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `reactant`             | `ViewModule`, `createApp`, `injectable`, `useConnector`, `action`, `state`, `computed`, `subscribe`, `watch`, `testBed`                                                                                                                    |
+| `reactant-share`       | `createSharedApp`, `delegate`, `useLock`, `PortDetector`, `Router`, `RouterOptions`, `Storage`, `StorageOptions`, `Coworker`, `CoworkerOptions`, `createCoworker`, `getCoworker`, `fork`, `mockPairTransports`, `createBroadcastTransport` |
+| `data-transport`       | `createTransport` and other low-level transport factory APIs                                                                                                                                                                               |
+| `reactant-last-action` | `LastAction`, `LastActionOptions`, `ILastActionOptions`                                                                                                                                                                                    |
 
 ## Before and after
 
@@ -146,13 +146,7 @@ import {
 After:
 
 ```ts
-import {
-  ViewModule,
-  injectable,
-  useConnector,
-  action,
-  state,
-} from 'reactant';
+import { ViewModule, injectable, useConnector, action, state } from 'reactant';
 import { delegate } from 'reactant-share';
 ```
 
