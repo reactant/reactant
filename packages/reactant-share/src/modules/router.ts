@@ -327,12 +327,7 @@ class ReactantRouter extends BaseReactantRouter {
             firstTrigger = true;
             return;
           }
-          const router = this._routers[this.portDetector.name];
-          this._changeRoutingOnSever(
-            this.portDetector.name,
-            router ?? this.defaultHistory,
-            Date.now()
-          );
+          this.restoreCachedRoute();
         }
       }
     );
@@ -354,12 +349,7 @@ class ReactantRouter extends BaseReactantRouter {
             firstTrigger = true;
             return;
           }
-          const router = this._routers[this.portDetector.name];
-          this._changeRoutingOnSever(
-            this.portDetector.name,
-            router ?? this.defaultHistory,
-            Date.now()
-          );
+          this.restoreCachedRoute();
         }
       }
     );
@@ -367,6 +357,16 @@ class ReactantRouter extends BaseReactantRouter {
       stopWatchingRehydrated();
       stopWatchingIsFirstRendering();
     };
+  }
+
+  private restoreCachedRoute() {
+    const { name } = this.portDetector;
+    // Local hydration may finish in the same millisecond as initialization.
+    this.applyRoutingOnServer(
+      name,
+      this._routers[name] ?? this.defaultHistory,
+      Date.now()
+    );
   }
 
   compareRouter(router1: RouterState, router2: RouterState) {
@@ -392,10 +392,24 @@ class ReactantRouter extends BaseReactantRouter {
     timestamp: number,
     clientId?: string
   ) {
+    if (
+      !this.portDetector.isServerWorker &&
+      globalThis.document &&
+      this.lastRoutedTimestamp >= timestamp
+    ) {
+      return;
+    }
+    this.applyRoutingOnServer(name, router, timestamp, clientId);
+  }
+
+  private applyRoutingOnServer(
+    name: string,
+    router: RouterState,
+    timestamp: number,
+    clientId?: string
+  ) {
     if (!this.portDetector.isServerWorker && globalThis.document) {
-      // Only update the latest routes
-      if (this.lastRoutedTimestamp >= timestamp) return;
-      this.lastRoutedTimestamp = timestamp;
+      this.lastRoutedTimestamp = Math.max(this.lastRoutedTimestamp, timestamp);
     }
     this._setRouters(name, router);
     if (name === this.portDetector.name) {

@@ -1886,6 +1886,8 @@ describe('base with storage and router', () => {
     expect(clientContainer.querySelector('#content')?.textContent).toBe('home');
   });
   test('base SPA mode with storage and cache routing', async () => {
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(42);
+    onTestFinished(() => clock.mockRestore());
     const storage = new MemoryStorage({
       'persist:root': '{"_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
       'persist:Router':
@@ -1937,9 +1939,12 @@ describe('base with storage and router', () => {
     expect(subscribeOnServerFn.mock.calls.length).toBe(0);
     await act(async () => {
       await app.bootstrap(serverContainer);
+      await new Promise<void>((resolve) => {
+        app.container.get(Storage).onRehydrated(resolve);
+      });
     });
 
-    await expect.poll(() => app.instance.router.currentPath).toBe('/counter');
+    expect(app.instance.router.currentPath).toBe('/counter');
 
     expect(onClientFn.mock.calls.length).toBe(0);
     expect(subscribeOnClientFn.mock.calls.length).toBe(0);
