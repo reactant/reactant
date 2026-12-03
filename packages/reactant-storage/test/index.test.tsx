@@ -166,36 +166,39 @@ describe('base API', () => {
       app.bootstrap(container);
     });
     await act(async () => {
-      await new Promise((resolve) => {
-        setTimeout(resolve);
+      await new Promise<void>((resolve) => {
+        app.container.get(Storage).onRehydrated(resolve);
       });
     });
-    // just wait for async rehydration
     expect(
       app.instance.bar.arrRehydrated.filter((i) => i === false).length
     ).toBe(1);
     expect(app.instance.bar.arrRehydrated.slice(-1)[0]).toBe(true);
-    expect(container.querySelector('#increase')?.textContent).toBe('1');
+    await vi.waitFor(() => {
+      expect(container.querySelector('#increase')?.textContent).toBe('1');
+    });
     act(() => {
       container
         .querySelector('#increase')!
         .dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
-    expect(container.querySelector('#increase')?.textContent).toBe('2');
-    await new Promise((resolve) => {
-      setTimeout(resolve, 100);
+    await vi.waitFor(() => {
+      expect(container.querySelector('#increase')?.textContent).toBe('2');
     });
     expect(app.store?.getState()).toEqual({
       bar: { test: 'test', _persist: { version: -1, rehydrated: true } },
       count: { num: 1, num1: 0, _persist: { version: -1, rehydrated: true } },
       _persist: { version: -1, rehydrated: true },
     });
-    expect(storage.data).toEqual({
-      'persist:root': '{"_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
-      'persist:bar':
-        '{"test":"\\"test\\"","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
-      'persist:count':
-        '{"num1":"0","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+    await vi.waitFor(() => {
+      expect(storage.data).toEqual({
+        'persist:root':
+          '{"_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+        'persist:bar':
+          '{"test":"\\"test\\"","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+        'persist:count':
+          '{"num1":"0","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+      });
     });
   });
 
@@ -429,13 +432,14 @@ describe('base API', () => {
       }
     }
 
+    let finishReads!: () => void;
+    const pendingRead = new Promise<void>((resolve) => {
+      finishReads = resolve;
+    });
     class AsyncMemoryStorage extends MemoryStorage {
-      getItem(key: string): Promise<string> {
-        return new Promise((resolve) => {
-          setTimeout(() => {
-            resolve(this.data[key]);
-          }, 1000);
-        });
+      async getItem(key: string): Promise<string> {
+        await pendingRead;
+        return super.getItem(key);
       }
     }
 
@@ -455,38 +459,38 @@ describe('base API', () => {
     act(() => {
       app.bootstrap(container);
     });
-    await act(async () => {
-      await new Promise((resolve) => {
-        setTimeout(resolve);
-      });
-    });
     expect(container.querySelector('#increase')?.textContent).toBeUndefined();
     expect(app.instance.bar.storage.rehydrated).toBe(false);
     await act(async () => {
+      finishReads();
       await app.instance.bar.promiseRehydrated;
     });
-    expect(container.querySelector('#increase')?.textContent).toBe('1');
     expect(app.instance.bar.storage.rehydrated).toBe(true);
+    await vi.waitFor(() => {
+      expect(container.querySelector('#increase')?.textContent).toBe('1');
+    });
     act(() => {
       container
         .querySelector('#increase')!
         .dispatchEvent(new MouseEvent('click', { bubbles: true }));
     });
-    expect(container.querySelector('#increase')?.textContent).toBe('2');
-    await new Promise((resolve) => {
-      setTimeout(resolve, 100);
+    await vi.waitFor(() => {
+      expect(container.querySelector('#increase')?.textContent).toBe('2');
     });
     expect(app.store?.getState()).toEqual({
       bar: { test: 'test', _persist: { version: -1, rehydrated: true } },
       count: { num: 1, num1: 0, _persist: { version: -1, rehydrated: true } },
       _persist: { version: -1, rehydrated: true },
     });
-    expect(storage.data).toEqual({
-      'persist:root': '{"_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
-      'persist:bar':
-        '{"test":"\\"test\\"","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
-      'persist:count':
-        '{"num1":"0","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+    await vi.waitFor(() => {
+      expect(storage.data).toEqual({
+        'persist:root':
+          '{"_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+        'persist:bar':
+          '{"test":"\\"test\\"","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+        'persist:count':
+          '{"num1":"0","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+      });
     });
   });
 });
