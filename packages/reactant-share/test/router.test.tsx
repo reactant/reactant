@@ -1885,7 +1885,7 @@ describe('base with storage and router', () => {
     expect(clientApp.instance.router.currentPath).toBe('/');
     expect(clientContainer.querySelector('#content')?.textContent).toBe('home');
   });
-  test('keeps a deferred route when a stale broadcast arrives', async () => {
+  test('orders remote routes independently of local navigation', async () => {
     const clock = vi.spyOn(Date, 'now').mockReturnValue(100);
     onTestFinished(() => clock.mockRestore());
     const app = await createSharedApp({
@@ -1904,7 +1904,7 @@ describe('base with storage and router', () => {
     const port = app.container.get(PortDetector);
     const visibility = vi
       .spyOn(port, 'disableSyncClient', 'get')
-      .mockReturnValue(true);
+      .mockReturnValue(false);
     onTestFinished(() => visibility.mockRestore());
     const { router } = app.instance;
     const initial = router.router!;
@@ -1912,8 +1912,16 @@ describe('base with storage and router', () => {
       ...initial,
       location: { ...initial.location, pathname: '/counter' },
     };
+
+    act(() => {
+      router['_changeRoutingOnClient'](port.name, pending, 100);
+      router['_changeRoutingOnClient'](port.name, initial, 100);
+    });
+    expect(router.currentPath).toBe('/');
+
+    visibility.mockReturnValue(true);
     router['_changeRoutingOnClient'](port.name, pending, 200);
-    router['_changeRoutingOnClient'](port.name, initial, 99);
+    router['_changeRoutingOnClient'](port.name, initial, 150);
 
     act(() => router.toBeRouted?.());
     expect(router.currentPath).toBe('/counter');
@@ -1923,6 +1931,13 @@ describe('base with storage and router', () => {
     await act(async () => router.push('/fresh'));
     act(() => router.toBeRouted?.());
     expect(router.currentPath).toBe('/fresh');
+    expect(router.toBeRouted).toBeNull();
+
+    router['_changeRoutingOnClient'](port.name, pending, 230);
+    visibility.mockReturnValue(false);
+    act(() => router['_changeRoutingOnClient'](port.name, initial, 230));
+    act(() => router.toBeRouted?.());
+    expect(router.currentPath).toBe('/');
   });
 
   test.each([false, true])(

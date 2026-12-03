@@ -394,6 +394,10 @@ class ReactantRouter extends BaseReactantRouter {
 
   private hasNavigated = false;
 
+  private lastRemoteRouteTimestamp = 0;
+
+  private remoteRouteRevision = 0;
+
   private recordNavigation() {
     this.hasNavigated = true;
     this.lastRoutedTimestamp = Date.now();
@@ -467,13 +471,16 @@ class ReactantRouter extends BaseReactantRouter {
     const isStale = () =>
       !!timestamp &&
       (this.lastRoutedTimestamp > timestamp ||
-        (this.hasNavigated && this.lastRoutedTimestamp === timestamp));
+        (this.hasNavigated && this.lastRoutedTimestamp === timestamp) ||
+        this.lastRemoteRouteTimestamp > timestamp);
     if (name !== this.portDetector.name || isStale()) return;
+    // Remote updates in the same millisecond still apply in arrival order.
+    if (timestamp) this.lastRemoteRouteTimestamp = timestamp;
+    const revision = ++this.remoteRouteRevision;
     const route = () => {
-      if (isStale()) return;
+      if (this.toBeRouted === route) this.toBeRouted = null;
+      if (revision !== this.remoteRouteRevision || isStale()) return;
       if (this.history && this.compareRouter(router, this.router!)) {
-        this.hasNavigated = true;
-        if (timestamp) this.lastRoutedTimestamp = timestamp;
         this.passiveRoute = true;
         this.history.push(router.location);
         this.passiveRoute = false;
