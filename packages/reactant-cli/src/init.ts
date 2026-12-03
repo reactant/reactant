@@ -32,6 +32,69 @@ interface Options {
   usePnp: boolean;
 }
 
+type PackageManager = 'npm' | 'pnpm' | 'yarn';
+
+const installDependencies = (
+  cwd: string,
+  manager: PackageManager,
+  verbose: boolean
+) => {
+  const installFlag = {
+    npm: '--workspaces=false',
+    pnpm: '--ignore-workspace',
+    yarn: '--enable-pnp',
+  }[manager];
+  const args = ['install', installFlag];
+  if (verbose) {
+    args.push(manager === 'pnpm' ? '--reporter=append-only' : '--verbose');
+  }
+  return spawn.sync(manager, args, { cwd, stdio: 'inherit' });
+};
+
+const moveProject = (staging: string, root: string, name: string) => {
+  if (!fs.existsSync(root)) {
+    fs.chmodSync(staging, 0o777 & ~process.umask());
+    fs.renameSync(staging, root);
+    return true;
+  }
+  if (!isSafeToCreateProjectIn(root, name)) return false;
+
+  // Claim the destination before moving files so concurrent init commands cannot overwrite each other.
+  const packageFile = path.join(root, 'package.json');
+  fs.copyFileSync(
+    path.join(staging, 'package.json'),
+    packageFile,
+    fs.constants.COPYFILE_EXCL
+  );
+  const addedFiles = [packageFile];
+  try {
+    for (const file of fs.readdirSync(staging)) {
+      if (file === 'package.json' || file === '.gitignore') continue;
+      const target = path.join(root, file);
+      if (file === 'README.md' && fs.existsSync(target)) continue;
+      fs.moveSync(path.join(staging, file), target);
+      addedFiles.push(target);
+    }
+
+    const gitignore = path.join(root, '.gitignore');
+    const templateIgnore = path.join(staging, '.gitignore');
+    if (fs.existsSync(gitignore)) {
+      const original = fs.readFileSync(gitignore, 'utf8');
+      const separator = original && !original.endsWith('\n') ? '\n' : '';
+      fs.appendFileSync(
+        gitignore,
+        separator + fs.readFileSync(templateIgnore, 'utf8')
+      );
+    } else {
+      fs.moveSync(templateIgnore, gitignore);
+    }
+    return true;
+  } catch (error) {
+    for (const file of addedFiles.reverse()) fs.removeSync(file);
+    throw error;
+  }
+};
+
 export const createInitCommand = (
   command: Command,
   packageJson: PackageJson
@@ -103,52 +166,60 @@ export const createInitCommand = (
           'reactant-cli',
           'reactant-native',
         ]);
-        fs.ensureDirSync(root);
-        if (!isSafeToCreateProjectIn(root, name)) {
+        if (fs.existsSync(root) && !isSafeToCreateProjectIn(root, name)) {
           process.exitCode = 1;
           return;
         }
 
-        fs.copySync(path.join(template, 'template'), root, {
-          overwrite: false,
-          filter: (file) => path.basename(file) !== 'gitignore',
-        });
-        fs.appendFileSync(
-          path.join(root, '.gitignore'),
-          fs.readFileSync(path.join(template, 'template/gitignore'))
-        );
-        fs.writeJsonSync(
-          path.join(root, 'package.json'),
-          {
-            name,
-            version: '0.0.1',
-            private: true,
-            ...manifest,
-          },
-          { spaces: 2 }
-        );
-
-        const manager = useNpm ? 'npm' : usePnp ? 'yarn' : 'pnpm';
-        const args = ['install'];
-        if (manager === 'pnpm') args.push('--ignore-workspace');
-        if (manager === 'npm') args.push('--workspaces=false');
-        if (manager === 'yarn') args.push('--enable-pnp');
-        if (verbose)
-          args.push(
-            manager === 'pnpm' ? '--reporter=append-only' : '--verbose'
+        const parent = path.dirname(root);
+        fs.ensureDirSync(parent);
+        const staging = fs.mkdtempSync(path.join(parent, '.reactant-'));
+        try {
+          fs.copySync(path.join(template, 'template'), staging);
+          fs.renameSync(
+            path.join(staging, 'gitignore'),
+            path.join(staging, '.gitignore')
           );
-        const result = spawn.sync(manager, args, {
-          cwd: root,
-          stdio: 'inherit',
-        });
-        if (result.error) throw result.error;
-        if (result.status !== 0) {
-          process.exitCode = result.status ?? 1;
-          return;
+          fs.writeJsonSync(
+            path.join(staging, 'package.json'),
+            { name, version: '0.0.1', private: true, ...manifest },
+            { spaces: 2 }
+          );
+
+          let manager: PackageManager = useNpm
+            ? 'npm'
+            : usePnp
+              ? 'yarn'
+              : 'pnpm';
+          let result = installDependencies(staging, manager, verbose);
+          if (
+            manager === 'pnpm' &&
+            (result.error as NodeJS.ErrnoException | undefined)?.code ===
+              'ENOENT'
+          ) {
+            manager = 'npm';
+            result = installDependencies(staging, manager, verbose);
+          }
+          if (result.error) throw result.error;
+          if (result.status !== 0) {
+            process.exitCode = result.status ?? 1;
+            return;
+          }
+          if (!moveProject(staging, root, name)) {
+            process.exitCode = 1;
+            return;
+          }
+          console.log(
+            `Created ${name}. Run ${manager} start in ${root} to start Vite.`
+          );
+        } catch (error) {
+          console.error(
+            chalk.red(error instanceof Error ? error.message : String(error))
+          );
+          process.exitCode = 1;
+        } finally {
+          fs.removeSync(staging);
         }
-        console.log(
-          `Created ${name}. Run ${manager} start in ${root} to start Vite.`
-        );
       }
     );
 };
