@@ -29,5 +29,35 @@ The static output is `website/out/`. Search uses an index bundled with the
 output. Set `BASE_PATH=/reactant` before building to serve from a subpath. Use
 the empty/default base path for `reactant.js.org`.
 
-Run `pnpm publish:docs` to build and publish the output to the repository's
-`gh-pages` branch. The output includes the existing `CNAME` and `.nojekyll`.
+## Deployment
+
+GitHub Pages serves the `gh-pages` branch at https://reactant.js.org. The output
+contains the existing `CNAME` and `.nojekyll`, so publishing keeps the custom
+domain.
+
+`pnpm deploy` is pnpm's built-in command for deploying workspace packages, not
+this package's `deploy` script. Running it in `website/` fails with
+`ERR_PNPM_NOTHING_TO_DEPLOY` and publishes nothing. Use one of these commands
+instead:
+
+```sh
+# In website/: rebuild the site, then publish it to gh-pages.
+pnpm run deploy
+
+# In the repository root: the equivalent command.
+pnpm deploy:docs
+```
+
+Both commands rebuild the site through Turbo, including the TypeDoc reference
+and the demo bundle, before publishing, so a stale `out/` is never shipped. To
+publish an export that is already built, run `pnpm run deploy:pages` in
+`website/`, or set `DEPLOY_DRY_RUN=1` to create the deploy commit without
+pushing.
+
+The publish script refuses to run when `out/` is incomplete or when it was built
+with a `BASE_PATH` that differs from the current environment.
+
+Every push to `master` that touches the site or the packages also rebuilds and
+publishes the site through `.github/workflows/deploy-pages.yml`, so the deployed
+site follows the branch. The workflow can also be started manually from the
+Actions tab.
