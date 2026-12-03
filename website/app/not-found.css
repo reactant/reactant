@@ -1,0 +1,104 @@
+.missing-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  overflow: clip;
+}
+
+/* The hex lattice and glow of the hero, centred on the cube. */
+.missing-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(
+      34rem 24rem at 50% 34%,
+      rgb(63 169 245 / 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      26rem 18rem at 60% 26%,
+      rgb(139 124 248 / 0.1),
+      transparent 70%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.5' viewBox='0 0 84 48.5'%3E%3Cpath d='M70 24.25 56 48.5H28L14 24.25 28 0h28zM0 24.25h14m56 0h14' fill='none' stroke='%233fa9f5' stroke-opacity='.16'/%3E%3C/svg%3E")
+      0 0 / 84px 48.5px;
+  mask: radial-gradient(ellipse 55% 65% at 50% 36%, #000 25%, transparent);
+  content: '';
+}
+
+.missing-header {
+  padding-block: 1.25rem;
+}
+
+.missing-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1rem 5rem;
+  text-align: center;
+}
+
+.missing-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  font: 700 clamp(6rem, 17vw, 11.5rem)/1 var(--font-display);
+  letter-spacing: -0.06em;
+}
+
+.missing-code > span {
+  background: linear-gradient(
+    180deg,
+    var(--color-fd-foreground) 30%,
+    color-mix(in srgb, var(--color-fd-foreground) 30%, transparent)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+.missing-cube {
+  --cube: clamp(4rem, 10.5vw, 6.6rem);
+  width: calc(var(--cube) * 1.8);
+  height: calc(var(--cube) * 1.8);
+}
+
+.missing-body h1 {
+  font: 700 clamp(2rem, 4.5vw, 3rem)/1.1 var(--font-display);
+  letter-spacing: -0.05em;
+}
+
+.missing-lede {
+  max-width: 32rem;
+  margin-top: 0.9rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.missing-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.4rem;
+  margin-top: 2.25rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.9rem;
+}
+
+.missing-links a:hover {
+  color: var(--color-fd-primary);
+}

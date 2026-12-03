@@ -715,26 +715,6 @@ reactant-example[data-ready] > .runtime-loading {
   text-align: center;
 }
 
-.section-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 1rem;
-  color: var(--color-fd-primary);
-  font: 600 0.78rem/1 var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-/* A small hexagon before each eyebrow, after the logo. */
-.section-eyebrow::before {
-  width: 0.7rem;
-  height: 0.62rem;
-  background: currentColor;
-  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
-  content: '';
-}
-
 .section-heading h2 {
   margin: 0;
   font-size: clamp(2.1rem, 4.6vw, 3.4rem);

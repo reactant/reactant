@@ -390,6 +390,27 @@ a:hover > .brand img,
   flex: none;
 }
 
+/* A mono label over headings, shared by every page. */
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  color: var(--color-fd-primary);
+  font: 600 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* A small hexagon before each eyebrow, after the logo. */
+.section-eyebrow::before {
+  width: 0.7rem;
+  height: 0.62rem;
+  background: currentColor;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  content: '';
+}
+
 .inner-page {
   padding-block: clamp(3rem, 8vw, 6.5rem) clamp(4rem, 9vw, 7rem);
 }
@@ -399,8 +420,7 @@ a:hover > .brand img,
   margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
-.inner-heading h1,
-.missing-page h1 {
+.inner-heading h1 {
   font: 700 clamp(2.75rem, 6vw, 4.6rem)/1.05 var(--font-display);
   letter-spacing: -0.065em;
   text-wrap: balance;
@@ -415,12 +435,6 @@ a:hover > .brand img,
 
 #nd-page :where(h1, h2, h3) {
   font-family: var(--font-display);
-}
-
-.missing-page {
-  display: grid;
-  justify-items: start;
-  gap: 1.2rem;
 }
 
 @media (max-width: 40rem) {
