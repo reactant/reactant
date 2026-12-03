@@ -1,12 +1,23 @@
-<a href="https://reactant.js.org/" target="_blank"><img src="https://raw.githubusercontent.com/unadlib/reactant/master/logo.svg" height="120" alt="Reactant Logo" /></a>
+<div align="center">
 
----
+<a href="https://reactant.js.org/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/banner-dark.svg">
+    <img alt="Reactant: build modular React apps" src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/banner-light.svg" width="100%">
+  </picture>
+</a>
 
-![Node CI](https://github.com/unadlib/reactant/workflows/Node%20CI/badge.svg)
-[![npm version](https://badge.fury.io/js/reactant.svg)](http://badge.fury.io/js/reactant)
-![license](https://img.shields.io/npm/l/reactant)
+[![CI](https://img.shields.io/github/actions/workflow/status/reactant/reactant/nodejs.yml?branch=master&style=flat-square&labelColor=18233b&label=CI&logo=github)](https://github.com/reactant/reactant/actions/workflows/nodejs.yml)
+[![npm](https://img.shields.io/npm/v/reactant?style=flat-square&labelColor=18233b&color=1f8ae0&logo=npm)](https://www.npmjs.com/package/reactant)
+[![downloads](https://img.shields.io/npm/dm/reactant?style=flat-square&labelColor=18233b&color=3f78f0)](https://www.npmjs.com/package/reactant)
+[![types](https://img.shields.io/npm/types/reactant?style=flat-square&labelColor=18233b&color=3178c6)](https://reactant.js.org/docs/api)
+[![license](https://img.shields.io/npm/l/reactant?style=flat-square&labelColor=18233b&color=7457ef)](./LICENSE)
 
-Reactant - A framework for building React applications
+**[Documentation](https://reactant.js.org/docs/intro)** · **[Examples](https://reactant.js.org/examples)** · **[API](https://reactant.js.org/docs/api)** · **[Blog](https://reactant.js.org/blog)** · **[Try it on StackBlitz](https://stackblitz.com/edit/reactant-ts)**
+
+</div>
+
+Reactant is a framework for building React applications. Modules hold state and behavior, dependency injection wires them together, and views stay small enough to read at a glance.
 
 ## Motivation
 
