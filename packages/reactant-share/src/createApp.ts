@@ -157,38 +157,43 @@ const createSharedTabApp = async <T, S extends any[], R extends Renderer<S>>(
     const app = createBaseApp(options);
     return app;
   }
-  let app: App<T, S, R>;
-  let isServer = false;
-  app = await Promise.race([
-    new Promise<App<T, S, R>>((resolve) => {
-      // TODO: clear locks for testing in SharedTab mode
-      useLock(`reactant-share-app-lock:${options.share.name}`, async () => {
-        if (!app) {
-          options.share.port = 'server';
-          app = createBaseApp(options);
-        } else {
-          options.share.transform?.('server');
-        }
-        isServer = true;
+  return new Promise<App<T, S, R>>((resolve, reject) => {
+    let app: App<T, S, R> | undefined;
+    let startupFailed = false;
+    const start = (port: Port) => {
+      options.share.port = port;
+      try {
+        app = createBaseApp(options);
         resolve(app);
-        return new Promise(() => {
-          //
+      } catch (error) {
+        startupFailed = true;
+        reject(error);
+      }
+    };
+
+    useLock(`reactant-share-app-lock:${options.share.name}`, async () => {
+      if (startupFailed) return;
+      if (app) {
+        options.share.transform?.('server');
+      } else {
+        start('server');
+      }
+      if (app) {
+        await new Promise<void>(() => {
+          // Hold the server lock until this tab closes.
         });
+      }
+    });
+
+    // A failed probe can mean the previous server went away. Keep waiting
+    // for the lock so this tab can take over.
+    void Promise.resolve()
+      .then(() => options.share.transports?.client?.emit(isClientName))
+      .catch(() => false)
+      .then((isClient) => {
+        if (isClient && !app && !startupFailed) start('client');
       });
-    }),
-    new Promise<App<T, S, R>>((resolve, reject) => {
-      Promise.resolve(options.share.transports?.client?.emit(isClientName))
-        .then((isClient) => {
-          // The lock may have made this tab the server while the client was waiting.
-          if (isClient && !isServer) {
-            options.share.port = 'client';
-            resolve(createBaseApp(options));
-          }
-        })
-        .catch(reject);
-    }),
-  ]);
-  return app;
+  });
 };
 
 /**
