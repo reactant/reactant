@@ -26,50 +26,96 @@
     'Space Grotesk', 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
+/*
+ * Brand palette. The blue is the logo's #3fa9f5; the violet and cyan come from
+ * the iridescent glass in the hero artwork.
+ */
+:root {
+  --brand-50: #eef8ff;
+  --brand-100: #d9efff;
+  --brand-200: #b6e0ff;
+  --brand-300: #84cdff;
+  --brand-400: #57b8fb;
+  --brand-500: #3fa9f5;
+  --brand-600: #1f8ae0;
+  --brand-700: #0a6dbd;
+  --brand-800: #0d5a98;
+  --brand-900: #114a7a;
+  --brand-violet: #8b7cf8;
+  --brand-cyan: #6ee7f9;
+  --brand-gradient: linear-gradient(
+    100deg,
+    #0a8ae0 0%,
+    #3f78f0 52%,
+    #7457ef 100%
+  );
+  --brand-glow:
+    0 0 0 1px rgb(63 169 245 / 0.22), 0 10px 30px -10px rgb(31 138 224 / 0.55);
+  --surface-glass: rgb(255 255 255 / 0.68);
+  --surface-glass-border: rgb(15 40 80 / 0.09);
+  --grid-line: rgb(10 70 140 / 0.07);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --brand-gradient: linear-gradient(
+    100deg,
+    #8ad8ff 0%,
+    #4fb2f7 42%,
+    #9b8cff 100%
+  );
+  --brand-glow:
+    0 0 0 1px rgb(111 195 255 / 0.3), 0 12px 40px -12px rgb(63 169 245 / 0.75);
+  --surface-glass: rgb(13 21 40 / 0.62);
+  --surface-glass-border: rgb(150 190 255 / 0.1);
+  --grid-line: rgb(120 170 255 / 0.06);
+}
+
 :root {
   color-scheme: light;
-  --color-fd-background: #f8faff;
-  --color-fd-foreground: #151b2f;
+  --color-fd-background: #f6f8fc;
+  --color-fd-foreground: #0c1527;
   --color-fd-card: #ffffff;
-  --color-fd-card-foreground: #151b2f;
+  --color-fd-card-foreground: #0c1527;
   --color-fd-popover: #ffffff;
-  --color-fd-popover-foreground: #151b2f;
-  --color-fd-primary: #304eaf;
+  --color-fd-popover-foreground: #0c1527;
+  --color-fd-primary: var(--brand-700);
   --color-fd-primary-foreground: #ffffff;
-  --color-fd-secondary: #edf1fa;
-  --color-fd-secondary-foreground: #263552;
-  --color-fd-muted: #eef2fa;
-  --color-fd-muted-foreground: #4d5d7b;
-  --color-fd-accent: #eaf0ff;
-  --color-fd-accent-foreground: #263e8a;
-  --color-fd-border: #dce4f1;
-  --color-fd-ring: #3859cb;
+  --color-fd-secondary: #eef3fa;
+  --color-fd-secondary-foreground: #1b2b45;
+  --color-fd-muted: #eef2f8;
+  --color-fd-muted-foreground: #55627a;
+  --color-fd-accent: #e6f2fe;
+  --color-fd-accent-foreground: #0a5a9c;
+  --color-fd-border: #dfe6f1;
+  --color-fd-ring: var(--brand-500);
   --page-width: 74rem;
   --fd-layout-width: 104rem;
 }
 
 .dark {
   color-scheme: dark;
-  --color-fd-background: #0a101f;
-  --color-fd-foreground: #f0f3fc;
-  --color-fd-card: #101a2f;
-  --color-fd-card-foreground: #f0f3fc;
-  --color-fd-popover: #131d31;
-  --color-fd-popover-foreground: #f0f3fc;
-  --color-fd-primary: #a7bdff;
-  --color-fd-primary-foreground: #101834;
-  --color-fd-secondary: #17243f;
-  --color-fd-secondary-foreground: #e4ebff;
-  --color-fd-muted: #141f35;
-  --color-fd-muted-foreground: #a7b4cf;
-  --color-fd-accent: #1b2a4a;
-  --color-fd-accent-foreground: #c7d5ff;
-  --color-fd-border: #26344e;
-  --color-fd-ring: #9fb4ff;
+  --color-fd-background: #060a14;
+  --color-fd-foreground: #e8eefc;
+  --color-fd-card: #0b1222;
+  --color-fd-card-foreground: #e8eefc;
+  --color-fd-popover: #0d1527;
+  --color-fd-popover-foreground: #e8eefc;
+  --color-fd-primary: #6fc3ff;
+  --color-fd-primary-foreground: #03101d;
+  --color-fd-secondary: #111b30;
+  --color-fd-secondary-foreground: #dbe6ff;
+  --color-fd-muted: #0f1729;
+  --color-fd-muted-foreground: #94a3c0;
+  --color-fd-accent: #132241;
+  --color-fd-accent-foreground: #cfe3ff;
+  --color-fd-border: #18233b;
+  --color-fd-ring: #6fc3ff;
 }
 
 html {
   scroll-padding-top: 5rem;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -77,6 +123,21 @@ body {
   margin: 0;
   background: var(--color-fd-background);
   color: var(--color-fd-foreground);
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand-500) 32%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(
+      in srgb,
+      var(--color-fd-muted-foreground) 35%,
+      transparent
+    )
+    transparent;
 }
 
 :where(a, button):focus-visible {
@@ -96,6 +157,35 @@ body {
 .brand img {
   width: 1.75rem;
   height: auto;
+  transition:
+    transform 600ms var(--ease-out-expo),
+    filter 300ms ease;
+}
+
+a:hover > .brand img,
+.brand:hover img {
+  /* The logo has threefold symmetry, so a third of a turn lands on itself. */
+  transform: rotate(120deg);
+  filter: drop-shadow(0 0 10px rgb(63 169 245 / 0.55));
+}
+
+.text-gradient {
+  background: var(--brand-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Frosted navigation bar. HomeLayout adds its own background below the top. */
+#nd-nav > div,
+#nd-subnav {
+  border-color: var(--surface-glass-border);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+}
+
+#nd-nav > div {
+  box-shadow: 0 1px 0 0 rgb(255 255 255 / 0.02);
 }
 
 .page-width {
@@ -145,31 +235,84 @@ body {
 }
 
 .site-button {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
   min-height: 2.85rem;
-  padding-inline: 1rem;
+  padding-inline: 1.15rem;
+  overflow: hidden;
   border: 1px solid transparent;
-  border-radius: 0.55rem;
-  background: var(--color-fd-primary);
-  color: var(--color-fd-primary-foreground);
+  border-radius: 0.7rem;
+  background: var(--brand-gradient);
+  box-shadow: var(--brand-glow);
+  color: #fff;
   font-size: 0.91rem;
   font-weight: 650;
   line-height: 1.25;
   text-decoration: none;
   transition:
+    transform 200ms var(--ease-out-expo),
+    box-shadow 200ms ease,
     background 150ms ease,
     border-color 150ms ease;
 }
 
-.site-button:hover {
-  background: color-mix(
-    in srgb,
-    var(--color-fd-primary) 90%,
-    var(--color-fd-primary-foreground)
+.dark .site-button {
+  color: #03101d;
+}
+
+/* A soft sheen that sweeps across on hover. */
+.site-button::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgb(255 255 255 / 0.35) 50%,
+    transparent 70%
   );
+  transform: translateX(-120%);
+  transition: transform 700ms var(--ease-out-expo);
+  content: '';
+}
+
+.site-button:hover {
+  transform: translateY(-1px);
+}
+
+.site-button:hover::after {
+  transform: translateX(120%);
+}
+
+.site-button-ghost {
+  border-color: var(--surface-glass-border);
+  background: var(--surface-glass);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  color: var(--color-fd-foreground);
+  backdrop-filter: blur(12px);
+}
+
+.dark .site-button-ghost {
+  color: var(--color-fd-foreground);
+}
+
+.site-button-ghost::after {
+  display: none;
+}
+
+.site-button-ghost:hover {
+  border-color: color-mix(in srgb, var(--brand-500) 45%, transparent);
+  background: color-mix(in srgb, var(--brand-500) 8%, var(--surface-glass));
+}
+
+.site-button svg {
+  width: 1.04rem;
+  height: 1.04rem;
+  flex: none;
 }
 
 .inner-page,
@@ -303,5 +446,18 @@ body {
   .site-footer-inner {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand img,
+  .site-button,
+  .site-button::after {
+    transition: none;
+  }
+
+  a:hover > .brand img,
+  .brand:hover img {
+    transform: none;
   }
 }
