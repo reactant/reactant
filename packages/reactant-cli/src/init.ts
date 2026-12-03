@@ -130,6 +130,8 @@ export const createInitCommand = (
 
         const manager = useNpm ? 'npm' : usePnp ? 'yarn' : 'pnpm';
         const args = ['install'];
+        if (manager === 'pnpm') args.push('--ignore-workspace');
+        if (manager === 'npm') args.push('--workspaces=false');
         if (manager === 'yarn') args.push('--enable-pnp');
         if (verbose)
           args.push(
