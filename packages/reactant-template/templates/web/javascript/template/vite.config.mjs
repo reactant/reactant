@@ -1,6 +1,7 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  test: { environment: 'jsdom' },
   server: { port: 7000 },
   resolve: {
     // Reactant 0.150.0 references an omitted copy of tslib in its ESM output.
