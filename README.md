@@ -96,7 +96,7 @@ cd my-app
 pnpm start
 ```
 
-The CLI uses TypeScript by default. Pass `--language javascript` for a JavaScript project, or `--type shared-tab` or `--type shared-worker` to start from a [Reactant Share](https://reactant.js.org/docs/shared-app) template. See the [CLI reference](https://reactant.js.org/docs/tooling/cli) for every option.
+The CLI uses TypeScript by default. Pass `--language javascript` for a JavaScript project, or `--type shared-tab` or `--type shared-worker` to start from a [Reactant Share](#reactant-share) template. See the [CLI reference](https://reactant.js.org/docs/tooling/cli) for every option.
 
 <details>
 <summary><b>Add Reactant to an existing React app</b></summary>
@@ -210,6 +210,115 @@ Every layer has one job. Views stay thin, services own the logic, and one store 
 </p>
 
 Read more about [components](https://reactant.js.org/docs/basic-tutorial/component), [view modules](https://reactant.js.org/docs/basic-tutorial/view-module), [service modules](https://reactant.js.org/docs/getting-started/concepts#service-module), and [plugin modules](https://reactant.js.org/docs/getting-started/concepts#plugin-module).
+
+## Reactant Share
+
+**One app, every tab.** [Reactant Share](./packages/reactant-share) runs your app once, in a SharedWorker or a host tab, and renders it in every window. Clients send actions to that one instance, and each change reaches all of them together.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/share-dark.svg">
+    <img alt="One server app runs in a SharedWorker. Two tabs, a detached window, and an iframe are its clients: their calls run in the server app, and its state syncs back to every client." src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/share-light.svg" width="100%">
+  </picture>
+</p>
+
+1. A client calls a module method through `delegate()`, for example from a click handler.
+2. The method runs in the server app, the one instance that holds the business logic.
+3. The server app syncs the new state back to every client, and the clients only render.
+
+<details>
+<summary><b>See the code for a counter shared through a SharedWorker</b></summary>
+<br>
+
+`app.view.tsx` defines the modules that the worker and every tab share:
+
+```tsx
+import React from 'react';
+import { ViewModule, injectable, useConnector, action, state } from 'reactant';
+import { delegate } from 'reactant-share';
+
+@injectable({ name: 'counter' })
+class Counter {
+  @state
+  count = 0;
+
+  @action
+  increase() {
+    this.count += 1;
+  }
+}
+
+@injectable()
+export class AppView extends ViewModule {
+  constructor(public counter: Counter) {
+    super();
+  }
+
+  component() {
+    const count = useConnector(() => this.counter.count);
+    return (
+      <button type="button" onClick={() => delegate(this.counter, 'increase')}>
+        {count}
+      </button>
+    );
+  }
+}
+```
+
+`index.tsx` starts a client in each tab:
+
+```tsx
+import { render } from 'reactant-web';
+import { createSharedApp } from 'reactant-share';
+import { AppView } from './app.view';
+
+createSharedApp({
+  modules: [],
+  main: AppView,
+  render,
+  share: {
+    name: 'SharedWorkerApp',
+    port: 'client',
+    type: 'SharedWorker',
+    workerURL: 'worker.bundle.js',
+  },
+}).then((app) => {
+  app.bootstrap(document.getElementById('app'));
+});
+```
+
+`worker.tsx` runs the server app in the SharedWorker:
+
+```tsx
+import { createSharedApp } from 'reactant-share';
+import { AppView } from './app.view';
+
+createSharedApp({
+  modules: [],
+  main: AppView,
+  // The server app renders nothing.
+  render: () => {},
+  share: {
+    name: 'SharedWorkerApp',
+    port: 'server',
+    type: 'SharedWorker',
+  },
+});
+```
+
+</details>
+
+Scaffold a shared app with `pnpm dlx reactant-cli init my-app --type shared-worker`, or `--type shared-tab` when one tab should host it.
+
+| Mode                       | How it runs                                                         | Example                                                  |
+| :------------------------- | :------------------------------------------------------------------ | :------------------------------------------------------- |
+| SharedWorker               | The server app runs in a SharedWorker, and every tab is a client.   | [sharedworker](./examples/reactant-share-sharedworker)   |
+| Shared Tab                 | One tab hosts the server app for the others.                        | [sharedtab](./examples/reactant-share-sharedtab)         |
+| Detached window and iframe | Detached windows and embedded iframes join the same app as clients. | [hybrid](./examples/reactant-share-hybrid)               |
+| Coworker                   | Selected modules move into a dedicated worker.                      | [base-coworker](./examples/reactant-share-base-coworker) |
+| Custom transports          | Any data-transport port works, such as WebRTC.                      | [webrtc](./examples/reactant-share-webrtc)               |
+
+SharedWorker mode runs in Chrome, Edge 79+, Safari 16+, and Opera. The [shared app guide](https://reactant.js.org/docs/shared-app) covers routing, persistence, and state that stays local to a tab.
 
 ## Packages
 
