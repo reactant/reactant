@@ -1885,114 +1885,145 @@ describe('base with storage and router', () => {
     expect(clientApp.instance.router.currentPath).toBe('/');
     expect(clientContainer.querySelector('#content')?.textContent).toBe('home');
   });
-  test('base SPA mode with storage and cache routing', async () => {
-    const clock = vi.spyOn(Date, 'now').mockReturnValue(42);
-    onTestFinished(() => clock.mockRestore());
-    const storage = new MemoryStorage({
-      'persist:root': '{"_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
-      'persist:Router':
-        '{"_routers":"{\\"default\\":{\\"location\\":{\\"pathname\\":\\"/counter\\",\\"search\\":\\"\\",\\"hash\\":\\"\\",\\"key\\":\\"w8w2qv\\",\\"query\\":{}},\\"action\\":\\"PUSH\\"}}","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
-    });
-
-    onClientFn = vi.fn();
-    subscribeOnClientFn = vi.fn();
-    onServerFn = vi.fn();
-    subscribeOnServerFn = vi.fn();
-
-    const app = await createSharedApp({
-      modules: [
-        Router,
-        {
-          provide: RouterOptions,
-          useValue: {
-            createHistory: () => createBrowserHistory(),
-          } as IRouterOptions,
-        },
-        Storage,
-        {
-          provide: StorageOptions,
-          useValue: {
-            storage,
-            blacklist: [],
-          } as IStorageOptions,
-        },
-        {
-          provide: 'EnableCacheRouting',
-          useFactory: (router: Router, storage: Storage) => {
-            storage.setStorage(router, {
-              whitelist: ['_routers'] as any,
-            });
-          },
-          deps: [Router, Storage],
-        },
-      ],
-      main: AppView,
-      render,
-      share: {
-        name: 'counter',
-        type: 'Base',
-      },
-    });
-    expect(onClientFn.mock.calls.length).toBe(0);
-    expect(subscribeOnClientFn.mock.calls.length).toBe(0);
-    expect(onServerFn.mock.calls.length).toBe(0);
-    expect(subscribeOnServerFn.mock.calls.length).toBe(0);
-    await act(async () => {
-      await app.bootstrap(serverContainer);
-      await new Promise<void>((resolve) => {
-        app.container.get(Storage).onRehydrated(resolve);
+  test.each([false, true])(
+    'SPA cache restore (navigate=%s)',
+    async (navigate) => {
+      const clock = vi.spyOn(Date, 'now').mockReturnValue(42);
+      onTestFinished(() => clock.mockRestore());
+      const storage = new MemoryStorage({
+        'persist:root':
+          '{"_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
+        'persist:Router':
+          '{"_routers":"{\\"default\\":{\\"location\\":{\\"pathname\\":\\"/counter\\",\\"search\\":\\"\\",\\"hash\\":\\"\\",\\"key\\":\\"w8w2qv\\",\\"query\\":{}},\\"action\\":\\"PUSH\\"}}","_persist":"{\\"version\\":-1,\\"rehydrated\\":true}"}',
       });
-    });
+      let finishReadingRoutes!: () => void;
+      const pendingRoutes = new Promise<void>((resolve) => {
+        finishReadingRoutes = resolve;
+      });
+      const getItem = storage.getItem.bind(storage);
+      storage.getItem = async (key) => {
+        if (key === 'persist:Router') await pendingRoutes;
+        return getItem(key);
+      };
 
-    expect(app.instance.router.currentPath).toBe('/counter');
+      onClientFn = vi.fn();
+      subscribeOnClientFn = vi.fn();
+      onServerFn = vi.fn();
+      subscribeOnServerFn = vi.fn();
 
-    expect(onClientFn.mock.calls.length).toBe(0);
-    expect(subscribeOnClientFn.mock.calls.length).toBe(0);
-    expect(onServerFn.mock.calls.length).toBe(0);
-    expect(subscribeOnServerFn.mock.calls.length).toBe(0);
-    expect(serverContainer.querySelector('#content')?.textContent).toBe('-0+');
+      const app = await createSharedApp({
+        modules: [
+          Router,
+          {
+            provide: RouterOptions,
+            useValue: {
+              createHistory: () => createBrowserHistory(),
+            } as IRouterOptions,
+          },
+          Storage,
+          {
+            provide: StorageOptions,
+            useValue: {
+              storage,
+              blacklist: [],
+            } as IStorageOptions,
+          },
+          {
+            provide: 'EnableCacheRouting',
+            useFactory: (router: Router, storage: Storage) => {
+              storage.setStorage(router, {
+                whitelist: ['_routers'] as any,
+              });
+            },
+            deps: [Router, Storage],
+          },
+        ],
+        main: AppView,
+        render,
+        share: {
+          name: 'counter',
+          type: 'Base',
+        },
+      });
+      expect(onClientFn.mock.calls.length).toBe(0);
+      expect(subscribeOnClientFn.mock.calls.length).toBe(0);
+      expect(onServerFn.mock.calls.length).toBe(0);
+      expect(subscribeOnServerFn.mock.calls.length).toBe(0);
+      await act(async () => {
+        await app.bootstrap(serverContainer);
+        if (navigate) await app.instance.router.push('/fresh');
+        const rehydrated = new Promise<void>((resolve) => {
+          app.container.get(Storage).onRehydrated(resolve);
+        });
+        finishReadingRoutes();
+        await rehydrated;
+      });
 
-    await act(async () => {
+      const expectedPath = navigate ? '/fresh' : '/counter';
+      expect(app.instance.router.currentPath).toBe(expectedPath);
+      expect(app.instance.router['_routers'].default?.location.pathname).toBe(
+        expectedPath
+      );
+      if (navigate) {
+        await act(async () => app.instance.router.push('/counter'));
+      }
+
+      expect(onClientFn.mock.calls.length).toBe(0);
+      expect(subscribeOnClientFn.mock.calls.length).toBe(0);
+      expect(onServerFn.mock.calls.length).toBe(0);
+      expect(subscribeOnServerFn.mock.calls.length).toBe(0);
+      expect(serverContainer.querySelector('#content')?.textContent).toBe(
+        '-0+'
+      );
+
+      await act(async () => {
+        await Promise.resolve();
+      });
+
+      expect(onClientFn.mock.calls.length).toBe(0);
+      expect(subscribeOnClientFn.mock.calls.length).toBe(0);
+      expect(onServerFn.mock.calls.length).toBe(0);
+      expect(subscribeOnServerFn.mock.calls.length).toBe(0);
+
+      expect(serverContainer.querySelector('#content')?.textContent).toBe(
+        '-0+'
+      );
+
+      act(() => {
+        serverContainer
+          .querySelector('#increase')!
+          .dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+
+      await act(async () => {
+        await Promise.resolve();
+      });
+
+      expect(onClientFn.mock.calls.length).toBe(0);
+      expect(subscribeOnClientFn.mock.calls.length).toBe(0);
+      expect(onServerFn.mock.calls.length).toBe(0);
+      expect(subscribeOnServerFn.mock.calls.length).toBe(0);
+
+      expect(serverContainer.querySelector('#content')?.textContent).toBe(
+        '-1+'
+      );
+
+      act(() => {
+        serverContainer
+          .querySelector('#home')!
+          .dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+
       await Promise.resolve();
-    });
-
-    expect(onClientFn.mock.calls.length).toBe(0);
-    expect(subscribeOnClientFn.mock.calls.length).toBe(0);
-    expect(onServerFn.mock.calls.length).toBe(0);
-    expect(subscribeOnServerFn.mock.calls.length).toBe(0);
-
-    expect(serverContainer.querySelector('#content')?.textContent).toBe('-0+');
-
-    act(() => {
-      serverContainer
-        .querySelector('#increase')!
-        .dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    });
-
-    await act(async () => {
-      await Promise.resolve();
-    });
-
-    expect(onClientFn.mock.calls.length).toBe(0);
-    expect(subscribeOnClientFn.mock.calls.length).toBe(0);
-    expect(onServerFn.mock.calls.length).toBe(0);
-    expect(subscribeOnServerFn.mock.calls.length).toBe(0);
-
-    expect(serverContainer.querySelector('#content')?.textContent).toBe('-1+');
-
-    act(() => {
-      serverContainer
-        .querySelector('#home')!
-        .dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    });
-
-    await Promise.resolve();
-    expect(serverContainer.querySelector('#content')?.textContent).toBe('home');
-    expect(app.instance.router.currentPath).toBe('/');
-    expect(
-      app.store?.getState().Router._routers.default.location.pathname
-    ).toBe('/');
-  });
+      expect(serverContainer.querySelector('#content')?.textContent).toBe(
+        'home'
+      );
+      expect(app.instance.router.currentPath).toBe('/');
+      expect(
+        app.store?.getState().Router._routers.default.location.pathname
+      ).toBe('/');
+    }
+  );
 });
 
 describe('SharedWorker - createMemoryHistory', () => {

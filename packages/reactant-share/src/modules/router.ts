@@ -123,7 +123,7 @@ class ReactantRouter extends BaseReactantRouter {
     if (globalThis.document) {
       window.addEventListener('popstate', () => {
         if (!this.passiveRoute) {
-          this.lastRoutedTimestamp = Date.now();
+          this.recordNavigation();
         }
       });
     }
@@ -320,6 +320,7 @@ class ReactantRouter extends BaseReactantRouter {
       (rehydrated) => {
         if (!this.enableCacheRouting) {
           stopWatchingRehydrated();
+          return;
         }
         if (rehydrated) {
           stopWatchingRehydrated();
@@ -337,6 +338,7 @@ class ReactantRouter extends BaseReactantRouter {
       () => {
         if (!this.enableCacheRouting) {
           stopWatchingIsFirstRendering();
+          return;
         }
         const action = this.portDetector.lastAction
           .action as any as LocationChangeAction;
@@ -361,7 +363,11 @@ class ReactantRouter extends BaseReactantRouter {
 
   private restoreCachedRoute() {
     const { name } = this.portDetector;
-    // Local hydration may finish in the same millisecond as initialization.
+    if (this.hasNavigated) {
+      // Rehydration may have replaced the saved route while navigation was active.
+      if (this.router) this._setRouters(name, this.router);
+      return;
+    }
     this.applyRoutingOnServer(
       name,
       this._routers[name] ?? this.defaultHistory,
@@ -385,6 +391,13 @@ class ReactantRouter extends BaseReactantRouter {
    * The timestamp of the last routing.
    */
   lastRoutedTimestamp = isSharedWorker ? 0 : Date.now();
+
+  private hasNavigated = false;
+
+  private recordNavigation() {
+    this.hasNavigated = true;
+    this.lastRoutedTimestamp = Date.now();
+  }
 
   protected _changeRoutingOnSever(
     name: string,
@@ -413,6 +426,7 @@ class ReactantRouter extends BaseReactantRouter {
     }
     this._setRouters(name, router);
     if (name === this.portDetector.name) {
+      this.hasNavigated = true;
       if (this.portDetector.isWorkerMode) {
         this.dispatchChanged(router);
       } else if (this.compareRouter(router, this.router!)) {
@@ -450,15 +464,18 @@ class ReactantRouter extends BaseReactantRouter {
     router: RouterState,
     timestamp?: number
   ) {
-    // if the client is the non-origin of the routing, skip it
-    // or if the timestamp of the routing is earlier than the last routing, skip it
-    if (
-      name !== this.portDetector.name ||
-      (timestamp && this.lastRoutedTimestamp >= timestamp)
-    )
-      return;
+    if (name !== this.portDetector.name) return;
     const route = () => {
+      if (
+        timestamp &&
+        (this.lastRoutedTimestamp > timestamp ||
+          (this.hasNavigated && this.lastRoutedTimestamp === timestamp))
+      ) {
+        return;
+      }
       if (this.history && this.compareRouter(router, this.router!)) {
+        this.hasNavigated = true;
+        if (timestamp) this.lastRoutedTimestamp = timestamp;
         this.passiveRoute = true;
         this.history.push(router.location);
         this.passiveRoute = false;
@@ -483,6 +500,7 @@ class ReactantRouter extends BaseReactantRouter {
     return new Promise((resolve) => {
       const route = () => {
         if (name === this.portDetector.name) {
+          this.hasNavigated = true;
           // @ts-ignore
           super[action](...args);
           resolve(this.router);
@@ -540,6 +558,7 @@ class ReactantRouter extends BaseReactantRouter {
 
   protected dispatchChanged(router?: RouterState) {
     if (!router) return;
+    this.hasNavigated = true;
     this.store?.dispatch(
       this.onLocationChanged(router.location, router.action)!
     );
@@ -564,7 +583,7 @@ class ReactantRouter extends BaseReactantRouter {
       );
       this.dispatchChanged(router);
     } else {
-      this.lastRoutedTimestamp = Date.now();
+      this.recordNavigation();
       super.push(path, locationState);
     }
   }
@@ -584,14 +603,14 @@ class ReactantRouter extends BaseReactantRouter {
       );
       this.dispatchChanged(router);
     } else {
-      this.lastRoutedTimestamp = Date.now();
+      this.recordNavigation();
       super.replace(path, locationState);
     }
   }
 
   async go(n: number): Promise<void> {
     if (!this.portDetector.shared) {
-      this.lastRoutedTimestamp = Date.now();
+      this.recordNavigation();
       super.go(n);
       return;
     }
@@ -668,7 +687,7 @@ class ReactantRouter extends BaseReactantRouter {
 
   async goBack(): Promise<void> {
     if (!this.portDetector.shared) {
-      this.lastRoutedTimestamp = Date.now();
+      this.recordNavigation();
       super.goBack();
       return;
     }
@@ -706,7 +725,7 @@ class ReactantRouter extends BaseReactantRouter {
 
   async goForward(): Promise<void> {
     if (!this.portDetector.shared) {
-      this.lastRoutedTimestamp = Date.now();
+      this.recordNavigation();
       super.goForward();
       return;
     }

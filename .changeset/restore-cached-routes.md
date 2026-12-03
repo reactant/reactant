@@ -2,4 +2,4 @@
 'reactant-share': patch
 ---
 
-Restore a cached route even when storage rehydration and router initialization happen in the same millisecond.
+Restore cached routes during same-millisecond startup and retain routes requested while storage is rehydrating.
