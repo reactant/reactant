@@ -11,6 +11,7 @@ import {
 import type { IStorageOptions, IRouterOptions } from 'reactant-share';
 import localForage from 'localforage';
 import { AppView } from './app.view';
+import './style.css';
 
 createSharedApp({
   modules: [
