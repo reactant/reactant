@@ -7,6 +7,7 @@ import { ExamplePanel } from '@/components/example-panel';
 import { HeroMolecule } from '@/components/hero-molecule';
 import { Architecture } from '@/components/home/architecture';
 import { Features } from '@/components/home/features';
+import { Share } from '@/components/home/share';
 import { InstallCommand } from '@/components/install-command';
 import { RevealOnScroll } from '@/components/reveal';
 
@@ -64,6 +65,7 @@ export default function Home() {
 
       <Features />
       <Architecture />
+      <Share />
 
       <section
         className="page-width install-section"

@@ -1,0 +1,397 @@
+/*
+ * Windows stand on a tilted floor around the hub. Every size is in `em`, so
+ * the font size of the scene scales the whole picture.
+ */
+.share-scene {
+  --share-card: #fff;
+  --share-bar: #f3f7fd;
+  --share-edge: rgb(10 109 189 / 0.18);
+  --share-line: rgb(10 109 189 / 0.4);
+  position: relative;
+  height: 21em;
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+  font-size: 1.15rem;
+  perspective: 1500px;
+}
+
+.dark .share-scene {
+  --share-card: #0d182d;
+  --share-bar: #0a1325;
+  --share-edge: rgb(111 195 255 / 0.22);
+  --share-line: rgb(111 195 255 / 0.45);
+}
+
+.share-scene::before {
+  position: absolute;
+  inset: 10% 18% 0;
+  background: radial-gradient(
+    closest-side,
+    rgb(63 169 245 / 0.16),
+    transparent
+  );
+  filter: blur(30px);
+  content: '';
+}
+
+.share-floor {
+  position: absolute;
+  top: 63%;
+  left: 50%;
+  width: 40em;
+  height: 40em;
+  margin: -20em 0 0 -20em;
+  transform-style: preserve-3d;
+  transform: rotateX(64deg);
+  animation: share-orbit 22s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes share-orbit {
+  from {
+    transform: rotateX(64deg) rotateZ(-5deg);
+  }
+  to {
+    transform: rotateX(64deg) rotateZ(5deg);
+  }
+}
+
+/* The glow under the hub, which stands at (200, 300) of the floor. */
+.share-ring {
+  position: absolute;
+  top: 30em;
+  left: 20em;
+  width: 9em;
+  height: 9em;
+  margin: -4.5em 0 0 -4.5em;
+  border: 1px solid rgb(63 169 245 / 0.3);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(63 169 245 / 0.24),
+    rgb(63 169 245 / 0.05) 65%,
+    transparent
+  );
+  box-shadow:
+    0 0 0 1.4em rgb(63 169 245 / 0.035),
+    0 0 0 2.8em rgb(63 169 245 / 0.02);
+}
+
+.share-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--share-line);
+  stroke-dasharray: 4 5;
+  stroke-width: 1.4;
+}
+
+.share-pulse {
+  stroke-dasharray: 14 200;
+  stroke-linecap: round;
+  stroke-width: 3.2;
+}
+
+/* Actions travel from a window to the hub, state from the hub outward. */
+.share-pulse[data-step='action'] {
+  stroke: var(--brand-violet);
+  filter: drop-shadow(0 0 4px var(--brand-violet));
+  animation: share-to-hub 650ms ease-in both;
+}
+
+.share-pulse[data-step='state'] {
+  stroke: var(--brand-500);
+  filter: drop-shadow(0 0 4px var(--brand-500));
+  animation: share-to-tab 650ms ease-out both;
+}
+
+@keyframes share-to-hub {
+  from {
+    stroke-dashoffset: -100;
+  }
+  to {
+    stroke-dashoffset: 14;
+  }
+}
+
+@keyframes share-to-tab {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.share-shadow {
+  position: absolute;
+  width: 13em;
+  height: 4.5em;
+  margin: -2.25em 0 0 -6.5em;
+  border-radius: 50%;
+  rotate: z var(--turn);
+  background: radial-gradient(closest-side, rgb(4 20 50 / 0.28), transparent);
+}
+
+.dark .share-shadow {
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.55), transparent);
+}
+
+/*
+ * Upright parts stand perpendicular to the floor by rotating about their
+ * bottom edge, then turn about the floor's normal to face the hub.
+ */
+.share-hub,
+.share-window {
+  position: absolute;
+  transform: rotateZ(var(--turn, 0deg)) rotateX(-90deg);
+  transform-origin: 50% 100%;
+}
+
+.share-hub {
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  width: 9em;
+  margin-left: -4.5em;
+  padding-bottom: 0.9em;
+}
+
+.share-hub-core {
+  display: grid;
+  width: 4em;
+  height: 4em;
+  margin-bottom: 0.35em;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--brand-500) 55%, transparent);
+  border-radius: 1.15em;
+  background: var(--share-card);
+  box-shadow: 0 0 2em -0.2em rgb(63 169 245 / 0.5);
+  color: var(--brand-500);
+}
+
+.share-hub-core svg {
+  width: 2.6em;
+  height: 2.6em;
+}
+
+.share-hub[data-flash] .share-hub-core {
+  animation: share-flash 700ms ease-out;
+}
+
+@keyframes share-flash {
+  from {
+    box-shadow:
+      0 0 0 0 rgb(63 169 245 / 0.7),
+      0 0 2em -0.2em rgb(63 169 245 / 0.5);
+  }
+  to {
+    box-shadow:
+      0 0 0 1.4em rgb(63 169 245 / 0),
+      0 0 2em -0.2em rgb(63 169 245 / 0.5);
+  }
+}
+
+.share-hub b {
+  font: 650 0.78em/1.2 var(--font-mono);
+}
+
+.share-hub > span:last-child {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.64em;
+}
+
+.share-window {
+  width: 12.5em;
+  margin-left: -6.25em;
+  overflow: hidden;
+  border: 1px solid var(--share-edge);
+  border-radius: 0.9em;
+  background: var(--share-card);
+  box-shadow: 0 1.4em 2.6em -1.6em rgb(4 20 50 / 0.5);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.share-window[data-sending] {
+  border-color: var(--brand-violet);
+  box-shadow:
+    0 0 0 1px var(--brand-violet),
+    0 1.4em 2.6em -1.6em rgb(4 20 50 / 0.5);
+}
+
+.share-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  padding: 0.5em 0.7em;
+  border-bottom: 1px solid var(--share-edge);
+  background: var(--share-bar);
+}
+
+.share-window-bar i {
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: #ff6b6b;
+}
+
+.share-window-bar i:nth-child(2) {
+  background: #f8c35c;
+}
+
+.share-window-bar i:nth-child(3) {
+  background: #4fd18b;
+}
+
+.share-window-bar span {
+  margin-left: 0.45em;
+  color: var(--color-fd-muted-foreground);
+  font: 600 0.6em/1 var(--font-mono);
+}
+
+.share-window-body {
+  display: grid;
+  justify-items: center;
+  gap: 0.15em;
+  padding: 0.65em 0.8em 0.85em;
+}
+
+.share-window-body > span {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.62em;
+}
+
+.share-window-body output {
+  font: 700 2.3em/1.05 var(--font-display);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  animation: share-bump 700ms var(--ease-out-expo);
+}
+
+@keyframes share-bump {
+  from {
+    color: var(--brand-500);
+    transform: translateY(-0.1em) scale(1.14);
+  }
+}
+
+.share-window-body button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  margin-top: 0.4em;
+  padding: 0.42em 0.8em;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  color: #fff;
+  font: 600 0.66em/1 var(--font-sans);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: filter 150ms ease;
+}
+
+.dark .share-window-body button {
+  color: #03101d;
+}
+
+.share-window-body button:hover {
+  filter: brightness(1.08);
+}
+
+.share-window-body button svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.share-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.share-points li {
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 1rem;
+  background: var(--color-fd-card);
+}
+
+.share-points svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-fd-primary);
+}
+
+.share-points b {
+  display: block;
+  margin-bottom: 0.35rem;
+  font: 650 1rem/1.35 var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.share-points p {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 62rem) {
+  .share-scene {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 56rem) {
+  .share-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .share-points li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.9rem;
+  }
+
+  .share-points svg {
+    grid-row: span 2;
+    margin: 0.1rem 0 0;
+  }
+}
+
+@media (max-width: 43rem) {
+  .share-scene {
+    font-size: 0.58rem;
+  }
+
+  .share-window-body > span,
+  .share-window-body button span {
+    display: none;
+  }
+
+  .share-window-body button {
+    font-size: 0.9em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-floor,
+  .share-pulse,
+  .share-hub[data-flash] .share-hub-core,
+  .share-window-body output {
+    animation: none;
+  }
+}
