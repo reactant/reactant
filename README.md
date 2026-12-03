@@ -19,32 +19,62 @@
 
 Reactant is a framework for building React applications. Modules hold state and behavior, dependency injection wires them together, and views stay small enough to read at a glance.
 
-## Motivation
+## Why Reactant
 
-React is a JavaScript library for building user interfaces, but when we want to develop applications based on React, we often have to do a lot of building configuration and many other libraries choices(Picking and learning a React state library and router library, etc.). We also need to consider how our business logic should be abstracted and structured. Everyone who uses React practices their own perception of how React is built, but it doesn't allow us to quickly focus on the business logic itself. As the application business grows in size, we urgently need a framework that can be easily understood and maintained.
+React renders the interface, but an application needs more than views. Each team picks a state library and a router, decides how to structure its business logic, and works to keep that logic out of UI code. Redux keeps state immutable, yet it is only a container: how to organize the state is still up to you.
 
-And for the structured design of the application's business logic, separation of concern is a good idea. It requires clear boundaries of liability to avoid low maintainability when UI logic and business logic are mixed. We always want to focus on business logic when building applications. It is one of the business core values of an application. We want it to be easy to maintain, and test. Redux remains most popular state library in React. It is fully accord with immutable principles for React. Redux is just a state container, and we're often at a loss for how to really manage those states. We need a framework for scalable, loosely coupled and easily maintainable React applications.
+Reactant answers those questions with a framework inspired by Angular. Business logic lives in injectable classes that own their state, and views stay thin: they read that state and call methods. Clear boundaries keep large apps maintainable, and every module can be tested on its own.
 
----
-
-**In order to solve these problems, Reactant was created. It's a framework for React.**
-
-## Features
-
-- Dependency injection
-- Immutable state management
-- View module
-- Redux plug-in module
-- Test bed for unit testing and integration testing
-- Routing module
-- Persistence module
-- Module dynamics
-- [reactant-share - Shared web app support multiple browser windows](https://github.com/unadlib/reactant/tree/master/packages/reactant-share)
-  - Shared tab
-  - SharedWorker
-  - Detached window
-  - iframe
-- Server-side Rendering
+<table>
+<tbody><tr>
+<td width="50%" valign="top">
+<img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/icons/modules.svg" width="44" height="44" alt=""><br>
+<b><a href="https://reactant.js.org/docs/advanced-guides/di">Compose modules with dependency injection</a></b><br>
+Declare what a module needs in its constructor. Reactant builds the graph, and tests can replace any piece of it.
+</td>
+<td width="50%" valign="top">
+<img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/icons/state.svg" width="44" height="44" alt=""><br>
+<b><a href="https://reactant.js.org/docs/basic-tutorial/state-action">Mutable syntax, immutable state</a></b><br>
+Update state with plain assignments inside an <code>@action</code>. Redux and Mutative turn them into immutable updates.
+</td>
+</tr></tbody>
+<tbody><tr>
+<td width="50%" valign="top">
+<img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/icons/view.svg" width="44" height="44" alt=""><br>
+<b><a href="https://reactant.js.org/docs/basic-tutorial/view-module">Views render what they read</a></b><br>
+A <code>ViewModule</code> pairs a component with its services. <code>useConnector</code> subscribes it to the values it selects, so unrelated changes leave it alone.
+</td>
+<td width="50%" valign="top">
+<img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/icons/plugin.svg" width="44" height="44" alt=""><br>
+<b><a href="https://reactant.js.org/docs/advanced-guides/pluggable">Plug in what you need</a></b><br>
+Routing, persistence, and Redux middleware arrive as plugin modules that use the same injection.
+</td>
+</tr></tbody>
+<tbody><tr>
+<td width="50%" valign="top">
+<img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/icons/share.svg" width="44" height="44" alt=""><br>
+<b><a href="https://reactant.js.org/docs/shared-app">Share across tabs and workers</a></b><br>
+Run one app instance in a SharedWorker or a tab, and keep every window in sync with Reactant Share.
+</td>
+<td width="50%" valign="top">
+<img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/icons/dynamic.svg" width="44" height="44" alt=""><br>
+<b><a href="https://reactant.js.org/docs/advanced-guides/dynamic-modules">Load modules on demand</a></b><br>
+Split a large app into chunks: import a module with <code>import()</code> and add it to the running app with <code>load()</code>.
+</td>
+</tr></tbody>
+<tbody><tr>
+<td width="50%" valign="top">
+<img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/icons/test.svg" width="44" height="44" alt=""><br>
+<b><a href="https://reactant.js.org/docs/api/reactant/modules/testBed">Test any module in isolation</a></b><br>
+<code>testBed</code> creates the app without rendering, and lets you provide a stand-in for any dependency.
+</td>
+<td width="50%" valign="top">
+<img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/icons/platforms.svg" width="44" height="44" alt=""><br>
+<b><a href="https://reactant.js.org/docs/getting-started/react-native-cli">One model, every platform</a></b><br>
+Render the same modules on the web, in React Native, or on the server.
+</td>
+</tr></tbody>
+</table>
 
 ## Q&A
 
