@@ -298,48 +298,210 @@
   flex: none;
 }
 
-.home-examples {
-  margin: 0;
-  border: 1px solid #31415f;
-  border-radius: 0.95rem;
-  background: #101b32;
-  box-shadow: 0 18px 72px #0005;
-  --color-fd-primary: #c3d5ff;
-  --color-fd-muted-foreground: #a0afcf;
+/* Editor window around the live examples. It stays dark in both themes. */
+.showcase::before {
+  position: absolute;
+  z-index: -1;
+  inset: 8% 6% -6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgb(63 169 245 / 0.22),
+    rgb(139 124 248 / 0.1) 55%,
+    transparent
+  );
+  filter: blur(30px);
+  content: '';
+}
+
+.code-window {
+  position: relative;
+  padding: 1px;
+  border-radius: 1.1rem;
+  background: linear-gradient(
+    140deg,
+    rgb(111 195 255 / 0.6),
+    rgb(139 124 248 / 0.38) 38%,
+    rgb(160 190 255 / 0.1) 68%,
+    rgb(111 195 255 / 0.28)
+  );
+  box-shadow:
+    0 40px 100px -40px rgb(31 138 224 / 0.55),
+    0 24px 48px -24px rgb(3 10 25 / 0.5);
+  color: #e6edff;
+  color-scheme: dark;
+  --color-fd-primary: #9fd6ff;
+  --color-fd-muted-foreground: #8fa1c4;
   --color-fd-accent-foreground: #e8efff;
+  --color-fd-border: #1d2a45;
+  --color-fd-ring: #9fd6ff;
+}
+
+.code-window-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: calc(1.1rem - 1px);
+  background: #08101f;
+}
+
+.code-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3rem;
+  padding-inline: 1.1rem;
+  border-bottom: 1px solid #182540;
+  background: linear-gradient(#0e1829, #0a1324);
+}
+
+/* With tabs, the bar sits behind the tab list to form a single row. */
+.code-window[data-tabs] .code-window-bar {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+
+.code-window-dots {
+  display: inline-flex;
+  flex: none;
+  gap: 0.42rem;
+}
+
+.code-window-dots i {
+  width: 0.72rem;
+  height: 0.72rem;
+  border-radius: 50%;
+  background: #2a3955;
+}
+
+.code-window-dots i:nth-child(1) {
+  background: #ff6b6b;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+.code-window-dots i:nth-child(2) {
+  background: #f8c35c;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+.code-window-dots i:nth-child(3) {
+  background: #4fd18b;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15);
+}
+
+.code-window-title {
+  flex: 1;
+  overflow: hidden;
+  color: #7f91b4;
+  font: 500 0.8rem/1 var(--font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-window-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid rgb(79 209 139 / 0.25);
+  border-radius: 999px;
+  background: rgb(79 209 139 / 0.08);
+  color: #8fe3b5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.live-dot {
+  position: relative;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #4fd18b;
+}
+
+.live-dot::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: live-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  content: '';
+}
+
+@keyframes live-ping {
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.home-examples {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .home-examples [role='tablist'] {
-  min-height: 2.9rem;
-  gap: 1.4rem;
-  padding-inline: clamp(1rem, 3vw, 1.45rem);
+  min-height: 3rem;
+  gap: 0.25rem;
+  padding-inline: 5.2rem 10.5rem;
+  border-bottom: 1px solid #182540;
 }
 
 .home-examples [role='tab'] {
-  min-height: 2.75rem;
+  position: relative;
+  min-height: 3rem;
+  padding-inline: 0.85rem;
+  border: 0;
+  color: #8fa1c4;
   font-weight: 600;
+}
+
+.home-examples [role='tab']:hover {
+  color: #e8efff;
+}
+
+.home-examples [role='tab'][data-state='active'] {
+  color: #e8efff;
+}
+
+/* A glowing underline for the active tab. */
+.home-examples [role='tab'][data-state='active']::after {
+  position: absolute;
+  inset: auto 0.6rem -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6fc3ff, #9b8cff);
+  box-shadow: 0 0 12px rgb(111 195 255 / 0.8);
+  content: '';
 }
 
 .home-examples .home-demo-tab {
   padding: 0;
-  border-top: 1px solid #31415f;
   border-radius: 0;
-  background: #0b1426;
+  background: transparent;
 }
 
 .example-panel {
   display: grid;
   grid-template-columns: 1.16fr 0.84fr;
   overflow: hidden;
-  border: 1px solid #293858;
+  border: 1px solid #1d2a45;
   border-radius: 0.9rem;
-  background: #0b1426;
+  background: #08101f;
   color: #e6edff;
   color-scheme: dark;
   --color-fd-ring: #abc7ff;
 }
 
-.home-examples .example-panel {
+.code-window .example-panel {
   border: 0;
   border-radius: 0;
 }
@@ -350,38 +512,83 @@
   margin: 0;
 }
 
+.example-source {
+  background: linear-gradient(180deg, #0a1324, #08101f);
+}
+
 .example-preview {
+  position: relative;
   display: flex;
   flex-direction: column;
-  border-left: 1px solid #2a3a57;
-  background: linear-gradient(145deg, #111e36, #0c1528);
+  border-left: 1px solid #182540;
+  background:
+    radial-gradient(circle at 50% 45%, rgb(63 169 245 / 0.16), transparent 62%),
+    radial-gradient(rgb(148 180 255 / 0.13) 1px, transparent 1.4px) 0 0 / 18px
+      18px,
+    #0b1528;
 }
 
 .example-label {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  min-height: 2.7rem;
+  min-height: 2.6rem;
   padding-inline: clamp(1rem, 3vw, 1.45rem);
-  border-bottom: 1px solid #263655;
-  color: #a9b9d7;
-  font: 500 0.84rem/1.2 var(--font-mono);
+  border-bottom: 1px solid #172339;
+  color: #9fb0cf;
+  font: 500 0.8rem/1.2 var(--font-mono);
 }
 
 .example-label svg {
-  color: #abc9ff;
+  color: #6fc3ff;
 }
 
-.example-source pre {
+.example-label-hint {
+  margin-left: auto;
+  color: #5d6f93;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* Outranks Fumadocs' `.shiki:not(…)` so the variables below apply. */
+.example-source pre.shiki {
+  /* Fumadocs pads each line with these; the left one leaves a gutter. */
+  --padding-left: 2.85rem;
+  --padding-right: clamp(0.5rem, 2vw, 1rem);
   min-width: 0;
   margin: 0;
-  padding: 0.9rem clamp(1rem, 3vw, 1.45rem) 1.15rem;
+  padding: 1rem 0 1.25rem 0.4rem;
   background: transparent !important;
   font-size: 0.85rem;
-  line-height: 1.55;
+  line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   tab-size: 2;
+}
+
+.example-source pre code {
+  counter-reset: line;
+}
+
+/*
+ * Line numbers, like an editor gutter. Inline blocks keep wrapped lines
+ * indented without doubling the newlines between Shiki's line spans.
+ */
+.example-source pre .line {
+  display: inline-block;
+  width: 100%;
+  vertical-align: top;
+}
+
+.example-source pre .line::before {
+  position: absolute;
+  left: 0;
+  width: 1.6rem;
+  color: #3c4c6c;
+  text-align: right;
+  counter-increment: line;
+  content: counter(line);
+  user-select: none;
 }
 
 .example-preview-body {
@@ -459,13 +666,14 @@ reactant-example[data-ready] > .runtime-loading {
 }
 
 .runtime-controls .runtime-primary {
-  border-color: #a2bafd;
-  background: #bdceff;
-  color: #111c3b;
+  border-color: transparent;
+  background: linear-gradient(135deg, #8ad8ff, #6fb7ff 50%, #9b8cff);
+  box-shadow: 0 6px 20px -8px rgb(111 195 255 / 0.8);
+  color: #04121f;
 }
 
 .runtime-controls .runtime-primary:hover:not(:disabled) {
-  background: #e1e9ff;
+  background: linear-gradient(135deg, #a8e2ff, #8cc6ff 50%, #b3a8ff);
 }
 
 .runtime-controls .runtime-clear {
@@ -650,6 +858,14 @@ reactant-example[data-ready] > .runtime-loading {
 }
 
 @media (max-width: 62rem) {
+  .code-window-live-long {
+    display: none;
+  }
+
+  .home-examples [role='tablist'] {
+    padding-right: 6rem;
+  }
+
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     min-height: 0;
@@ -708,8 +924,18 @@ reactant-example[data-ready] > .runtime-loading {
 
   .example-preview {
     grid-row: 1;
-    border-bottom: 1px solid #2a3a57;
+    border-bottom: 1px solid #182540;
     border-left: 0;
+  }
+
+  .code-window-dots,
+  .code-window-live-long,
+  .example-label-hint {
+    display: none;
+  }
+
+  .home-examples [role='tablist'] {
+    padding-inline: 0.4rem 5.5rem;
   }
 
   .example-preview-body {
@@ -727,6 +953,10 @@ reactant-example[data-ready] > .runtime-loading {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .live-dot::after {
+    animation: none;
+  }
+
   .feature-link,
   .hero-eyebrow,
   .hero-eyebrow svg,

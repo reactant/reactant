@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import Link from 'next/link';
+import { CodeWindow } from '@/components/code-window';
 import { CommandPill } from '@/components/command-pill';
 import { ExamplePanel } from '@/components/example-panel';
 import { HeroMolecule } from '@/components/hero-molecule';
@@ -73,14 +74,16 @@ export default function Home() {
       </section>
 
       <section className="page-width showcase" aria-label="Live examples">
-        <Tabs items={['Counter', 'Computed cart']} className="home-examples">
-          <Tab value="Counter" className="home-demo-tab">
-            <ExamplePanel name="counter" />
-          </Tab>
-          <Tab value="Computed cart" className="home-demo-tab">
-            <ExamplePanel name="cart" />
-          </Tab>
-        </Tabs>
+        <CodeWindow tabs>
+          <Tabs items={['Counter', 'Computed cart']} className="home-examples">
+            <Tab value="Counter" className="home-demo-tab">
+              <ExamplePanel name="counter" />
+            </Tab>
+            <Tab value="Computed cart" className="home-demo-tab">
+              <ExamplePanel name="cart" />
+            </Tab>
+          </Tabs>
+        </CodeWindow>
       </section>
 
       <section

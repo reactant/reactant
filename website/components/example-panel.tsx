@@ -62,6 +62,7 @@ export async function ExamplePanel({ name }: { name: DemoName }) {
       <div className="example-preview">
         <div className="example-label">
           <Play aria-hidden="true" /> Live preview
+          <span className="example-label-hint">Reactant + React 18</span>
         </div>
         <div className="example-preview-body">
           <LiveDemo name={name} />
