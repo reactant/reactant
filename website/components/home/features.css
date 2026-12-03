@@ -1,0 +1,689 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  --viz-surface: #f2f6fc;
+  --viz-chip: #ffffff;
+  --viz-line: rgb(10 109 189 / 0.35);
+  --viz-text: #31415e;
+}
+
+.dark .bento {
+  --viz-surface: #0b1426;
+  --viz-chip: #101c33;
+  --viz-line: rgb(111 195 255 / 0.45);
+  --viz-text: #b9c7e3;
+}
+
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 1.25rem;
+  background: var(--color-fd-card);
+  box-shadow: 0 1px 2px rgb(10 30 60 / 0.04);
+  transform: perspective(1000px) rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 400ms var(--ease-out-expo),
+    border-color 200ms ease,
+    box-shadow 300ms ease;
+}
+
+.bento-card[data-span='2'] {
+  grid-column: span 2;
+}
+
+/* Spotlight that follows the pointer. */
+.bento-card::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(
+    24rem circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    rgb(63 169 245 / 0.1),
+    transparent 45%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+  content: '';
+}
+
+/* Gradient rim on hover. */
+.bento-card::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgb(63 169 245 / 0.7),
+    rgb(139 124 248 / 0.45) 40%,
+    transparent 70%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  content: '';
+}
+
+.bento-card:hover {
+  border-color: transparent;
+  box-shadow: 0 24px 60px -30px rgb(31 138 224 / 0.45);
+}
+
+.bento-card:hover::before,
+.bento-card:hover::after {
+  opacity: 1;
+}
+
+.bento-visual {
+  display: grid;
+  min-height: 12.5rem;
+  padding: 1.5rem;
+  place-items: center;
+  border-bottom: 1px solid var(--color-fd-border);
+  background:
+    radial-gradient(circle at 50% 120%, rgb(63 169 245 / 0.1), transparent 60%),
+    radial-gradient(var(--grid-line) 1px, transparent 1.4px) 0 0 / 16px 16px,
+    var(--viz-surface);
+  color: var(--viz-text);
+  font-size: 0.8rem;
+}
+
+.bento-copy {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.bento-copy h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.45rem;
+  font: 650 1.13rem/1.3 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.bento-copy h3 svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  color: var(--color-fd-primary);
+}
+
+.bento-copy p {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.bento-arrow {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--color-fd-primary);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition:
+    opacity 200ms ease,
+    transform 300ms var(--ease-out-expo);
+}
+
+.bento-card:hover .bento-arrow {
+  opacity: 1;
+  transform: rotate(-45deg);
+}
+
+/* Shared pieces of the small illustrations. */
+.viz-caption {
+  display: block;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.5rem;
+  background: var(--viz-chip);
+  color: var(--color-fd-foreground);
+  font: 500 0.78rem/1.4 var(--font-mono);
+  white-space: nowrap;
+}
+
+.viz-caption em {
+  color: var(--color-fd-primary);
+  font-style: normal;
+}
+
+.viz-node {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 6.4rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  background: var(--viz-chip);
+  box-shadow: 0 4px 14px -6px rgb(10 30 60 / 0.18);
+  text-align: center;
+}
+
+.viz-node span {
+  color: var(--color-fd-muted-foreground);
+  font: 500 0.68rem/1.2 var(--font-mono);
+}
+
+.viz-node b {
+  color: var(--color-fd-foreground);
+  font: 650 0.95rem/1.2 var(--font-display);
+}
+
+.viz-node[data-core] {
+  border-color: color-mix(in srgb, var(--brand-500) 55%, transparent);
+  box-shadow:
+    0 0 0 4px rgb(63 169 245 / 0.1),
+    0 8px 24px -8px rgb(31 138 224 / 0.45);
+}
+
+/* Dependency injection: values flow from providers to consumers. */
+.viz-di {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+}
+
+.viz-di-row,
+.viz-di-step {
+  display: flex;
+  align-items: center;
+}
+
+.viz-di-link {
+  position: relative;
+  width: clamp(2rem, 5vw, 4.5rem);
+  height: 2px;
+  background-image: linear-gradient(90deg, var(--viz-line) 50%, transparent 0);
+  background-size: 8px 2px;
+}
+
+.viz-di-link::after {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-500);
+  box-shadow: 0 0 10px var(--brand-500);
+  animation: viz-inject 2.4s var(--ease-out-expo) infinite;
+  content: '';
+}
+
+.viz-di-step:nth-child(3) .viz-di-link::after {
+  animation-delay: -1.2s;
+}
+
+@keyframes viz-inject {
+  from {
+    opacity: 0;
+    transform: translateX(clamp(2rem, 5vw, 4.5rem));
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+/* State: an action produces a new snapshot. */
+.viz-state {
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+}
+
+.viz-state-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.viz-state-row > svg {
+  width: 1.1rem;
+  color: var(--color-fd-primary);
+}
+
+.viz-snapshot {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.7rem;
+  background: var(--viz-chip);
+  text-align: center;
+}
+
+.viz-snapshot span {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.viz-snapshot code {
+  font: 500 0.82rem/1.3 var(--font-mono);
+}
+
+.viz-snapshot[data-next] {
+  border-color: color-mix(in srgb, var(--brand-500) 55%, transparent);
+  box-shadow: 0 0 0 4px rgb(63 169 245 / 0.1);
+  animation: viz-glow 3s ease-in-out infinite;
+}
+
+@keyframes viz-glow {
+  50% {
+    box-shadow: 0 0 0 6px rgb(63 169 245 / 0.18);
+  }
+}
+
+/* Selectors: only matching changes render. */
+.viz-select {
+  display: grid;
+  gap: 0.8rem;
+  width: 100%;
+  max-width: 19rem;
+}
+
+.viz-select .viz-caption {
+  justify-self: center;
+}
+
+.viz-select ul {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.viz-select li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.1rem 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.65rem;
+  background: var(--viz-chip);
+  opacity: 0.6;
+}
+
+.viz-select li span {
+  font: 500 0.75rem/1.3 var(--font-mono);
+}
+
+.viz-select li span:nth-child(2) {
+  grid-row: 2;
+  color: var(--color-fd-muted-foreground);
+}
+
+.viz-select li b {
+  grid-row: span 2;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-fd-muted);
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.7rem;
+}
+
+.viz-select li[data-hit] {
+  border-color: color-mix(in srgb, var(--brand-500) 50%, transparent);
+  opacity: 1;
+}
+
+.viz-select li[data-hit] b {
+  background: var(--brand-gradient);
+  color: #fff;
+}
+
+/* Wires between the parts of a diagram, drawn in its own pixels. */
+.viz-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--viz-line);
+  stroke-width: 1.25;
+}
+
+.viz-wires path:not([class]) {
+  stroke-dasharray: 3 4;
+}
+
+.viz-share,
+.viz-plugins {
+  position: relative;
+  width: 16rem;
+  height: 8.5rem;
+}
+
+/* Shared app: one worker broadcasts each update to every tab. */
+.viz-share-tab {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 6rem;
+  height: 1.75rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.55rem;
+  background: var(--viz-chip);
+  font-size: 0.74rem;
+}
+
+.viz-share-tab i {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 50%;
+  background: #4fd18b;
+  animation: viz-receive 2.8s ease-out infinite;
+}
+
+.viz-share-tab b {
+  margin-left: auto;
+  color: var(--color-fd-primary);
+  font: 650 0.8rem/1 var(--font-mono);
+}
+
+.viz-wire-pulse {
+  stroke: var(--brand-500);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 14;
+  filter: drop-shadow(0 0 3px rgb(63 169 245 / 0.9));
+  animation: viz-broadcast 2.8s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+@keyframes viz-broadcast {
+  55%,
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+/* Tabs light up as the update arrives. */
+@keyframes viz-receive {
+  0%,
+  45% {
+    box-shadow: 0 0 0 0 rgb(79 209 139 / 0.6);
+  }
+  75%,
+  to {
+    box-shadow: 0 0 0 6px rgb(79 209 139 / 0);
+  }
+}
+
+.viz-share-hub {
+  position: absolute;
+  top: 2.625rem;
+  left: 9.75rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  width: 6rem;
+}
+
+.viz-share-core {
+  position: relative;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--brand-500) 45%, transparent);
+  border-radius: 50%;
+  background: var(--viz-chip);
+  box-shadow: 0 0 24px -4px rgb(63 169 245 / 0.55);
+  color: var(--brand-500);
+}
+
+.viz-share-core svg {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+/* A ring leaves the hub with each update. */
+.viz-share-core::after {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--brand-500);
+  border-radius: inherit;
+  opacity: 0;
+  animation: viz-emit 2.8s ease-out infinite;
+  content: '';
+}
+
+@keyframes viz-emit {
+  from {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  40%,
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.viz-share-hub > span:last-child {
+  font: 600 0.72rem/1 var(--font-mono);
+}
+
+/* Plugins feed into the module that hosts them. */
+.viz-wire-flow {
+  stroke-dasharray: 4 5;
+  animation: viz-flow 1.2s linear infinite;
+}
+
+@keyframes viz-flow {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+.viz-plugins span {
+  position: absolute;
+  padding: 0.3rem 0.65rem;
+  border: 1px dashed var(--viz-line);
+  border-radius: 999px;
+  background: var(--viz-chip);
+  font-size: 0.75rem;
+  font-weight: 550;
+  line-height: 1.4;
+  white-space: nowrap;
+  animation: viz-float 4s ease-in-out infinite;
+}
+
+.viz-plugins span[data-side='left'] {
+  left: 0;
+}
+
+.viz-plugins span[data-side='right'] {
+  right: 0;
+  animation-delay: -2s;
+}
+
+.viz-plugins span[data-row='top'] {
+  top: 0.5rem;
+}
+
+.viz-plugins span[data-row='bottom'] {
+  bottom: 0.5rem;
+}
+
+.viz-plugins b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.65rem;
+  background: var(--brand-gradient);
+  box-shadow:
+    0 0 0 4px rgb(63 169 245 / 0.12),
+    0 8px 24px -8px rgb(31 138 224 / 0.6);
+  color: #fff;
+  font: 600 0.78rem/1 var(--font-mono);
+  transform: translate(-50%, -50%);
+}
+
+.dark .viz-plugins b,
+.dark .viz-select li[data-hit] b {
+  color: #03101d;
+}
+
+@keyframes viz-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* testBed: a passing test. Code stays dark in both themes. */
+.viz-test {
+  position: relative;
+  width: min(100%, 32rem);
+  overflow: hidden;
+  border: 1px solid #1d2a45;
+  border-radius: 0.85rem;
+  background: #08101f;
+  box-shadow: 0 18px 40px -24px rgb(3 10 25 / 0.8);
+}
+
+.viz-test pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: transparent !important;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.viz-test-pass {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgb(79 209 139 / 0.3);
+  border-radius: 999px;
+  background: rgb(79 209 139 / 0.1);
+  color: #8fe3b5;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.viz-test-pass i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #4fd18b;
+}
+
+/* Platforms. */
+.viz-platforms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.viz-platforms li {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.85rem 0.3rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.8rem;
+  background: var(--viz-chip);
+}
+
+.viz-platforms svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--color-fd-primary);
+}
+
+.viz-platforms b {
+  color: var(--color-fd-foreground);
+  font: 650 0.9rem/1 var(--font-display);
+}
+
+.viz-platforms code {
+  color: var(--color-fd-muted-foreground);
+  font: 500 0.62rem/1 var(--font-mono);
+  white-space: nowrap;
+}
+
+@media (max-width: 62rem) {
+  .bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Two columns leave the last card alone on its row. */
+  .bento-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 43rem) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-card[data-span='2'],
+  .bento-card:last-child {
+    grid-column: auto;
+  }
+
+  .bento-visual {
+    min-height: 11rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .viz-di-row {
+    transform: scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-card,
+  .bento-arrow {
+    transition: none;
+  }
+
+  .viz-di-link::after,
+  .viz-snapshot[data-next],
+  .viz-share-tab i,
+  .viz-share-core::after,
+  .viz-wire-pulse,
+  .viz-wire-flow,
+  .viz-plugins span {
+    animation: none;
+  }
+}

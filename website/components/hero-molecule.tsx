@@ -1,20 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-
-/** Hexagon corners of the logo in the poster's -1..1 box, flat side up. */
-const RADIUS = 0.705;
-// Rounded so the server and the browser render identical attributes.
-const round = (value: number) => Math.round(value * 1e4) / 1e4;
-const corners = Array.from({ length: 6 }, (_, i) => {
-  const angle = (i * Math.PI) / 3;
-  return [
-    round(RADIUS * Math.cos(angle)),
-    round(-RADIUS * Math.sin(angle)),
-  ] as const;
-});
-const spokes = [corners[0], corners[2], corners[4]];
-const point = ([x, y]: readonly [number, number]) => `${x} ${y}`;
+import {
+  logoCorners as corners,
+  logoPoint as point,
+  logoSpokes as spokes,
+} from './logo-mark';
 
 /**
  * The logo as a static picture. It shows until the 3D scene draws its first

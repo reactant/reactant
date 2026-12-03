@@ -1,43 +1,18 @@
-import {
-  ArrowRight,
-  Blocks,
-  BookOpen,
-  Layers3,
-  Network,
-  Play,
-} from 'lucide-react';
+import { ArrowRight, BookOpen, Play } from 'lucide-react';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import Link from 'next/link';
 import { CodeWindow } from '@/components/code-window';
 import { CommandPill } from '@/components/command-pill';
 import { ExamplePanel } from '@/components/example-panel';
 import { HeroMolecule } from '@/components/hero-molecule';
+import { Features } from '@/components/home/features';
 import { InstallCommand } from '@/components/install-command';
-
-const features = [
-  {
-    icon: Blocks,
-    title: 'Compose modules',
-    copy: 'Use constructor injection to share services across views and substitute them in tests.',
-    url: '/docs/advanced-guides/di',
-  },
-  {
-    icon: Layers3,
-    title: 'Keep state close',
-    copy: 'Declare state and actions together. Connect React views to the data they actually read.',
-    url: '/docs/basic-tutorial/state-action',
-  },
-  {
-    icon: Network,
-    title: 'Share across tabs',
-    copy: 'Synchronize app state across browser windows or host application logic in a SharedWorker.',
-    url: '/docs/shared-app',
-  },
-];
+import { RevealOnScroll } from '@/components/reveal';
 
 export default function Home() {
   return (
     <>
+      <RevealOnScroll />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-backdrop" aria-hidden="true" />
         <div className="page-width hero-grid">
@@ -86,21 +61,7 @@ export default function Home() {
         </CodeWindow>
       </section>
 
-      <section
-        className="page-width feature-section"
-        aria-labelledby="feature-title"
-      >
-        <h2 id="feature-title">Inside a Reactant app</h2>
-        <div className="feature-grid">
-          {features.map(({ icon: Icon, title, copy, url }) => (
-            <Link className="feature-link" key={title} href={url}>
-              <Icon aria-hidden="true" />
-              <h3>{title}</h3>
-              <p>{copy}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <Features />
 
       <section
         className="page-width install-section"
