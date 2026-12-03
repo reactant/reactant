@@ -76,16 +76,6 @@ Render the same modules on the web, in React Native, or on the server.
 </tr></tbody>
 </table>
 
-## Q&A
-
-1. How does it differ from Angular?
-
-It is different everywhere except for dependency injection.
-
-2. What is the biggest advantage of Reactant?
-
-It can architect a variety of large React projects. Reactant advocates a lightweight UI, separating the concerns of the application and UI to greatly enhance the maintainability of the project.
-
 ## Quick start
 
 Create an app with the CLI. It scaffolds a Vite project, installs the dependencies, and includes the decorator configuration Reactant needs.
@@ -353,43 +343,100 @@ The workspace also contains `reactant-router-native`, which is not published to 
 
 ## Documentation
 
-- [Getting Started](https://reactant.js.org/docs/intro)
-- [Tutorial](https://reactant.js.org/docs/category/basic-tutorial)
-- [Concepts](https://reactant.js.org/docs/getting-started/concepts)
-- [Advanced Guides](https://reactant.js.org/docs/category/advanced-guides)
-- [API Reference](https://reactant.js.org/docs/api/reactant/modules/createApp)
+<table>
+<tbody><tr>
+<td width="50%" valign="top"><a href="https://reactant.js.org/docs/intro"><b>Introduction</b></a><br>Why Reactant separates React views from stateful application modules.</td>
+<td width="50%" valign="top"><a href="https://reactant.js.org/docs/category/basic-tutorial"><b>Tutorial</b></a><br>State and actions, components, view modules, and dependency injection, one step at a time.</td>
+</tr></tbody>
+<tbody><tr>
+<td width="50%" valign="top"><a href="https://reactant.js.org/docs/getting-started/concepts"><b>Concepts</b></a><br>Service modules, view modules, bootstrapping, and plugin modules.</td>
+<td width="50%" valign="top"><a href="https://reactant.js.org/docs/category/advanced-guides"><b>Advanced guides</b></a><br>Dependency injection, plugins, routing, persistence, dynamic modules, server-side rendering, and hooks.</td>
+</tr></tbody>
+<tbody><tr>
+<td width="50%" valign="top"><a href="https://reactant.js.org/docs/shared-app"><b>Shared apps</b></a><br>Run one app across tabs, windows, and workers with Reactant Share.</td>
+<td width="50%" valign="top"><a href="https://reactant.js.org/docs/api"><b>API reference</b></a><br>Generated from the source of the core, plugin, and share packages.</td>
+</tr></tbody>
+</table>
 
-You can visit [reactant.js.org](https://reactant.js.org/) for more documentation.
+Also see the [examples](https://reactant.js.org/examples), the [CLI reference](https://reactant.js.org/docs/tooling/cli), the [performance tips](https://reactant.js.org/docs/resources/performance), and the [blog](https://reactant.js.org/blog).
 
-## License
+## FAQ
 
-Reactant is [MIT licensed](https://github.com/unadlib/reactant/blob/master/LICENSE).
+<details>
+<summary><b>How does Reactant differ from Angular?</b></summary>
+<br>
+It is different everywhere except for dependency injection. Reactant borrows the idea of injectable services, but it renders with React and keeps state in a Redux store that <code>@action</code> methods update immutably.
+</details>
+
+<details>
+<summary><b>What is the biggest advantage of Reactant?</b></summary>
+<br>
+It can architect a wide range of large React projects. Reactant keeps the UI lightweight and separates the concerns of the application from the UI, which greatly improves the maintainability of a project.
+</details>
+
+<details>
+<summary><b>Is Reactant based entirely on React?</b></summary>
+<br>
+Yes, so almost every library in the React ecosystem works with it. <code>reactant-storage</code> is a plugin module based on <code>redux-persist</code>, and <code>reactant-router</code> is based on <code>react-router</code>. With <code>PluginModule</code>, you can wrap almost any React library as a module of your own.
+</details>
+
+<details>
+<summary><b>Why is state immutable when <code>@action</code> methods mutate it?</b></summary>
+<br>
+Reactant's state management is built on Redux and Mutative. Redux keeps the shared state immutable, and Mutative lets an <code>@action</code> update that state with plain mutations.
+</details>
+
+<details>
+<summary><b>Can I use another state management library?</b></summary>
+<br>
+Yes. If no module uses <code>@state</code>, Reactant does not run Redux, so you can use any state library you need, such as MobX or MobX-State-Tree.
+</details>
+
+More answers are in the [FAQ](https://reactant.js.org/docs/resources/faq).
 
 ## Contributing
 
-Use Node.js 22.22.2+ (22.x) or 24.15+ and the pnpm version pinned in
-`package.json`. Install the workspace with `pnpm install --frozen-lockfile`.
-Run `pnpm lint` and `pnpm format:check` to check the source with Oxlint and
-Oxfmt. Use `pnpm format` to apply formatting.
-Stage the files for one change and run `pnpm commit` to compose a Conventional
-Commit with Commitizen.
+Contributions are welcome. Set up the workspace with Node.js 22.22.2+ (22.x) or 24.15+ and the pnpm version pinned in `package.json`:
 
-Run `pnpm changeset` when a change affects a published package. The Reactant
-packages share a fixed version. Maintainers can inspect the release plan with
-`pnpm changeset status` and apply it with `pnpm update:version`. Commit the
-version changes and lockfile together. The GitHub release workflow builds and
-tests the workspace before running `pnpm release`.
+```bash
+pnpm install --frozen-lockfile
+```
 
-`pnpm test` runs the development suite and the ES2015 inheritance tests.
-Use `pnpm test:prod` for production behavior, `pnpm test:useDefineForClassFields`
-for native class-field semantics and `pnpm test:watch` while editing.
+Stage the files for one change, then run `pnpm commit` to compose a Conventional Commit with Commitizen. Run `pnpm changeset` when a change affects a published package.
 
-`pnpm typecheck` checks the libraries, tests, examples and documentation site
-with TypeScript 7. `pnpm build` creates the package bundles with tsdown and
-emits declarations with the same compiler. The TypeDoc generators use private
-JavaScript compiler dependencies for their plugin APIs.
+| Command                                   | What it does                                                                         |
+| :---------------------------------------- | :----------------------------------------------------------------------------------- |
+| `pnpm lint`, `pnpm format:check`          | Check the source with Oxlint and Oxfmt.                                              |
+| `pnpm format`                             | Apply formatting.                                                                    |
+| `pnpm test`                               | Run the development suite and the ES2015 inheritance tests.                          |
+| `pnpm test:prod`                          | Test production behavior.                                                            |
+| `pnpm test:useDefineForClassFields`       | Test native class-field semantics.                                                   |
+| `pnpm test:watch`                         | Rerun the tests while editing.                                                       |
+| `pnpm typecheck`                          | Check the libraries, tests, examples, and documentation site with TypeScript 7.      |
+| `pnpm build`                              | Create the package bundles with tsdown and emit declarations with the same compiler. |
+| `pnpm build:examples`                     | Build every Vite example and its workspace dependencies.                             |
+| `pnpm exec turbo dev --filter=ts-counter` | Run one example locally.                                                             |
+| `pnpm test:treeshaking`                   | Check the production consumer bundles.                                               |
+| `pnpm check`                              | Run the workspace checks and builds through Turborepo.                               |
 
-`pnpm build:examples` builds every Vite example and its workspace
-dependencies. To run one locally, use `pnpm exec turbo dev --filter=ts-counter`.
-`pnpm test:treeshaking` checks the production consumer bundles.
-`pnpm check` runs the workspace checks and builds through Turborepo.
+The TypeDoc generators use private JavaScript compiler dependencies for their plugin APIs.
+
+<details>
+<summary><b>Releasing</b></summary>
+<br>
+
+The Reactant packages share a fixed version. Maintainers can inspect the release plan with `pnpm changeset status` and apply it with `pnpm update:version`. Commit the version changes and lockfile together. The GitHub release workflow builds and tests the workspace before running `pnpm release`.
+
+</details>
+
+## License
+
+Reactant is [MIT licensed](./LICENSE).
+
+<br>
+
+<p align="center">
+  <a href="https://reactant.js.org/"><img src="https://raw.githubusercontent.com/reactant/reactant/HEAD/logo.svg" width="44" alt="Reactant"></a>
+  <br>
+  <sub><a href="https://reactant.js.org/">reactant.js.org</a></sub>
+</p>
