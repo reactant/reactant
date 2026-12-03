@@ -7,8 +7,14 @@ import { repository } from '@/lib/site';
 import './landing.css';
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
+  const options = baseOptions();
   return (
-    <HomeLayout {...baseOptions()} className="site-layout">
+    <HomeLayout
+      {...options}
+      // The navigation floats over the hero until the page scrolls.
+      nav={{ ...options.nav, transparentMode: 'top' }}
+      className="site-layout"
+    >
       <div id="nd-page" tabIndex={-1}>
         {children}
       </div>

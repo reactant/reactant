@@ -1,36 +1,12 @@
 'use client';
 
 import { Check, Copy, Terminal } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useCopy } from './use-copy';
 
 const commands = 'pnpm dlx reactant-cli init my-app\ncd my-app\npnpm start';
 
 export function InstallCommand() {
-  const source = useRef<HTMLElement>(null);
-  const [feedback, setFeedback] = useState<'idle' | 'copied' | 'selected'>(
-    'idle'
-  );
-
-  useEffect(() => {
-    if (feedback === 'idle') return;
-    const timer = setTimeout(() => setFeedback('idle'), 2500);
-    return () => clearTimeout(timer);
-  }, [feedback]);
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(commands);
-      setFeedback('copied');
-    } catch {
-      const selection = window.getSelection();
-      if (!source.current || !selection) return;
-      const range = document.createRange();
-      range.selectNodeContents(source.current);
-      selection.removeAllRanges();
-      selection.addRange(range);
-      setFeedback('selected');
-    }
-  }
+  const { source, feedback, copy } = useCopy<HTMLElement>(commands);
 
   return (
     <div className="install-terminal">

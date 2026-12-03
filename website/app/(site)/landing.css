@@ -1,82 +1,293 @@
-.hero-shell {
+.hero {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  background: #060a17;
-  color: #f3f6ff;
-  --color-fd-ring: #abc7ff;
+  /* Slide under the transparent navigation bar. */
+  margin-top: -3.5rem;
+  padding-top: 3.5rem;
 }
 
-.hero-shell::after {
+.hero-backdrop {
   position: absolute;
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(180deg, transparent 50%, #060a17 87%),
-    radial-gradient(ellipse at 50% 100%, #102441 0%, transparent 72%);
+    radial-gradient(
+      circle at 74% 44%,
+      rgb(63 169 245 / 0.2),
+      transparent min(34rem, 42vw)
+    ),
+    radial-gradient(
+      circle at 88% 78%,
+      rgb(139 124 248 / 0.14),
+      transparent min(26rem, 34vw)
+    ),
+    radial-gradient(ellipse at 8% -10%, rgb(63 169 245 / 0.12), transparent 42%);
   pointer-events: none;
+}
+
+/* A hexagonal lattice, the shape of the logo, fading out from the molecule. */
+.hero-backdrop::before {
+  position: absolute;
+  inset: 0;
+  background: var(--grid-line);
+  mask-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.5'%3E%3Cpath d='M70 24.25 56 48.5H28L14 24.25 28 0h28zM0 24.25h14m56 0h14' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 70% at 70% 45%, #000 10%, transparent 75%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+  mask-size:
+    84px 48.5px,
+    100% 100%;
+  mask-repeat: repeat, no-repeat;
   content: '';
 }
 
-.hero-art {
+.dark .hero-backdrop::before {
+  background: rgb(120 175 255 / 0.11);
+}
+
+.hero-backdrop::after {
   position: absolute;
-  z-index: -2;
-  top: 0;
-  right: max(-7rem, calc((100vw - 86rem) / 2));
-  width: clamp(46rem, 73vw, 70rem);
-  mask-image: linear-gradient(
-    to right,
-    transparent 6%,
-    black 32%,
-    black 90%,
-    transparent
-  );
-  pointer-events: none;
+  inset: auto 0 0;
+  height: 9rem;
+  background: linear-gradient(transparent, var(--color-fd-background));
+  content: '';
 }
 
-.hero-art img {
-  display: block;
-  width: 100%;
-  height: auto;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 3rem);
+  min-height: min(50rem, calc(100svh - 3.5rem));
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem);
 }
 
-.hero-content {
-  padding-block: clamp(3.65rem, 6.1vw, 5.55rem) clamp(2.75rem, 5.5vw, 5rem);
-}
-
-.hero-heading {
+.hero-copy {
   position: relative;
-  max-width: 39rem;
-  margin-bottom: clamp(2.35rem, 4.4vw, 3.8rem);
+  z-index: 1;
+  max-width: 38rem;
 }
 
-.hero-heading h1 {
-  font-size: clamp(3.25rem, 6.9vw, 6.4rem);
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  margin-bottom: 1.6rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.32rem;
+  border: 1px solid var(--surface-glass-border);
+  border-radius: 999px;
+  background: var(--surface-glass);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.84rem;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.hero-eyebrow:hover {
+  border-color: color-mix(in srgb, var(--brand-500) 50%, transparent);
+  color: var(--color-fd-foreground);
+}
+
+.hero-eyebrow-tag {
+  flex: none;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.dark .hero-eyebrow-tag {
+  color: #03101d;
+}
+
+.hero-eyebrow > span:not(.hero-eyebrow-tag) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-eyebrow svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.hero-eyebrow:hover svg {
+  transform: translateX(3px);
+}
+
+.hero-copy h1 {
+  font-size: clamp(3.1rem, 6.6vw, 6.2rem);
   font-weight: 700;
   line-height: 0.98;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.075em;
+  text-wrap: balance;
 }
 
-.hero-heading h1 span {
+.hero-copy h1 .text-gradient {
   display: inline-block;
-  padding-right: 0.08em;
-  background: linear-gradient(98deg, #a2d7ff 4%, #b4b3ff 85%);
-  background-clip: text;
-  color: transparent;
+  padding: 0 0.08em 0.06em 0;
 }
 
-.hero-heading p {
+.hero-copy > p {
   max-width: 31rem;
-  margin-block: 1.3rem 1.75rem;
-  color: #b7c4df;
-  font-size: clamp(1rem, 1.6vw, 1.16rem);
+  margin-block: 1.4rem 2rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: clamp(1.02rem, 1.6vw, 1.17rem);
   line-height: 1.7;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.command-pill {
+  display: inline-flex;
+  align-items: center;
   gap: 0.65rem;
+  max-width: 100%;
+  margin-top: 1.4rem;
+  padding: 0.25rem 0.3rem 0.25rem 0.95rem;
+  border: 1px dashed
+    color-mix(in srgb, var(--color-fd-muted-foreground) 35%, transparent);
+  border-radius: 0.7rem;
+  color: var(--color-fd-muted-foreground);
+  font: 500 0.84rem/1.4 var(--font-mono);
+}
+
+.command-pill code {
+  overflow: hidden;
+  color: var(--color-fd-foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.command-prompt {
+  color: var(--brand-500);
+  user-select: none;
+}
+
+.command-copy {
+  display: grid;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.5rem;
+  color: var(--color-fd-muted-foreground);
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.command-copy:hover {
+  background: var(--color-fd-accent);
+  color: var(--color-fd-accent-foreground);
+}
+
+.command-copy svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.hero-molecule {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 36rem);
+  aspect-ratio: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero-molecule-poster,
+.hero-molecule-canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+.hero-molecule-poster {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 24px rgb(63 169 245 / 0.35));
+  transition:
+    opacity 700ms ease,
+    transform 900ms var(--ease-out-expo);
+}
+
+/* The canvas overhangs its box so glows are never clipped. */
+.hero-molecule-canvas {
+  inset: -25%;
+  width: 150%;
+  height: 150%;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.hero-molecule[data-live] .hero-molecule-canvas {
+  opacity: 1;
+}
+
+.hero-molecule[data-live] .hero-molecule-poster {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.hero-molecule-hint {
+  position: absolute;
+  inset: auto 0 -0.5rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.78rem;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.hero-molecule[data-live] .hero-molecule-hint {
+  opacity: 0.7;
+}
+
+.hint-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hint-pointer {
+    display: none;
+  }
+
+  .hint-touch {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint-pointer {
+    display: none;
+  }
+
+  .hint-touch {
+    display: inline;
+  }
+}
+
+.showcase {
+  position: relative;
+  margin-top: clamp(-3rem, -4vw, -1rem);
 }
 
 .site-button svg,
@@ -85,26 +296,6 @@
   width: 1.04rem;
   height: 1.04rem;
   flex: none;
-}
-
-.hero-primary {
-  background: #c4d4ff;
-  color: #101933;
-}
-
-.hero-primary:hover {
-  background: #e0e9ff;
-}
-
-.hero-secondary {
-  border-color: #485879;
-  background: #111b31;
-  color: #e5edff;
-}
-
-.hero-secondary:hover {
-  background: #1d2a49;
-  border-color: #8598bc;
 }
 
 .home-examples {
@@ -459,40 +650,54 @@ reactant-example[data-ready] > .runtime-loading {
 }
 
 @media (max-width: 62rem) {
-  .hero-art {
-    right: -14rem;
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 1rem;
   }
 
-  .hero-shell::after {
+  .hero-molecule {
+    grid-row: 1;
+    width: min(100%, 26rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-molecule-hint {
+    bottom: -1.5rem;
+  }
+
+  .hero-backdrop {
     background:
-      linear-gradient(90deg, #060a17 15%, #060a17bb 48%, transparent 82%),
-      linear-gradient(180deg, transparent 50%, #060a17 83%);
+      radial-gradient(
+        circle at 50% 22%,
+        rgb(63 169 245 / 0.2),
+        transparent 22rem
+      ),
+      radial-gradient(
+        circle at 80% 40%,
+        rgb(139 124 248 / 0.12),
+        transparent 18rem
+      );
+  }
+
+  .hero-backdrop::before {
+    mask-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.5'%3E%3Cpath d='M70 24.25 56 48.5H28L14 24.25 28 0h28zM0 24.25h14m56 0h14' fill='none' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E"),
+      radial-gradient(ellipse 80% 40% at 50% 20%, #000 10%, transparent 75%);
   }
 }
 
 @media (max-width: 43rem) {
-  .hero-art {
-    right: -15rem;
-    width: 46rem;
-    opacity: 0.5;
+  .hero-molecule {
+    width: min(100%, 21rem);
   }
 
-  .hero-shell::after {
-    background:
-      linear-gradient(90deg, #060a17 0%, #060a17bb 55%, transparent),
-      linear-gradient(180deg, transparent, #060a17 75%);
+  .hero-copy h1 {
+    font-size: clamp(2.9rem, 13vw, 4.5rem);
   }
 
-  .hero-content {
-    padding-top: 4rem;
-  }
-
-  .hero-heading {
-    margin-bottom: 2.4rem;
-  }
-
-  .hero-heading h1 {
-    font-size: clamp(3rem, 11.2vw, 4.75rem);
+  .hero-eyebrow {
+    font-size: 0.8rem;
   }
 
   .example-panel,
@@ -522,8 +727,11 @@ reactant-example[data-ready] > .runtime-loading {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-button,
-  .feature-link {
+  .feature-link,
+  .hero-eyebrow,
+  .hero-eyebrow svg,
+  .hero-molecule-poster,
+  .hero-molecule-canvas {
     transition: none;
   }
 }

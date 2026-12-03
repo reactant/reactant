@@ -1,9 +1,17 @@
-import { Blocks, BookOpen, Layers3, Network, Play } from 'lucide-react';
+import {
+  ArrowRight,
+  Blocks,
+  BookOpen,
+  Layers3,
+  Network,
+  Play,
+} from 'lucide-react';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import Link from 'next/link';
+import { CommandPill } from '@/components/command-pill';
 import { ExamplePanel } from '@/components/example-panel';
+import { HeroMolecule } from '@/components/hero-molecule';
 import { InstallCommand } from '@/components/install-command';
-import { asset } from '@/lib/site';
 
 const features = [
   {
@@ -29,22 +37,19 @@ const features = [
 export default function Home() {
   return (
     <>
-      <section className="hero-shell" aria-labelledby="hero-title">
-        <div className="hero-art" aria-hidden="true">
-          <img
-            src={asset('/img/reactant-optics.jpg')}
-            alt=""
-            width={1400}
-            height={788}
-            fetchPriority="high"
-          />
-        </div>
-        <div className="page-width hero-content">
-          <header className="hero-heading">
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-backdrop" aria-hidden="true" />
+        <div className="page-width hero-grid">
+          <header className="hero-copy">
+            <Link className="hero-eyebrow" href="/docs/shared-app">
+              <span className="hero-eyebrow-tag">Reactant Share</span>
+              <span>Run one app across tabs and workers</span>
+              <ArrowRight aria-hidden="true" />
+            </Link>
             <h1 id="hero-title">
               Build modular
               <br />
-              <span>React apps.</span>
+              <span className="text-gradient">React apps.</span>
             </h1>
             <p>
               Put state and behavior in injectable modules. Connect them to
@@ -52,26 +57,30 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <Link
-                className="site-button hero-primary"
+                className="site-button"
                 href="/docs/getting-started/installation"
               >
                 <BookOpen aria-hidden="true" /> Get started
               </Link>
-              <Link className="site-button hero-secondary" href="/examples">
+              <Link className="site-button site-button-ghost" href="/examples">
                 <Play aria-hidden="true" /> Explore examples
               </Link>
             </div>
+            <CommandPill command="pnpm dlx reactant-cli init my-app" />
           </header>
-
-          <Tabs items={['Counter', 'Computed cart']} className="home-examples">
-            <Tab value="Counter" className="home-demo-tab">
-              <ExamplePanel name="counter" />
-            </Tab>
-            <Tab value="Computed cart" className="home-demo-tab">
-              <ExamplePanel name="cart" />
-            </Tab>
-          </Tabs>
+          <HeroMolecule />
         </div>
+      </section>
+
+      <section className="page-width showcase" aria-label="Live examples">
+        <Tabs items={['Counter', 'Computed cart']} className="home-examples">
+          <Tab value="Counter" className="home-demo-tab">
+            <ExamplePanel name="counter" />
+          </Tab>
+          <Tab value="Computed cart" className="home-demo-tab">
+            <ExamplePanel name="cart" />
+          </Tab>
+        </Tabs>
       </section>
 
       <section
