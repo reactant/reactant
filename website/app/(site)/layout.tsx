@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Brand } from '@/components/brand';
 import { GitHubIcon } from '@/components/github-icon';
 import { baseOptions } from '@/lib/layout';
-import { repository, siteDescription } from '@/lib/site';
+import { asset, repository, siteDescription } from '@/lib/site';
 import './landing.css';
 
 const footerLinks = [
@@ -72,7 +72,15 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
                       {url.startsWith('/') && !url.endsWith('.xml') ? (
                         <Link href={url}>{text}</Link>
                       ) : (
-                        <a href={url}>{text}</a>
+                        <a
+                          href={
+                            url.startsWith('/')
+                              ? asset(url as `/${string}`)
+                              : url
+                          }
+                        >
+                          {text}
+                        </a>
                       )}
                     </li>
                   ))}

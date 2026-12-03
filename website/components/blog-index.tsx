@@ -1,50 +1,45 @@
-import { NotebookText } from 'lucide-react';
-import Link from 'next/link';
-import { blog } from '@/lib/source';
-
-export function formatDate(date: string) {
-  return new Intl.DateTimeFormat('en', {
-    dateStyle: 'long',
-    timeZone: 'UTC',
-  }).format(new Date(date));
-}
+import { Rss } from 'lucide-react';
+import { PostCard } from '@/components/blog/post-card';
+import { getPosts } from '@/lib/blog';
+import { asset } from '@/lib/site';
+import './blog/blog.css';
 
 export function BlogIndex() {
-  const posts = [...blog.getPages()].sort((a, b) =>
-    b.data.date.localeCompare(a.data.date)
+  const posts = getPosts();
+  // Published listings included the full articles, so old links point at
+  // their headings. Each id goes on the first post that has it.
+  const seen = new Set<string>();
+  const anchors = posts.map((post) =>
+    post.data.toc
+      .map(({ url }) => url.slice(1))
+      .filter((id) => {
+        if (seen.has(id)) return false;
+        seen.add(id);
+        return true;
+      })
   );
-  const anchors = new Set<string>();
   return (
-    <div className="page-width inner-page">
-      <header className="inner-heading">
-        <h1>Reactant blog</h1>
+    <div className="page-width blog-page">
+      <header className="blog-heading">
+        <p className="section-eyebrow">Blog</p>
+        <h1>
+          Reactant <span className="text-gradient">blog</span>
+        </h1>
         <p>Articles on the architecture and ideas behind Reactant.</p>
+        {/* Feeds are files, so they skip client navigation. */}
+        <a className="blog-feed" href={asset('/blog/rss.xml')}>
+          <Rss aria-hidden="true" />
+          Subscribe with RSS
+        </a>
       </header>
-      <div className="post-list">
-        {posts.map((post) => (
-          <Link href={post.url} className="post-link" key={post.url}>
-            {/* Published blog listings previously included the full articles. */}
-            {post.data.toc.map(({ url }) => {
-              if (anchors.has(url)) return null;
-              anchors.add(url);
-              return (
-                <span
-                  className="post-anchor"
-                  id={url.slice(1)}
-                  key={url}
-                  aria-hidden="true"
-                />
-              );
-            })}
-            <NotebookText aria-hidden="true" />
-            <div>
-              <time dateTime={post.data.date}>
-                {formatDate(post.data.date)}
-              </time>
-              <h2>{post.data.title}</h2>
-              {post.data.description && <p>{post.data.description}</p>}
-            </div>
-          </Link>
+      <div className="post-grid">
+        {posts.map((post, index) => (
+          <PostCard
+            post={post}
+            featured={index === 0}
+            anchors={anchors[index]}
+            key={post.url}
+          />
         ))}
       </div>
     </div>
