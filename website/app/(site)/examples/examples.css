@@ -1,0 +1,184 @@
+.examples-page {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The hex lattice of the hero, fading out under the heading. */
+.examples-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 34rem;
+  background:
+    radial-gradient(
+      40rem 18rem at 22% 4rem,
+      rgb(63 169 245 / 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      28rem 14rem at 70% 0,
+      rgb(139 124 248 / 0.1),
+      transparent 70%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.5' viewBox='0 0 84 48.5'%3E%3Cpath d='M70 24.25 56 48.5H28L14 24.25 28 0h28zM0 24.25h14m56 0h14' fill='none' stroke='%233fa9f5' stroke-opacity='.16'/%3E%3C/svg%3E")
+      0 0 / 84px 48.5px;
+  /* Fades on both sides, so the lattice never ends at a hard edge. */
+  mask: radial-gradient(ellipse 50% 100% at 36% 0, #000 20%, transparent);
+  pointer-events: none;
+  content: '';
+}
+
+.examples-heading {
+  max-width: 46rem;
+  margin-bottom: clamp(3rem, 7vw, 5rem);
+}
+
+.examples-heading h1 {
+  font: 700 clamp(2.75rem, 6vw, 4.6rem)/1.05 var(--font-display);
+  letter-spacing: -0.065em;
+}
+
+.examples-heading > p:not(.section-eyebrow) {
+  margin-top: 1rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 1.07rem;
+  line-height: 1.65;
+}
+
+.example-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.example-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.95rem 0.42rem 0.45rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-fd-card) 80%, transparent);
+  font-size: 0.88rem;
+  font-weight: 560;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.example-chips a:hover {
+  border-color: color-mix(in srgb, var(--brand-500) 50%, transparent);
+  color: var(--color-fd-primary);
+}
+
+.example-chips span {
+  display: grid;
+  width: 1.75rem;
+  height: 1.5rem;
+  place-items: center;
+  background: color-mix(in srgb, var(--brand-500) 16%, transparent);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  color: var(--color-fd-primary);
+  font: 600 0.68rem/1 var(--font-mono);
+}
+
+.example-section {
+  scroll-margin-top: 5rem;
+}
+
+.example-section + .example-section {
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+}
+
+.example-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.example-intro > div:first-child {
+  max-width: 40rem;
+}
+
+.example-intro h2 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.85rem, 3.7vw, 2.9rem);
+  font-weight: 680;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+}
+
+.example-intro p:not(.section-eyebrow) {
+  color: var(--color-fd-muted-foreground);
+  line-height: 1.65;
+}
+
+.example-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.95rem;
+}
+
+.example-concepts li {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid
+    color-mix(in srgb, var(--brand-500) 26%, var(--color-fd-border));
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--brand-500) 7%, transparent);
+  color: var(--color-fd-primary);
+  font: 500 0.76rem/1.4 var(--font-mono);
+}
+
+.example-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.examples-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1.25rem 1.5rem;
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+  padding: clamp(1.4rem, 3.5vw, 2.2rem);
+  border: 1px solid var(--color-fd-border);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(
+      60% 140% at 100% 50%,
+      rgb(63 169 245 / 0.12),
+      transparent 70%
+    ),
+    var(--color-fd-card);
+}
+
+.examples-next h2 {
+  font: 680 clamp(1.4rem, 2.6vw, 1.8rem)/1.15 var(--font-display);
+  letter-spacing: -0.045em;
+}
+
+.examples-next p {
+  margin-top: 0.4rem;
+  color: var(--color-fd-muted-foreground);
+  line-height: 1.6;
+}
+
+@media (max-width: 62rem) {
+  .examples-next {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+@media (max-width: 43rem) {
+  .example-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
