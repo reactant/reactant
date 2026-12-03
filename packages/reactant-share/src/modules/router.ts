@@ -464,15 +464,13 @@ class ReactantRouter extends BaseReactantRouter {
     router: RouterState,
     timestamp?: number
   ) {
-    if (name !== this.portDetector.name) return;
+    const isStale = () =>
+      !!timestamp &&
+      (this.lastRoutedTimestamp > timestamp ||
+        (this.hasNavigated && this.lastRoutedTimestamp === timestamp));
+    if (name !== this.portDetector.name || isStale()) return;
     const route = () => {
-      if (
-        timestamp &&
-        (this.lastRoutedTimestamp > timestamp ||
-          (this.hasNavigated && this.lastRoutedTimestamp === timestamp))
-      ) {
-        return;
-      }
+      if (isStale()) return;
       if (this.history && this.compareRouter(router, this.router!)) {
         this.hasNavigated = true;
         if (timestamp) this.lastRoutedTimestamp = timestamp;
