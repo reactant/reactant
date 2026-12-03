@@ -5,6 +5,7 @@ import { CodeWindow } from '@/components/code-window';
 import { CommandPill } from '@/components/command-pill';
 import { ExamplePanel } from '@/components/example-panel';
 import { HeroMolecule } from '@/components/hero-molecule';
+import { Architecture } from '@/components/home/architecture';
 import { Features } from '@/components/home/features';
 import { InstallCommand } from '@/components/install-command';
 import { RevealOnScroll } from '@/components/reveal';
@@ -62,6 +63,7 @@ export default function Home() {
       </section>
 
       <Features />
+      <Architecture />
 
       <section
         className="page-width install-section"
