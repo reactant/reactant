@@ -86,7 +86,9 @@ It is different everywhere except for dependency injection.
 
 It can architect a variety of large React projects. Reactant advocates a lightweight UI, separating the concerns of the application and UI to greatly enhance the maintainability of the project.
 
-## Usage
+## Quick start
+
+Create an app with the CLI. It scaffolds a Vite project, installs the dependencies, and includes the decorator configuration Reactant needs.
 
 ```bash
 pnpm dlx reactant-cli init my-app
@@ -94,15 +96,50 @@ cd my-app
 pnpm start
 ```
 
-## Example
+The CLI uses TypeScript by default. Pass `--language javascript` for a JavaScript project, or `--type shared-tab` or `--type shared-worker` to start from a [Reactant Share](https://reactant.js.org/docs/shared-app) template. See the [CLI reference](https://reactant.js.org/docs/tooling/cli) for every option.
 
-- [TodoMVC](https://stackblitz.com/edit/reactant-todomvc)
+<details>
+<summary><b>Add Reactant to an existing React app</b></summary>
+<br>
 
----
+Install Reactant and its React DOM bindings:
 
-Reactant is very easy to get started. You can try Reactant by visiting the [online demo](https://stackblitz.com/edit/reactant-ts).
+```bash
+pnpm add react@^18 react-dom@^18 reactant reactant-web
+```
 
-Here is the counter example:
+For TypeScript, enable legacy decorators and metadata and use assignment semantics for class fields:
+
+```json
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false
+  }
+}
+```
+
+With Vite 8, configure the same transform with Oxc in `vite.config.ts`:
+
+```ts
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  oxc: {
+    decorator: { legacy: true, emitDecoratorMetadata: true },
+    assumptions: { setPublicClassFields: true },
+  },
+});
+```
+
+A Babel pipeline needs its legacy decorator and class-property transforms, and a metadata transform for constructor injection with TypeScript. The [installation guide](https://reactant.js.org/docs/getting-started/installation) covers each setup.
+
+</details>
+
+### Your first module
+
+State and behavior live in a module, and the view reads that state and calls its methods:
 
 ```tsx
 import React from 'react';
@@ -150,6 +187,16 @@ const app = createApp({
 
 app.bootstrap(document.getElementById('app'));
 ```
+
+`Counter` is a plain class. `@state` marks the data Reactant keeps in the store, and `@action` turns plain assignments into immutable updates. `AppView` receives the counter through its constructor, and `useConnector` re-renders the button only when `count` changes.
+
+<table>
+<tbody><tr>
+<td width="33%" valign="top"><a href="https://reactant.js.org/examples"><b>Live examples →</b></a><br>A counter, a computed cart, and a counter shared across tabs, running in the browser.</td>
+<td width="33%" valign="top"><a href="https://stackblitz.com/edit/reactant-ts"><b>Open in StackBlitz →</b></a><br>Edit the counter in an online TypeScript project.</td>
+<td width="33%" valign="top"><a href="https://stackblitz.com/edit/reactant-todomvc"><b>TodoMVC →</b></a><br>The classic todo app, built with Reactant modules.</td>
+</tr></tbody>
+</table>
 
 ## Packages
 
