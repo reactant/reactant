@@ -6,6 +6,7 @@ import { CommandPill } from '@/components/command-pill';
 import { ExamplePanel } from '@/components/example-panel';
 import { HeroMolecule } from '@/components/hero-molecule';
 import { Architecture } from '@/components/home/architecture';
+import { Ecosystem } from '@/components/home/ecosystem';
 import { Features } from '@/components/home/features';
 import { Share } from '@/components/home/share';
 import { InstallCommand } from '@/components/install-command';
@@ -66,6 +67,7 @@ export default function Home() {
       <Features />
       <Architecture />
       <Share />
+      <Ecosystem />
 
       <section
         className="page-width install-section"

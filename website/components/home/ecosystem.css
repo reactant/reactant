@@ -1,0 +1,150 @@
+.eco-version {
+  padding: 0.12rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--brand-500) 40%, transparent);
+  border-radius: 0.4rem;
+  background: color-mix(in srgb, var(--brand-500) 10%, transparent);
+  color: var(--color-fd-primary);
+  font: 600 0.88em/1 var(--font-mono);
+  white-space: nowrap;
+}
+
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.eco-group {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 1.1rem;
+  background: var(--color-fd-card);
+}
+
+/* A strip of the group's color along the top edge. */
+.eco-group::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent) 30%,
+    var(--accent) 70%,
+    transparent
+  );
+  content: '';
+}
+
+.eco-group > header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem 0.75rem;
+  background: radial-gradient(
+    120% 140% at 0% 0%,
+    color-mix(in srgb, var(--accent) 14%, transparent),
+    transparent 60%
+  );
+}
+
+.eco-hex {
+  width: 0.85rem;
+  height: 0.75rem;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+
+.eco-group h3 {
+  margin: 0;
+  font: 650 1rem/1.3 var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.eco-count {
+  margin-left: auto;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--color-fd-muted);
+  color: var(--color-fd-muted-foreground);
+  font: 600 0.72rem/1.4 var(--font-mono);
+}
+
+.eco-group ul {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.2rem 0.45rem 0.55rem;
+}
+
+.eco-group a {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 2rem 0.6rem 0.65rem;
+  border-radius: 0.7rem;
+  transition: background-color 150ms ease;
+}
+
+.eco-group a:hover,
+.eco-group a:focus-visible {
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+}
+
+.eco-group code {
+  color: var(--color-fd-foreground);
+  font: 600 0.84rem/1.35 var(--font-mono);
+  overflow-wrap: anywhere;
+  transition: color 150ms ease;
+}
+
+.eco-group a:hover code,
+.eco-group a:focus-visible code {
+  color: var(--color-fd-primary);
+}
+
+.eco-group a > span {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.eco-group a > svg {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.6rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--color-fd-primary);
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition:
+    opacity 150ms ease,
+    transform 250ms var(--ease-out-expo);
+}
+
+.eco-group a:hover > svg,
+.eco-group a:focus-visible > svg {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 62rem) {
+  .eco-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 43rem) {
+  .eco-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-group a > svg {
+    transition: none;
+  }
+}
