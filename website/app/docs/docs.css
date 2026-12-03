@@ -1,0 +1,267 @@
+/*
+ * Docs styles. Fumadocs keeps its styles in cascade layers, so these
+ * unlayered rules take precedence without !important.
+ */
+
+#nd-docs-layout #nd-sidebar {
+  background: color-mix(
+    in srgb,
+    var(--color-fd-card) 50%,
+    var(--color-fd-background)
+  );
+}
+
+/* The active page gets a tinted row and a gradient marker. */
+#nd-docs-layout #nd-sidebar a[data-active='true'] {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--brand-500) 16%, transparent),
+    color-mix(in srgb, var(--brand-500) 4%, transparent)
+  );
+  font-weight: 550;
+}
+
+#nd-docs-layout #nd-sidebar a[data-active='true']::before {
+  background: linear-gradient(to bottom, var(--brand-500), var(--brand-violet));
+}
+
+/* A soft glow and a fading hex lattice behind each page title. */
+#nd-docs-layout main[data-layout-main] {
+  position: relative;
+  isolation: isolate;
+}
+
+#nd-docs-layout main[data-layout-main]::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 24rem;
+  background:
+    radial-gradient(
+      36rem 14rem at 28% -3rem,
+      rgb(63 169 245 / 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      26rem 12rem at 78% -5rem,
+      rgb(139 124 248 / 0.1),
+      transparent 70%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.5' viewBox='0 0 84 48.5'%3E%3Cpath d='M70 24.25 56 48.5H28L14 24.25 28 0h28zM0 24.25h14m56 0h14' fill='none' stroke='%233fa9f5' stroke-opacity='.16'/%3E%3C/svg%3E")
+      0 0 / 84px 48.5px;
+  /* Fade out at the sides too, so the TOC column does not cut it off. */
+  mask: radial-gradient(ellipse 62% 100% at 45% 0, #000 25%, transparent 100%);
+  pointer-events: none;
+  content: '';
+}
+
+#nd-docs-layout #nd-page {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The breadcrumb reads like the eyebrows on the homepage. */
+#nd-docs-layout #nd-page > div:first-child:not(.prose) {
+  font: 600 0.76rem/1.4 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+#nd-docs-layout #nd-page > h1 {
+  font-size: clamp(2rem, 3.4vw, 2.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+#nd-docs-layout #nd-page > h1 + p {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.6rem;
+  border-bottom: 1px solid var(--color-fd-border);
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+#nd-docs-layout .prose :is(h2, h3, h4) {
+  letter-spacing: -0.03em;
+}
+
+#nd-docs-layout .prose h2 {
+  margin-top: 2.1em;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-fd-border);
+}
+
+#nd-docs-layout .prose > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+#nd-docs-layout .prose :is(ul, ol) > li::marker {
+  color: var(--brand-500);
+}
+
+/* Markdown quotes in these docs are notes, so draw them as callouts. */
+#nd-docs-layout .prose blockquote {
+  position: relative;
+  margin-block: 1.4rem;
+  padding: 0.8rem 1rem 0.8rem 2.85rem;
+  border: 1px solid
+    color-mix(in srgb, var(--brand-500) 28%, var(--color-fd-border));
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--brand-500) 7%, var(--color-fd-card));
+  color: var(--color-fd-foreground);
+  font-style: normal;
+  font-weight: 400;
+  quotes: none;
+}
+
+#nd-docs-layout .prose blockquote::before {
+  position: absolute;
+  top: 1.42rem;
+  left: 1rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--color-fd-primary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 16v-4M12 8h.01'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  content: '';
+}
+
+#nd-docs-layout .prose blockquote p {
+  margin-block: 0.3em;
+}
+
+#nd-docs-layout .prose blockquote p::before,
+#nd-docs-layout .prose blockquote p::after {
+  content: none;
+}
+
+#nd-docs-layout .prose :not(pre) > code {
+  border-color: color-mix(
+    in srgb,
+    var(--brand-500) 20%,
+    var(--color-fd-border)
+  );
+  background: color-mix(in srgb, var(--brand-500) 6%, var(--color-fd-muted));
+}
+
+/* Code blocks: rounder, lifted, with a brand hairline on top. */
+#nd-docs-layout figure.shiki {
+  border-radius: 0.9rem;
+  box-shadow:
+    0 1px 2px rgb(10 30 60 / 0.04),
+    0 14px 34px -26px rgb(10 40 90 / 0.4);
+}
+
+#nd-docs-layout figure.shiki::before {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(63 169 245 / 0.65),
+    rgb(139 124 248 / 0.55),
+    transparent
+  );
+  content: '';
+}
+
+#nd-docs-layout figure.shiki > div:has(> figcaption) {
+  background: color-mix(in srgb, var(--brand-500) 5%, transparent);
+}
+
+#nd-docs-layout figure.shiki figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+/* Tables, mostly in the API reference. */
+#nd-docs-layout .prose table {
+  border: 1px solid var(--color-fd-border);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 0.75rem;
+}
+
+#nd-docs-layout .prose :is(th, td) {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--color-fd-border);
+}
+
+#nd-docs-layout .prose th {
+  background: color-mix(in srgb, var(--brand-500) 7%, var(--color-fd-card));
+  font-weight: 600;
+}
+
+#nd-docs-layout .prose th:first-child {
+  border-top-left-radius: 0.75rem;
+}
+
+#nd-docs-layout .prose th:last-child {
+  border-top-right-radius: 0.75rem;
+}
+
+#nd-docs-layout .prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Cards, and the previous and next links under each page. */
+#nd-docs-layout a[data-card='true'],
+#nd-docs-layout #nd-page > div[class*='grid-cols-2'] > a {
+  border-radius: 1rem;
+  background: var(--color-fd-card);
+  transition:
+    border-color 200ms ease,
+    box-shadow 300ms ease,
+    translate 300ms var(--ease-out-expo);
+}
+
+#nd-docs-layout a[data-card='true']:hover,
+#nd-docs-layout #nd-page > div[class*='grid-cols-2'] > a:hover {
+  border-color: color-mix(in srgb, var(--brand-500) 55%, transparent);
+  background: var(--color-fd-card);
+  box-shadow: 0 18px 40px -28px rgb(31 138 224 / 0.6);
+  translate: 0 -2px;
+}
+
+#nd-docs-layout a[data-card='true'] > div:first-child:has(svg) {
+  border-color: color-mix(in srgb, var(--brand-500) 35%, transparent);
+  background: color-mix(in srgb, var(--brand-500) 12%, var(--color-fd-card));
+  box-shadow: none;
+  color: var(--color-fd-primary);
+}
+
+#nd-docs-layout a[data-card='true'] h3 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 650;
+}
+
+#nd-docs-layout #nd-page > a[href*='/edit/'] {
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-fd-muted-foreground);
+}
+
+#nd-docs-layout #nd-page > a[href*='/edit/']:hover {
+  border-color: color-mix(in srgb, var(--brand-500) 50%, transparent);
+  background: transparent;
+  color: var(--color-fd-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nd-docs-layout a[data-card='true'],
+  #nd-docs-layout #nd-page > div[class*='grid-cols-2'] > a {
+    transition: none;
+  }
+
+  #nd-docs-layout a[data-card='true']:hover,
+  #nd-docs-layout #nd-page > div[class*='grid-cols-2'] > a:hover {
+    translate: none;
+  }
+}

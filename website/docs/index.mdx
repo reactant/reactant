@@ -3,23 +3,29 @@ title: Reactant docs
 description: Start a project, learn the module model, or take an existing Reactant app across browser tabs.
 ---
 
+import { AppWindow, Boxes, Braces, SquareTerminal } from 'lucide-react';
+
 <Cards>
   <Card
+    icon={<SquareTerminal />}
     title="Start a project"
     href="/docs/getting-started/installation"
     description="Scaffold a Reactant app with Vite and TypeScript or JavaScript."
   />
   <Card
+    icon={<Boxes />}
     title="Learn the concepts"
     href="/docs/getting-started/concepts"
     description="See how state, actions, and views fit together."
   />
   <Card
+    icon={<AppWindow />}
     title="Build a shared app"
     href="/docs/shared-app"
     description="Connect browser tabs or move application logic into a SharedWorker."
   />
   <Card
+    icon={<Braces />}
     title="Browse the API"
     href="/docs/api"
     description="Find the public APIs for modules, dependency injection, routing, storage, and shared apps."

@@ -488,25 +488,8 @@ a:hover > .brand img,
   border-top: 1px solid var(--color-fd-border);
 }
 
-#nd-docs-layout #nd-sidebar {
-  background: color-mix(
-    in srgb,
-    var(--color-fd-card) 50%,
-    var(--color-fd-background)
-  );
-}
-
 #nd-page :where(h1, h2, h3) {
   font-family: var(--font-display);
-}
-
-#nd-docs-layout #nd-page {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-#nd-docs-layout #nd-page > h1 {
-  letter-spacing: -0.05em;
 }
 
 .missing-page {
