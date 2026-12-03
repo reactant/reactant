@@ -1,6 +1,7 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import path from 'path';
+import { tmpdir } from 'node:os';
 import fs from 'fs-extra';
 import spawn from 'cross-spawn';
 import { checkAppName, isSafeToCreateProjectIn } from 'installation';
@@ -49,6 +50,24 @@ const installDependencies = (
     args.push(manager === 'pnpm' ? '--reporter=append-only' : '--verbose');
   }
   return spawn.sync(manager, args, { cwd, stdio: 'inherit' });
+};
+
+const createStagingDirectory = (root: string) => {
+  const parent = path.dirname(root);
+  try {
+    fs.ensureDirSync(parent);
+    return fs.mkdtempSync(path.join(parent, '.reactant-'));
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (
+      !fs.existsSync(root) ||
+      !code ||
+      !['EACCES', 'EPERM', 'EROFS'].includes(code)
+    ) {
+      throw error;
+    }
+    return fs.mkdtempSync(path.join(tmpdir(), 'reactant-'));
+  }
 };
 
 const moveProject = (staging: string, root: string, name: string) => {
@@ -171,10 +190,9 @@ export const createInitCommand = (
           return;
         }
 
-        const parent = path.dirname(root);
-        fs.ensureDirSync(parent);
-        const staging = fs.mkdtempSync(path.join(parent, '.reactant-'));
+        let staging: string | undefined;
         try {
+          staging = createStagingDirectory(root);
           fs.copySync(path.join(template, 'template'), staging);
           fs.renameSync(
             path.join(staging, 'gitignore'),
@@ -218,7 +236,7 @@ export const createInitCommand = (
           );
           process.exitCode = 1;
         } finally {
-          fs.removeSync(staging);
+          if (staging) fs.removeSync(staging);
         }
       }
     );
