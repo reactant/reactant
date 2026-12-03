@@ -1,0 +1,187 @@
+.cta {
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+.cta-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--color-fd-border);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(
+      90% 120% at 100% 50%,
+      rgb(63 169 245 / 0.16),
+      transparent 60%
+    ),
+    radial-gradient(60% 80% at 0% 0%, rgb(139 124 248 / 0.1), transparent),
+    var(--color-fd-card);
+  box-shadow: 0 40px 80px -50px rgb(20 70 140 / 0.45);
+}
+
+/* The hex lattice of the hero, fading toward the copy. */
+.cta-card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='48.5' viewBox='0 0 84 48.5'%3E%3Cpath d='M70 24.25 56 48.5H28L14 24.25 28 0h28zM0 24.25h14m56 0h14' fill='none' stroke='%233fa9f5' stroke-opacity='.22'/%3E%3C/svg%3E")
+    0 0 / 84px 48.5px;
+  mask: radial-gradient(70% 90% at 85% 50%, #000, transparent 75%);
+  content: '';
+}
+
+.cta-copy h2 {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+  font-weight: 680;
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.cta-copy > p:not(.section-eyebrow) {
+  max-width: 34rem;
+  margin-block: 1rem 1.6rem;
+  color: var(--color-fd-muted-foreground);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.5rem;
+}
+
+.cta-link {
+  color: var(--color-fd-muted-foreground);
+  font-size: 0.9rem;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.25em;
+}
+
+.cta-link:hover {
+  color: var(--color-fd-primary);
+}
+
+.cta-cube {
+  justify-self: center;
+}
+
+/* The terminal stays dark in both themes, like the example window. */
+.install-terminal {
+  max-width: 34rem;
+  overflow: hidden;
+  border: 1px solid #1d2a45;
+  border-radius: 0.9rem;
+  background: #08101f;
+  box-shadow: 0 24px 50px -30px rgb(3 10 25 / 0.8);
+  color: #d6e2ff;
+  --color-fd-ring: #8ad8ff;
+}
+
+.install-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.4rem 0.35rem 0.9rem;
+  border-bottom: 1px solid #16233c;
+  background: #0b1528;
+}
+
+.install-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.install-dots i {
+  width: 0.62rem;
+  height: 0.62rem;
+  border-radius: 50%;
+  background: #ff6b6b;
+}
+
+.install-dots i:nth-child(2) {
+  background: #f8c35c;
+}
+
+.install-dots i:nth-child(3) {
+  background: #4fd18b;
+}
+
+.install-title {
+  color: #8d9bbb;
+  font: 500 0.8rem/1 var(--font-mono);
+}
+
+.terminal-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  margin-left: auto;
+  padding-inline: 0.7rem;
+  border-radius: 0.55rem;
+  color: #c4d3f3;
+  font-size: 0.84rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.terminal-copy:hover {
+  background: #15243f;
+}
+
+.terminal-copy svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.install-terminal pre {
+  margin: 0;
+  padding: 1rem 1.1rem 1.15rem;
+  color: #e7eeff;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.install-line::before {
+  margin-right: 0.75ch;
+  color: #6fc3ff;
+  content: '$';
+  user-select: none;
+}
+
+@media (max-width: 62rem) {
+  .cta-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cta-cube {
+    grid-row: 1;
+    --cube: 6rem;
+    margin-block: -1rem -2rem;
+  }
+}
+
+/* Keep each command on one line; scroll rather than break a word. */
+@media (max-width: 43rem) {
+  .install-terminal pre {
+    padding-inline: 0.9rem;
+    overflow-x: auto;
+    font-size: 0.78rem;
+    white-space: pre;
+  }
+}

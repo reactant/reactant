@@ -291,8 +291,7 @@
 }
 
 .site-button svg,
-.example-label svg,
-.install-toolbar svg {
+.example-label svg {
   width: 1.04rem;
   height: 1.04rem;
   flex: none;
@@ -737,7 +736,6 @@ reactant-example[data-ready] > .runtime-loading {
 }
 
 .section-heading h2,
-.install-section h2,
 .example-intro h2 {
   margin: 0;
   font-size: clamp(2.1rem, 4.6vw, 3.4rem);
@@ -754,7 +752,6 @@ reactant-example[data-ready] > .runtime-loading {
   line-height: 1.7;
 }
 
-.install-section p,
 .example-intro p {
   color: var(--color-fd-muted-foreground);
   line-height: 1.65;
@@ -780,79 +777,6 @@ html[data-reveal='on'] [data-reveal]:not([data-shown]) {
     opacity: 0;
     translate: 0 28px;
   }
-}
-
-.install-section {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  align-items: center;
-  gap: clamp(1.45rem, 6vw, 4.5rem);
-  margin-block: clamp(4.5rem, 10vw, 8rem) clamp(3.25rem, 7vw, 6.5rem);
-  padding: clamp(1.15rem, 4.5vw, 3.45rem);
-  border: 1px solid var(--color-fd-border);
-  border-radius: 1rem;
-  background: var(--color-fd-card);
-}
-
-.install-section p {
-  margin-block: 0.7rem 1rem;
-}
-
-.install-section a,
-.example-intro a {
-  color: var(--color-fd-primary);
-  font-size: 0.94rem;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.23em;
-}
-
-.install-terminal {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #344561;
-  border-radius: 0.65rem;
-  background: #0c1629;
-  color: #ceddff;
-  --color-fd-ring: #abc7ff;
-}
-
-.install-toolbar {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.25rem;
-  padding: 0.35rem 0.55rem 0.35rem 0.85rem;
-  border-bottom: 1px solid #263750;
-}
-
-.install-toolbar span,
-.terminal-copy {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.84rem;
-}
-
-.terminal-copy {
-  justify-content: center;
-  min-height: 2.75rem;
-  padding-inline: 0.45rem;
-  border-radius: 0.35rem;
-  cursor: pointer;
-}
-
-.terminal-copy:hover {
-  background: #1c2c49;
-}
-
-.install-terminal pre {
-  margin: 0;
-  padding: 1rem 0.85rem;
-  color: #e7eeff;
-  font-size: 0.85rem;
-  line-height: 1.75;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 .examples-page .example-section + .example-section {
@@ -939,8 +863,7 @@ html[data-reveal='on'] [data-reveal]:not([data-shown]) {
     font-size: 0.8rem;
   }
 
-  .example-panel,
-  .install-section {
+  .example-panel {
     grid-template-columns: minmax(0, 1fr);
   }
 
