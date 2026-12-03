@@ -198,6 +198,19 @@ app.bootstrap(document.getElementById('app'));
 </tr></tbody>
 </table>
 
+## How it fits together
+
+Every layer has one job. Views stay thin, services own the logic, and one store applies every change. Each layer depends only on the layers below it.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/architecture-dark.svg">
+    <img alt="Reactant's layers from top to bottom: a View component reads state with useConnector and calls module methods; a ViewModule pairs a component with the services it needs; services are injectable classes that own state and actions; createApp builds the Redux store and adds plugins. Calls flow down and state flows up." src="https://raw.githubusercontent.com/reactant/reactant/HEAD/.github/assets/architecture-light.svg" width="100%">
+  </picture>
+</p>
+
+Read more about [components](https://reactant.js.org/docs/basic-tutorial/component), [view modules](https://reactant.js.org/docs/basic-tutorial/view-module), [service modules](https://reactant.js.org/docs/getting-started/concepts#service-module), and [plugin modules](https://reactant.js.org/docs/getting-started/concepts#plugin-module).
+
 ## Packages
 
 - reactant
