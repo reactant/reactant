@@ -322,22 +322,34 @@ SharedWorker mode runs in Chrome, Edge 79+, Safari 16+, and Opera. The [shared a
 
 ## Packages
 
-- reactant
-- reactant-cli
-- reactant-di
-- reactant-last-action
-- reactant-model
-- reactant-module
-- reactant-native
-- reactant-redux
-- reactant-router
-- reactant-router-dom
-- reactant-router-native
-- reactant-share
-- reactant-ssr
-- reactant-storage
-- reactant-template
-- reactant-web
+The core runs on its own. Add a renderer for your platform, then plugins for routing, persistence, and sharing. All 15 packages are released together under one version: [![npm](https://img.shields.io/npm/v/reactant?style=flat-square&labelColor=18233b&color=1f8ae0&label=reactant)](https://www.npmjs.com/package/reactant)
+
+<table>
+<thead><tr><th align="left">Package</th><th align="left">What it does</th></tr></thead>
+<tbody>
+<tr><td colspan="2"><b>Core</b></td></tr>
+<tr><td><a href="./packages/reactant"><code>reactant</code></a></td><td><code>createApp</code>, <code>testBed</code>, decorators, and hooks in one import.</td></tr>
+<tr><td><a href="./packages/reactant-module"><code>reactant-module</code></a></td><td>The module model behind <code>ViewModule</code>, <code>PluginModule</code>, and the store.</td></tr>
+<tr><td><a href="./packages/reactant-di"><code>reactant-di</code></a></td><td>The dependency injection container and decorators.</td></tr>
+<tr><td><a href="./packages/reactant-model"><code>reactant-model</code></a></td><td>Define state and actions as a plain object model.</td></tr>
+<tr><td><a href="./packages/reactant-redux"><code>reactant-redux</code></a></td><td>Use classic Redux reducers and actions as a module.</td></tr>
+<tr><td colspan="2"><b>Renderers</b></td></tr>
+<tr><td><a href="./packages/reactant-web"><code>reactant-web</code></a></td><td>Render in the browser with React DOM.</td></tr>
+<tr><td><a href="./packages/reactant-native"><code>reactant-native</code></a></td><td>Render on iOS and Android with React Native.</td></tr>
+<tr><td><a href="./packages/reactant-ssr"><code>reactant-ssr</code></a></td><td>Render on the server with Next.js.</td></tr>
+<tr><td colspan="2"><b>Plugins</b></td></tr>
+<tr><td><a href="./packages/reactant-router"><code>reactant-router</code></a></td><td>Keep the router location in the store.</td></tr>
+<tr><td><a href="./packages/reactant-router-dom"><code>reactant-router-dom</code></a></td><td>React Router DOM bindings for the router.</td></tr>
+<tr><td><a href="./packages/reactant-storage"><code>reactant-storage</code></a></td><td>Persist module state across reloads.</td></tr>
+<tr><td><a href="./packages/reactant-last-action"><code>reactant-last-action</code></a></td><td>Record the last action, which Reactant Share syncs.</td></tr>
+<tr><td colspan="2"><b>Share and tooling</b></td></tr>
+<tr><td><a href="./packages/reactant-share"><code>reactant-share</code></a></td><td>Run one app across tabs, windows, and workers.</td></tr>
+<tr><td><a href="./packages/reactant-cli"><code>reactant-cli</code></a></td><td>Scaffold a new Vite project from the terminal.</td></tr>
+<tr><td><a href="./packages/reactant-template"><code>reactant-template</code></a></td><td>The starter templates behind the CLI.</td></tr>
+</tbody>
+</table>
+
+The workspace also contains `reactant-router-native`, which is not published to npm.
 
 ## Documentation
 
