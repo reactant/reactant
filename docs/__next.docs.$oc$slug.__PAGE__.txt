@@ -1,0 +1,50 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/0f3d-qpyvvkx-.js"
+5:"/_next/static/chunks/1gbx4739n811v.js"
+6:"/_next/static/chunks/2425gbhipzzyj.js"
+7:"/_next/static/chunks/09kx0ffscdb1_.js"
+8:"/_next/static/chunks/1x4wt8v_ushn7.js"
+9:"/_next/static/chunks/3rhnc_oytri91.js"
+a:I[63257,["$4","$5","$6","$7","$8","$9"],"default"]
+b:I[57875,["$4","$5","$6","$7","$8","$9"],"default"]
+10:"/_next/static/chunks/2x6_aqata_m9u.js"
+11:"/_next/static/chunks/1kn2ol32la1ix.js"
+12:"/_next/static/chunks/2rg_064a0lyrc.js"
+13:"/_next/static/chunks/285w32smczpas.js"
+14:"/_next/static/chunks/06-5_ljgmcmnz.js"
+15:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsPage"]
+16:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsTitle"]
+17:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsDescription"]
+18:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsBody"]
+19:I[70835,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"default"]
+1a:I[11741,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"default"]
+24:"ViewportBoundary"
+25:I[33206,["$4","$5","$6","$7","$8","$9"],"$24"]
+26:"MetadataBoundary"
+27:I[33206,["$4","$5","$6","$7","$8","$9"],"$26"]
+28:"$Sreact.suspense"
+29:I[8659,["$4","$5","$6","$7","$8","$9"],"IconMark"]
+d:X
+d:C
+e:X
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L15",null,{"toc":[],"tableOfContent":{"style":"clerk"},"children":[["$","$L16",null,{"children":"Reactant docs"}],["$","$L17",null,{"children":"Start a project, learn the module model, or take an existing Reactant app across browser tabs."}],["$","$L18",null,{"children":["$","div",null,{"children":[["$","$L19",null,{"href":"/docs/getting-started/installation","data-card":true,"className":"block rounded-xl border bg-fd-card p-4 text-fd-card-foreground transition-colors @max-lg:col-span-full hover:bg-fd-accent/80","children":[["$","div",null,{"className":"not-prose mb-2 w-fit shadow-md rounded-lg border bg-fd-muted p-1.5 text-fd-muted-foreground [&_svg]:size-4","children":["$","$L1a",null,{"icon":{"name":"square-terminal","size":24,"node":[["path",{"d":"m7 11 2-2-2-2","key":"1lz0vl"}],["path",{"d":"M11 13h4","key":"1p7l4v"}],["rect",{"width":"18","height":"18","x":"3","y":"3","rx":"2","ry":"2","key":"1m3agn"}]],"aliases":["terminal-square"]}}]}],["$","h3",null,{"className":"not-prose mb-1 text-sm font-medium","children":"Start a project"}],["$","p",null,{"className":"my-0! text-sm text-fd-muted-foreground","children":"Scaffold a Reactant app with Vite and TypeScript or JavaScript."}],["$","div",null,{"className":"text-sm text-fd-muted-foreground prose-no-margin empty:hidden"}]]}],["$","$L19",null,{"href":"/docs/getting-started/concepts","data-card":true,"className":"block rounded-xl border bg-fd-card p-4 text-fd-card-foreground transition-colors @max-lg:col-span-full hover:bg-fd-accent/80","children":[["$","div",null,{"className":"not-prose mb-2 w-fit shadow-md rounded-lg border bg-fd-muted p-1.5 text-fd-muted-foreground [&_svg]:size-4","children":["$","$L1a",null,{"icon":{"name":"boxes","size":24,"node":[["path",{"d":"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3z","key":"1qlbk4"}],["path",{"d":"m7 16.5-4.74-2.85","key":"1o9zyk"}],["path",{"d":"m7 16.5 5-3","key":"va8pkn"}],["path",{"d":"M7 16.5v5.17","key":"jnp8gn"}],["path",{"d":"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5z","key":"5rf302"}],["path",{"d":"m17 16.5-5-3","key":"8arw3v"}],["path",{"d":"m17 16.5 4.74-2.85","key":"8rfmw"}],["path",{"d":"M17 16.5v5.17","key":"k6z78m"}],["path",{"d":"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0z","key":"l0qva1"}],["path",{"d":"M12 8 7.26 5.15","key":"1vbdud"}],["path",{"d":"m12 8 4.74-2.85","key":"3rx089"}],["path",{"d":"M12 13.5V8","key":"1io7kd"}]]}}]}],["$","h3",null,{"className":"not-prose mb-1 text-sm font-medium","children":"Learn the concepts"}],["$","p",null,{"className":"my-0! text-sm text-fd-muted-foreground","children":"See how state, actions, and views fit together."}],["$","div",null,{"className":"text-sm text-fd-muted-foreground prose-no-margin empty:hidden"}]]}],["$","$L19",null,{"href":"/docs/shared-app","data-card":true,"className":"block rounded-xl border bg-fd-card p-4 text-fd-card-foreground transition-colors @max-lg:col-span-full hover:bg-fd-accent/80","children":[["$","div",null,{"className":"not-prose mb-2 w-fit shadow-md rounded-lg border bg-fd-muted p-1.5 text-fd-muted-foreground [&_svg]:size-4","children":["$","$L1a",null,{"icon":{"name":"app-window","size":24,"node":[["rect",{"x":"2","y":"4","width":"20","height":"16","rx":"2","key":"izxlao"}],["path",{"d":"M14 4v4","key":"o72zus"}],["path",{"d":"M18 4v4","key":"3b56o8"}],["path",{"d":"M2 8h20","key":"d11cs7"}]]}}]}],["$","h3",null,{"className":"not-prose mb-1 text-sm font-medium","children":"Build a shared app"}],["$","p",null,{"className":"my-0! text-sm text-fd-muted-foreground","children":"Connect browser tabs or move application logic into a SharedWorker."}],["$","div",null,{"className":"text-sm text-fd-muted-foreground prose-no-margin empty:hidden"}]]}],["$","$L19",null,{"href":"/docs/api","data-card":true,"className":"block rounded-xl border bg-fd-card p-4 text-fd-card-foreground transition-colors @max-lg:col-span-full hover:bg-fd-accent/80","children":["$L1b","$L1c","$L1d","$L1e"]}]],"className":"grid grid-cols-2 gap-3 @container"}]}],"$L1f"]}],["$L20","$L21"],"$L22"]}],"p":"$@23","v":null,"s":"$e"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@c","v":"$d","s":"$e"},"c":"$Qf"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f8fc","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060a14","media":"(prefers-color-scheme: dark)"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Reactant docs | Reactant"}],["$","meta","1",{"name":"description","content":"Start a project, learn the module model, or take an existing Reactant app across browser tabs."}],["$","link","2",{"rel":"canonical","href":"https://reactant.js.org/docs/"}],["$","meta","3",{"property":"og:title","content":"Reactant"}],["$","meta","4",{"property":"og:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],["$","meta","5",{"property":"og:site_name","content":"Reactant"}],["$","meta","6",{"property":"og:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}],["$","meta","7",{"property":"og:image:width","content":"1400"}],["$","meta","8",{"property":"og:image:height","content":"788"}],["$","meta","9",{"property":"og:image:alt","content":"A glass hexagon with three illuminated nodes"}],["$","meta","10",{"property":"og:type","content":"website"}],["$","meta","11",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","12",{"name":"twitter:title","content":"Reactant"}],["$","meta","13",{"name":"twitter:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],["$","meta","14",{"name":"twitter:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}],["$","meta","15",{"name":"twitter:image:alt","content":"A glass hexagon with three illuminated nodes"}],["$","meta","16",{"name":"twitter:image:width","content":"1400"}],["$","meta","17",{"name":"twitter:image:height","content":"788"}],["$","link","18",{"rel":"icon","href":"/img/favicon.ico","sizes":"any"}],["$","link","19",{"rel":"icon","href":"/img/favicon.svg","type":"image/svg+xml"}],["$","link","20",{"rel":"apple-touch-icon","href":"/img/apple-touch-icon.png"}],["$","$L29","21",{}]]}]}],null]}],null]}],"p":"$@2a","v":null,"s":"$e"}},"u":"$@2b","b":"UVGXjFc4wXNy2XosiQYcy"}
+2c:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"EditOnGitHub"]
+2d:I[33206,["$4","$5","$6","$7","$8","$9"],"OutletBoundary"]
+1b:["$","div",null,{"className":"not-prose mb-2 w-fit shadow-md rounded-lg border bg-fd-muted p-1.5 text-fd-muted-foreground [&_svg]:size-4","children":["$","$L1a",null,{"icon":{"name":"braces","size":24,"node":[["path",{"d":"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1","key":"ezmyqa"}],["path",{"d":"M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1","key":"e1hn23"}]],"aliases":["curly-braces"]}}]}]
+1c:["$","h3",null,{"className":"not-prose mb-1 text-sm font-medium","children":"Browse the API"}]
+1d:["$","p",null,{"className":"my-0! text-sm text-fd-muted-foreground","children":"Find the public APIs for modules, dependency injection, routing, storage, and shared apps."}]
+1e:["$","div",null,{"className":"text-sm text-fd-muted-foreground prose-no-margin empty:hidden"}]
+1f:["$","$L2c",null,{"href":"https://github.com/reactant/reactant/edit/master/website/docs/index.mdx"}]
+20:["$","script","script-0",{"src":"/_next/static/chunks/285w32smczpas.js","async":true}]
+21:["$","script","script-1",{"src":"/_next/static/chunks/06-5_ljgmcmnz.js","async":true}]
+22:["$","$L2d",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@2e"}]}]
+2b:true
+e:300
+2e:null
+e:C
+c:"$undefined"
+2a:"$undefined"
+23:"$undefined"

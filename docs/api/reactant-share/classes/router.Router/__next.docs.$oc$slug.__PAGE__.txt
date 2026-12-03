@@ -1,0 +1,573 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/0f3d-qpyvvkx-.js"
+5:"/_next/static/chunks/1gbx4739n811v.js"
+6:"/_next/static/chunks/2425gbhipzzyj.js"
+7:"/_next/static/chunks/09kx0ffscdb1_.js"
+8:"/_next/static/chunks/1x4wt8v_ushn7.js"
+9:"/_next/static/chunks/3rhnc_oytri91.js"
+a:I[63257,["$4","$5","$6","$7","$8","$9"],"default"]
+b:I[57875,["$4","$5","$6","$7","$8","$9"],"default"]
+10:"/_next/static/chunks/2x6_aqata_m9u.js"
+11:"/_next/static/chunks/1kn2ol32la1ix.js"
+12:"/_next/static/chunks/2rg_064a0lyrc.js"
+13:"/_next/static/chunks/285w32smczpas.js"
+14:"/_next/static/chunks/06-5_ljgmcmnz.js"
+15:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsPage"]
+92:"ViewportBoundary"
+93:I[33206,["$4","$5","$6","$7","$8","$9"],"$92"]
+94:"MetadataBoundary"
+95:I[33206,["$4","$5","$6","$7","$8","$9"],"$94"]
+96:"$Sreact.suspense"
+97:I[8659,["$4","$5","$6","$7","$8","$9"],"IconMark"]
+d:X
+d:C
+e:X
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L15",null,{"toc":[{"depth":2,"url":"#hierarchy","title":"Hierarchy"},{"depth":2,"url":"#constructors","title":"Constructors"},{"depth":3,"url":"#constructor","title":"constructor"},{"depth":4,"url":"#parameters","title":"Parameters"},{"depth":4,"url":"#overrides","title":"Overrides"},{"depth":4,"url":"#defined-in","title":"Defined in"},{"depth":2,"url":"#properties","title":"Properties"},{"depth":3,"url":"#connectedrouter","title":"ConnectedRouter"},{"depth":4,"url":"#inherited-from","title":"Inherited from"},{"depth":4,"url":"#defined-in-1","title":"Defined in"},{"depth":3,"url":"#storekey","title":"[storeKey]"},{"depth":4,"url":"#inherited-from-1","title":"Inherited from"},{"depth":4,"url":"#defined-in-2","title":"Defined in"},{"depth":3,"url":"#_routers","title":"_routers"},{"depth":4,"url":"#defined-in-3","title":"Defined in"},{"depth":3,"url":"#autocreatehistory","title":"autoCreateHistory"},{"depth":4,"url":"#inherited-from-2","title":"Inherited from"},{"depth":4,"url":"#defined-in-4","title":"Defined in"},{"depth":3,"url":"#autoprovide","title":"autoProvide"},{"depth":4,"url":"#inherited-from-3","title":"Inherited from"},{"depth":4,"url":"#defined-in-5","title":"Defined in"},{"depth":3,"url":"#cachedhistory","title":"cachedHistory"},{"depth":4,"url":"#defined-in-6","title":"Defined in"},{"depth":3,"url":"#defaulthistory","title":"defaultHistory"},{"depth":4,"url":"#overrides-1","title":"Overrides"},{"depth":4,"url":"#defined-in-7","title":"Defined in"},{"depth":3,"url":"#enhancer","title":"enhancer"},{"depth":4,"url":"#inherited-from-4","title":"Inherited from"},{"depth":4,"url":"#defined-in-8","title":"Defined in"},{"depth":3,"url":"#firstactivesync","title":"firstActiveSync"},{"depth":4,"url":"#defined-in-9","title":"Defined in"},{"depth":3,"url":"#firstactivesyncresolve","title":"firstActiveSyncResolve"},{"depth":4,"url":"#type-declaration","title":"Type declaration"},{"depth":5,"url":"#returns","title":"Returns"},{"depth":4,"url":"#defined-in-10","title":"Defined in"},{"depth":3,"url":"#firstclientsync","title":"firstClientSync"},{"depth":4,"url":"#defined-in-11","title":"Defined in"},{"depth":3,"url":"#firstrenderingsync","title":"firstRenderingSync"},{"depth":4,"url":"#defined-in-12","title":"Defined in"},{"depth":3,"url":"#firstrenderingsyncresolve","title":"firstRenderingSyncResolve"},{"depth":4,"url":"#type-declaration-1","title":"Type declaration"},{"depth":5,"url":"#returns-1","title":"Returns"},{"depth":4,"url":"#defined-in-13","title":"Defined in"},{"depth":3,"url":"#forwardhistory","title":"forwardHistory"},{"depth":4,"url":"#defined-in-14","title":"Defined in"},{"depth":3,"url":"#hasnavigated","title":"hasNavigated"},{"depth":4,"url":"#defined-in-15","title":"Defined in"},{"depth":3,"url":"#history","title":"history"},{"depth":4,"url":"#inherited-from-5","title":"Inherited from"},{"depth":4,"url":"#defined-in-16","title":"Defined in"},{"depth":3,"url":"#lastremoteroutetimestamp","title":"lastRemoteRouteTimestamp"},{"depth":4,"url":"#defined-in-17","title":"Defined in"},{"depth":3,"url":"#lastroutedtimestamp","title":"lastRoutedTimestamp"},{"depth":4,"url":"#defined-in-18","title":"Defined in"},{"depth":3,"url":"#middleware","title":"middleware"},{"depth":4,"url":"#inherited-from-6","title":"Inherited from"},{"depth":4,"url":"#defined-in-19","title":"Defined in"},{"depth":3,"url":"#onlocationchanged","title":"onLocationChanged"},{"depth":4,"url":"#type-declaration-2","title":"Type declaration"},{"depth":5,"url":"#type-parameters","title":"Type parameters"},{"depth":5,"url":"#parameters-1","title":"Parameters"},{"depth":5,"url":"#returns-2","title":"Returns"},{"depth":4,"url":"#inherited-from-7","title":"Inherited from"},{"depth":4,"url":"#defined-in-20","title":"Defined in"},{"depth":3,"url":"#options","title":"options"},{"depth":4,"url":"#inherited-from-8","title":"Inherited from"},{"depth":4,"url":"#defined-in-21","title":"Defined in"},{"depth":3,"url":"#passiveroute","title":"passiveRoute"},{"depth":4,"url":"#defined-in-22","title":"Defined in"},{"depth":3,"url":"#portdetector","title":"portDetector"},{"depth":4,"url":"#defined-in-23","title":"Defined in"},{"depth":3,"url":"#provider","title":"provider"},{"depth":4,"url":"#type-declaration-3","title":"Type declaration"},{"depth":5,"url":"#parameters-2","title":"Parameters"},{"depth":5,"url":"#returns-3","title":"Returns"},{"depth":4,"url":"#inherited-from-9","title":"Inherited from"},{"depth":4,"url":"#defined-in-24","title":"Defined in"},{"depth":3,"url":"#remoterouterevision","title":"$L16"},{"depth":4,"url":"#defined-in-25","title":"$L17"},{"depth":3,"url":"#routeractions","title":"$L18"},{"depth":4,"url":"#type-declaration-4","title":"$L19"},{"depth":4,"url":"#inherited-from-10","title":"$L1a"},{"depth":4,"url":"#defined-in-26","title":"$L1b"},{"depth":3,"url":"#sharedappoptions","title":"$L1c"},{"depth":4,"url":"#defined-in-27","title":"$L1d"},{"depth":3,"url":"#statekey","title":"$L1e"},{"depth":4,"url":"#inherited-from-11","title":"$L1f"},{"depth":4,"url":"#defined-in-28","title":"$L20"},{"depth":3,"url":"#toberouted","title":"$L21"},{"depth":4,"url":"#defined-in-29","title":"$L22"},{"depth":2,"url":"#accessors","title":"$L23"},{"depth":3,"url":"#currentpath","title":"$L24"},{"depth":4,"url":"#returns-4","title":"$L25"},{"depth":4,"url":"#overrides-2","title":"$L26"},{"depth":4,"url":"#defined-in-30","title":"$L27"},{"depth":3,"url":"#defaultroute","title":"$L28"},{"depth":4,"url":"#returns-5","title":"$L29"},{"depth":4,"url":"#defined-in-31","title":"$L2a"},{"depth":3,"url":"#enablecacherouting","title":"$L2b"},{"depth":4,"url":"#returns-6","title":"$L2c"},{"depth":4,"url":"#defined-in-32","title":"$L2d"},{"depth":3,"url":"#maxhistorylength","title":"$L2e"},{"depth":4,"url":"#returns-7","title":"$L2f"},{"depth":4,"url":"#defined-in-33","title":"$L30"},{"depth":3,"url":"#router","title":"$L31"},{"depth":4,"url":"#returns-8","title":"$L32"},{"depth":4,"url":"#inherited-from-12","title":"$L33"},{"depth":4,"url":"#defined-in-34","title":"$L34"},{"depth":3,"url":"#store","title":"$L35"},{"depth":4,"url":"#returns-9","title":"$L36"},{"depth":4,"url":"#inherited-from-13","title":"$L37"},{"depth":4,"url":"#defined-in-35","title":"$L38"},{"depth":2,"url":"#methods","title":"$L39"},{"depth":3,"url":"#_changeroutingonclient","title":"$L3a"},{"depth":4,"url":"#parameters-3","title":"$L3b"},{"depth":4,"url":"#returns-10","title":"$L3c"},{"depth":4,"url":"#defined-in-36","title":"$L3d"},{"depth":3,"url":"#_changeroutingonsever","title":"$L3e"},{"depth":4,"url":"#parameters-4","title":"$L3f"},{"depth":4,"url":"#returns-11","title":"$L40"},{"depth":4,"url":"#defined-in-37","title":"$L41"},{"depth":3,"url":"#_makeroutingonclient","title":"$L42"},{"depth":4,"url":"#parameters-5","title":"$L43"},{"depth":4,"url":"#returns-12","title":"$L44"},{"depth":4,"url":"#defined-in-38","title":"$L45"},{"depth":3,"url":"#_setrouters","title":"$L46"},{"depth":4,"url":"#parameters-6","title":"$L47"},{"depth":4,"url":"#returns-13","title":"$L48"},{"depth":4,"url":"#defined-in-39","title":"$L49"},{"depth":3,"url":"#aftercombinerootreducers","title":"$L4a"},{"depth":4,"url":"#parameters-7","title":"$L4b"},{"depth":4,"url":"#returns-14","title":"$L4c"},{"depth":4,"url":"#inherited-from-14","title":"$L4d"},{"depth":4,"url":"#defined-in-40","title":"$L4e"},{"depth":3,"url":"#aftercreatestore","title":"$L4f"},{"depth":4,"url":"#parameters-8","title":"$L50"},{"depth":4,"url":"#returns-15","title":"$L51"},{"depth":4,"url":"#inherited-from-15","title":"$L52"},{"depth":4,"url":"#defined-in-41","title":"$L53"},{"depth":3,"url":"#applyroutingonserver","title":"$L54"},{"depth":4,"url":"#parameters-9","title":"$L55"},{"depth":4,"url":"#returns-16","title":"$L56"},{"depth":4,"url":"#defined-in-42","title":"$L57"},{"depth":3,"url":"#beforecombinerootreducers","title":"$L58"},{"depth":4,"url":"#parameters-10","title":"$L59"},{"depth":4,"url":"#returns-17","title":"$L5a"},{"depth":4,"url":"#inherited-from-16","title":"$L5b"},{"depth":4,"url":"#defined-in-43","title":"$L5c"},{"depth":3,"url":"#comparerouter","title":"$L5d"},{"depth":4,"url":"#parameters-11","title":"$L5e"},{"depth":4,"url":"#returns-18","title":"$L5f"},{"depth":4,"url":"#defined-in-44","title":"$L60"},{"depth":3,"url":"#dispatchchanged","title":"$L61"},{"depth":4,"url":"#parameters-12","title":"$L62"},{"depth":4,"url":"#returns-19","title":"$L63"},{"depth":4,"url":"#defined-in-45","title":"$L64"},{"depth":3,"url":"#go","title":"$L65"},{"depth":4,"url":"#parameters-13","title":"$L66"},{"depth":4,"url":"#returns-20","title":"$L67"},{"depth":4,"url":"#overrides-3","title":"$L68"},{"depth":4,"url":"#defined-in-46","title":"$L69"},{"depth":3,"url":"#goback","title":"$L6a"},{"depth":4,"url":"#returns-21","title":"$L6b"},{"depth":4,"url":"#overrides-4","title":"$L6c"},{"depth":4,"url":"#defined-in-47","title":"$L6d"},{"depth":3,"url":"#goforward","title":"$L6e"},{"depth":4,"url":"#returns-22","title":"$L6f"},{"depth":4,"url":"#overrides-5","title":"$L70"},{"depth":4,"url":"#defined-in-48","title":"$L71"},{"depth":3,"url":"#preloadedstatehandler","title":"$L72"},{"depth":4,"url":"#parameters-14","title":"$L73"},{"depth":4,"url":"#returns-23","title":"$L74"},{"depth":4,"url":"#inherited-from-17","title":"$L75"},{"depth":4,"url":"#defined-in-49","title":"$L76"},{"depth":3,"url":"#push","title":"$L77"},{"depth":4,"url":"#parameters-15","title":"$L78"},{"depth":4,"url":"#returns-24","title":"$L79"},{"depth":4,"url":"#overrides-6","title":"$L7a"},{"depth":4,"url":"#defined-in-50","title":"$L7b"},{"depth":3,"url":"#recordnavigation","title":"$L7c"},{"depth":4,"url":"#returns-25","title":"$L7d"},{"depth":4,"url":"#defined-in-51","title":"$L7e"},{"depth":3,"url":"#replace","title":"$L7f"},{"depth":4,"url":"#parameters-16","title":"$L80"},{"depth":4,"url":"#returns-26","title":"$L81"},{"depth":4,"url":"#overrides-7","title":"$L82"},{"depth":4,"url":"#defined-in-52","title":"$L83"},{"depth":3,"url":"#restorecachedroute","title":"$L84"},{"depth":4,"url":"#returns-27","title":"$L85"},{"depth":4,"url":"#defined-in-53","title":"$L86"},{"depth":3,"url":"#watchrehydratedrouting","title":"$L87"},{"depth":4,"url":"#returns-28","title":"$L88"},{"depth":5,"url":"#returns-29","title":"$L89"},{"depth":4,"url":"#defined-in-54","title":"$L8a"}],"tableOfContent":{"style":"clerk"},"children":["$L8b","$L8c","$L8d",false]}],["$L8e","$L8f"],"$L90"]}],"p":"$@91","v":null,"s":"$e"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"api/reactant-share/classes/router.Router","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@c","v":"$d","s":"$e"},"c":"$Qf"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L93",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f8fc","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060a14","media":"(prefers-color-scheme: dark)"}]]}],["$","$L95",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$96",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Router | Reactant"}],["$","link","1",{"rel":"canonical","href":"https://reactant.js.org/docs/api/reactant-share/classes/router.Router"}],["$","meta","2",{"property":"og:title","content":"Reactant"}],["$","meta","3",{"property":"og:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],["$","meta","4",{"property":"og:site_name","content":"Reactant"}],["$","meta","5",{"property":"og:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}],["$","meta","6",{"property":"og:image:width","content":"1400"}],["$","meta","7",{"property":"og:image:height","content":"788"}],["$","meta","8",{"property":"og:image:alt","content":"A glass hexagon with three illuminated nodes"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Reactant"}],["$","meta","12",{"name":"twitter:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],["$","meta","13",{"name":"twitter:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}],["$","meta","14",{"name":"twitter:image:alt","content":"A glass hexagon with three illuminated nodes"}],["$","meta","15",{"name":"twitter:image:width","content":"1400"}],["$","meta","16",{"name":"twitter:image:height","content":"788"}],["$","link","17",{"rel":"icon","href":"/img/favicon.ico","sizes":"any"}],["$","link","18",{"rel":"icon","href":"/img/favicon.svg","type":"image/svg+xml"}],["$","link","19",{"rel":"apple-touch-icon","href":"/img/apple-touch-icon.png"}],["$","$L97","20",{}]]}]}],null]}],null]}],"p":"$@98","v":null,"s":"$e"}},"u":"$@99","b":"UVGXjFc4wXNy2XosiQYcy"}
+9a:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsTitle"]
+9b:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsDescription"]
+9c:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsBody"]
+9d:I[70835,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"default"]
+9e:I[49913,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"Heading"]
+238:I[33206,["$4","$5","$6","$7","$8","$9"],"OutletBoundary"]
+16:"remoteRouteRevision"
+17:"Defined in"
+18:"routerActions"
+19:"Type declaration"
+1a:"Inherited from"
+1b:"Defined in"
+1c:"sharedAppOptions"
+1d:"Defined in"
+1e:"stateKey"
+1f:"Inherited from"
+20:"Defined in"
+21:"toBeRouted"
+22:"Defined in"
+23:"Accessors"
+24:"currentPath"
+25:"Returns"
+26:"Overrides"
+27:"Defined in"
+28:"defaultRoute"
+29:"Returns"
+2a:"Defined in"
+2b:"enableCacheRouting"
+2c:"Returns"
+2d:"Defined in"
+2e:"maxHistoryLength"
+2f:"Returns"
+30:"Defined in"
+31:"router"
+32:"Returns"
+33:"Inherited from"
+34:"Defined in"
+35:"store"
+36:"Returns"
+37:"Inherited from"
+38:"Defined in"
+39:"Methods"
+3a:"_changeRoutingOnClient"
+3b:"Parameters"
+3c:"Returns"
+3d:"Defined in"
+3e:"_changeRoutingOnSever"
+3f:"Parameters"
+40:"Returns"
+41:"Defined in"
+42:"_makeRoutingOnClient"
+43:"Parameters"
+44:"Returns"
+45:"Defined in"
+46:"_setRouters"
+47:"Parameters"
+48:"Returns"
+49:"Defined in"
+4a:"afterCombineRootReducers"
+4b:"Parameters"
+4c:"Returns"
+4d:"Inherited from"
+4e:"Defined in"
+4f:"afterCreateStore"
+50:"Parameters"
+51:"Returns"
+52:"Inherited from"
+53:"Defined in"
+54:"applyRoutingOnServer"
+55:"Parameters"
+56:"Returns"
+57:"Defined in"
+58:"beforeCombineRootReducers"
+59:"Parameters"
+5a:"Returns"
+5b:"Inherited from"
+5c:"Defined in"
+5d:"compareRouter"
+5e:"Parameters"
+5f:"Returns"
+60:"Defined in"
+61:"dispatchChanged"
+62:"Parameters"
+63:"Returns"
+64:"Defined in"
+65:"go"
+66:"Parameters"
+67:"Returns"
+68:"Overrides"
+69:"Defined in"
+6a:"goBack"
+6b:"Returns"
+6c:"Overrides"
+6d:"Defined in"
+6e:"goForward"
+6f:"Returns"
+70:"Overrides"
+71:"Defined in"
+72:"preloadedStateHandler"
+73:"Parameters"
+74:"Returns"
+75:"Inherited from"
+76:"Defined in"
+77:"push"
+78:"Parameters"
+79:"Returns"
+7a:"Overrides"
+7b:"Defined in"
+7c:"recordNavigation"
+7d:"Returns"
+7e:"Defined in"
+7f:"replace"
+80:"Parameters"
+81:"Returns"
+82:"Overrides"
+83:"Defined in"
+84:"restoreCachedRoute"
+85:"Returns"
+86:"Defined in"
+87:"watchRehydratedRouting"
+88:"Returns"
+89:"Returns"
+8a:"Defined in"
+8b:["$","$L9a",null,{"children":"Router"}]
+8c:["$","$L9b",null,{}]
+8d:["$","$L9c",null,{"children":[["$","p",null,{"children":[["$","$L9d",null,{"href":"/docs/api/reactant-share/modules/router","children":"router"}],".Router"]}],"\n",["$","$L9e",null,{"as":"h2","id":"hierarchy","children":"Hierarchy"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":["\n",["$","p",null,{"children":["$","code",null,{"children":"ReactantRouter"}]}],"\n",["$","p",null,{"children":["↳ ",["$","strong",null,{"children":["$","code",null,{"children":"Router"}]}]]}],"\n"]}],"\n"]}],"\n",["$","$L9e",null,{"as":"h2","id":"constructors","children":"Constructors"}],"\n",["$","$L9e",null,{"as":"h3","id":"constructor","children":"constructor"}],"\n",["$","p",null,{"children":["• ",["$","strong",null,{"children":"new Router"}],"(",["$","code",null,{"children":"portDetector"}],", ",["$","code",null,{"children":"sharedAppOptions"}],", ",["$","code",null,{"children":"options"}],")"]}],"\n",["$","$L9e",null,{"as":"h4","id":"parameters","children":"Parameters"}],"\n",["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"portDetector"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","$L9d",null,{"href":"/docs/api/reactant-share/classes/portDetector.PortDetector","children":["$","code",null,{"children":"PortDetector"}]}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"sharedAppOptions"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"ISharedAppOptions"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"options"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","$L9d",null,{"href":"/docs/api/reactant-share/interfaces/router.IRouterOptions","children":["$","code",null,{"children":"IRouterOptions"}]}]}]]}]]}]]}]}],"\n",["$","$L9e",null,{"as":"h4","id":"overrides","children":"Overrides"}],"\n",["$","p",null,{"children":"BaseReactantRouter.constructor"}],"\n",["$","$L9e",null,{"as":"h4","id":"defined-in","children":"Defined in"}],"\n",["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L74","children":"packages/reactant-share/src/modules/router.ts:74"}]}],"\n",["$","$L9e",null,{"as":"h2","id":"properties","children":"Properties"}],"\n",["$","$L9e",null,{"as":"h3","id":"connectedrouter","children":"ConnectedRouter"}],"\n",["$","p",null,{"children":["• ",["$","strong",null,{"children":"ConnectedRouter"}],": ",["$","code",null,{"children":"FunctionComponent"}],"<{ ",["$","code",null,{"children":"children?"}],": ",["$","code",null,{"children":"ReactNode"}],"  }>"]}],"\n",["$","$L9e",null,{"as":"h4","id":"inherited-from","children":"Inherited from"}],"\n",["$","p",null,{"children":"BaseReactantRouter.ConnectedRouter"}],"\n",["$","$L9e",null,{"as":"h4","id":"defined-in-1","children":"Defined in"}],"\n",["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:46"}],"\n",["$","hr",null,{}],"\n",["$","$L9e",null,{"as":"h3","id":"storekey","children":"[storeKey]"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","code",null,{"children":"Readonly"}]," ",["$","strong",null,{"children":"[storeKey]"}],": ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}],"\n",["$","$L9e",null,{"as":"h4","id":"inherited-from-1","children":"Inherited from"}],"\n",["$","p",null,{"children":"BaseReactantRouter.__@storeKey@1228"}],"\n",["$","$L9e",null,{"as":"h4","id":"defined-in-2","children":"Defined in"}],"\n",["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:6"}],"\n",["$","hr",null,{}],"\n",["$","$L9e",null,{"as":"h3","id":"_routers","children":"_routers"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"_routers"}],": ",["$","code",null,{"children":"Record"}],"<",["$","code",null,{"children":"string"}],", ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"RouterState"}],">"]}],"\n",["$","$L9e",null,{"as":"h4","id":"defined-in-3","children":"Defined in"}],"\n",["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L525","children":"packages/reactant-share/src/modules/router.ts:525"}]}],"\n",["$","hr",null,{}],"\n",["$","$L9e",null,{"as":"h3","id":"autocreatehistory","children":"autoCreateHistory"}],"\n",["$","p",null,{"children":["• ",["$","strong",null,{"children":"autoCreateHistory"}],": ",["$","code",null,{"children":"boolean"}]]}],"\n",["$","$L9e",null,{"as":"h4","id":"inherited-from-2","children":"Inherited from"}],"\n","$L9f","\n","$La0","\n","$La1","\n","$La2","\n","$La3","\n","$La4","\n","$La5","\n","$La6","\n","$La7","\n","$La8","\n","$La9","\n","$Laa","\n","$Lab","\n","$Lac","\n","$Lad","\n","$Lae","\n","$Laf","\n","$Lb0","\n","$Lb1","\n","$Lb2","\n","$Lb3","\n","$Lb4","\n","$Lb5","\n","$Lb6","\n","$Lb7","\n","$Lb8","\n","$Lb9","\n","$Lba","\n","$Lbb","\n","$Lbc","\n","$Lbd","\n","$Lbe","\n","$Lbf","\n","$Lc0","\n","$Lc1","\n","$Lc2","\n","$Lc3","\n","$Lc4","\n","$Lc5","\n","$Lc6","\n","$Lc7","\n","$Lc8","\n","$Lc9","\n","$Lca","\n","$Lcb","\n","$Lcc","\n","$Lcd","\n","$Lce","\n","$Lcf","\n","$Ld0","\n","$Ld1","\n","$Ld2","\n","$Ld3","\n","$Ld4","\n","$Ld5","\n","$Ld6","\n","$Ld7","\n","$Ld8","\n","$Ld9","\n","$Lda","\n","$Ldb","\n","$Ldc","\n","$Ldd","\n","$Lde","\n","$Ldf","\n","$Le0","\n","$Le1","\n","$Le2","\n","$Le3","\n","$Le4","\n","$Le5","\n","$Le6","\n","$Le7","\n","$Le8","\n","$Le9","\n","$Lea","\n","$Leb","\n","$Lec","\n","$Led","\n","$Lee","\n","$Lef","\n","$Lf0","\n","$Lf1","\n","$Lf2","\n","$Lf3","\n","$Lf4","\n","$Lf5","\n","$Lf6","\n","$Lf7","\n","$Lf8","\n","$Lf9","\n","$Lfa","\n","$Lfb","\n","$Lfc","\n","$Lfd","\n","$Lfe","\n","$Lff","\n","$L100","\n","$L101","\n","$L102","\n","$L103","\n","$L104","\n","$L105","\n","$L106","\n","$L107","\n","$L108","\n","$L109","\n","$L10a","\n","$L10b","\n","$L10c","\n","$L10d","\n","$L10e","\n","$L10f","\n","$L110","\n","$L111","\n","$L112","\n","$L113","\n","$L114","\n","$L115","\n","$L116","\n","$L117","\n","$L118","\n","$L119","\n","$L11a","\n","$L11b","\n","$L11c","\n","$L11d","\n","$L11e","\n","$L11f","\n","$L120","\n","$L121","\n","$L122","\n","$L123","\n","$L124","\n","$L125","\n","$L126","\n","$L127","\n","$L128","\n","$L129","\n","$L12a","\n","$L12b","\n","$L12c","\n","$L12d","\n","$L12e","\n","$L12f","\n","$L130","\n","$L131","\n","$L132","\n","$L133","\n","$L134","\n","$L135","\n","$L136","\n","$L137","\n","$L138","\n","$L139","\n","$L13a","\n","$L13b","\n","$L13c","\n","$L13d","\n","$L13e","\n","$L13f","\n","$L140","\n","$L141","\n","$L142","\n","$L143","\n","$L144","\n","$L145","\n","$L146","\n","$L147","\n","$L148","\n","$L149","\n","$L14a","\n","$L14b","\n","$L14c","\n","$L14d","\n","$L14e","\n","$L14f","\n","$L150","\n","$L151","\n","$L152","\n","$L153","\n","$L154","\n","$L155","\n","$L156","\n","$L157","\n","$L158","\n","$L159","\n","$L15a","\n","$L15b","\n","$L15c","\n","$L15d","\n","$L15e","\n","$L15f","\n","$L160","\n","$L161","\n","$L162","\n","$L163","\n","$L164","\n","$L165","\n","$L166","\n","$L167","\n","$L168","\n","$L169","\n","$L16a","\n","$L16b","\n","$L16c","\n","$L16d","\n","$L16e","\n","$L16f","\n","$L170","\n","$L171","\n","$L172","\n","$L173","\n","$L174","\n","$L175","\n","$L176","\n","$L177","\n","$L178","\n","$L179","\n","$L17a","\n","$L17b","\n","$L17c","\n","$L17d","\n","$L17e","\n","$L17f","\n","$L180","\n","$L181","\n","$L182","\n","$L183","\n","$L184","\n","$L185","\n","$L186","\n","$L187","\n","$L188","\n","$L189","\n","$L18a","\n","$L18b","\n","$L18c","\n","$L18d","\n","$L18e","\n","$L18f","\n","$L190","\n","$L191","\n","$L192","\n","$L193","\n","$L194","\n","$L195","\n","$L196","\n","$L197","\n","$L198","\n","$L199","\n","$L19a","\n","$L19b","\n","$L19c","\n","$L19d","\n","$L19e","\n","$L19f","\n","$L1a0","\n","$L1a1","\n","$L1a2","\n","$L1a3","\n","$L1a4","\n","$L1a5","\n","$L1a6","\n","$L1a7","\n","$L1a8","\n","$L1a9","\n","$L1aa","\n","$L1ab","\n","$L1ac","\n","$L1ad","\n","$L1ae","\n","$L1af","\n","$L1b0","\n","$L1b1","\n","$L1b2","\n","$L1b3","\n","$L1b4","\n","$L1b5","\n","$L1b6","\n","$L1b7","\n","$L1b8","\n","$L1b9","\n","$L1ba","\n","$L1bb","\n","$L1bc","\n","$L1bd","\n","$L1be","\n","$L1bf","\n","$L1c0","\n","$L1c1","\n","$L1c2","\n","$L1c3","\n","$L1c4","\n","$L1c5","\n","$L1c6","\n","$L1c7","\n","$L1c8","\n","$L1c9","\n","$L1ca","\n","$L1cb","\n","$L1cc","\n","$L1cd","\n","$L1ce","\n","$L1cf","\n","$L1d0","\n","$L1d1","\n","$L1d2","\n","$L1d3","\n","$L1d4","\n","$L1d5","\n","$L1d6","\n","$L1d7","\n","$L1d8","\n","$L1d9","\n","$L1da","\n","$L1db","\n","$L1dc","\n","$L1dd","\n","$L1de","\n","$L1df","\n","$L1e0","\n","$L1e1","\n","$L1e2","\n","$L1e3","\n","$L1e4","\n","$L1e5","\n","$L1e6","\n","$L1e7","\n","$L1e8","\n","$L1e9","\n","$L1ea","\n","$L1eb","\n","$L1ec","\n","$L1ed","\n","$L1ee","\n","$L1ef","\n","$L1f0","\n","$L1f1","\n","$L1f2","\n","$L1f3","\n","$L1f4","\n","$L1f5","\n","$L1f6","\n","$L1f7","\n","$L1f8","\n","$L1f9","\n","$L1fa","\n","$L1fb","\n","$L1fc","\n","$L1fd","\n","$L1fe","\n","$L1ff","\n","$L200","\n","$L201","\n","$L202","\n","$L203","\n","$L204","\n","$L205","\n","$L206","\n","$L207","\n","$L208","\n","$L209","\n","$L20a","\n","$L20b","\n","$L20c","\n","$L20d","\n","$L20e","\n","$L20f","\n","$L210","\n","$L211","\n","$L212","\n","$L213","\n","$L214","\n","$L215","\n","$L216","\n","$L217","\n","$L218","\n","$L219","\n","$L21a","\n","$L21b","\n","$L21c","\n","$L21d","\n","$L21e","\n","$L21f","\n","$L220","\n","$L221","\n","$L222","\n","$L223","\n","$L224","\n","$L225","\n","$L226","\n","$L227","\n","$L228","\n","$L229","\n","$L22a","\n","$L22b","\n","$L22c","\n","$L22d","\n","$L22e","\n","$L22f","\n","$L230","\n","$L231","\n","$L232","\n","$L233","\n","$L234","\n","$L235","\n","$L236","\n","$L237"]}]
+8e:["$","script","script-0",{"src":"/_next/static/chunks/285w32smczpas.js","async":true}]
+8f:["$","script","script-1",{"src":"/_next/static/chunks/06-5_ljgmcmnz.js","async":true}]
+90:["$","$L238",null,{"children":["$","$96",null,{"name":"Next.MetadataOutlet","children":"$@239"}]}]
+99:true
+e:300
+9f:["$","p",null,{"children":"BaseReactantRouter.autoCreateHistory"}]
+a0:["$","$L9e",null,{"as":"h4","id":"defined-in-4","children":"Defined in"}]
+a1:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:29"}]
+a2:["$","hr",null,{}]
+a3:["$","$L9e",null,{"as":"h3","id":"autoprovide","children":"autoProvide"}]
+a4:["$","p",null,{"children":["• ",["$","strong",null,{"children":"autoProvide"}],": ",["$","code",null,{"children":"boolean"}]]}]
+a5:["$","$L9e",null,{"as":"h4","id":"inherited-from-3","children":"Inherited from"}]
+a6:["$","p",null,{"children":"BaseReactantRouter.autoProvide"}]
+a7:["$","$L9e",null,{"as":"h4","id":"defined-in-5","children":"Defined in"}]
+a8:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:27"}]
+a9:["$","hr",null,{}]
+aa:["$","$L9e",null,{"as":"h3","id":"cachedhistory","children":"cachedHistory"}]
+ab:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"cachedHistory"}],": ",["$","code",null,{"children":"RouterState"}],"[] = ",["$","code",null,{"children":"[]"}]]}]
+ac:["$","$L9e",null,{"as":"h4","id":"defined-in-6","children":"Defined in"}]
+ad:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L57","children":"packages/reactant-share/src/modules/router.ts:57"}]}]
+ae:["$","hr",null,{}]
+af:["$","$L9e",null,{"as":"h3","id":"defaulthistory","children":"defaultHistory"}]
+b0:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"defaultHistory"}],": ",["$","code",null,{"children":"RouterState"}]]}]
+b1:["$","$L9e",null,{"as":"h4","id":"overrides-1","children":"Overrides"}]
+b2:["$","p",null,{"children":"BaseReactantRouter.defaultHistory"}]
+b3:["$","$L9e",null,{"as":"h4","id":"defined-in-7","children":"Defined in"}]
+b4:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L554","children":"packages/reactant-share/src/modules/router.ts:554"}]}]
+b5:["$","hr",null,{}]
+b6:["$","$L9e",null,{"as":"h3","id":"enhancer","children":"enhancer"}]
+b7:["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"enhancer"}],": ",["$","code",null,{"children":"Function"}]]}]
+b8:["$","p",null,{"children":"inject enhancer for Redux"}]
+b9:["$","$L9e",null,{"as":"h4","id":"inherited-from-4","children":"Inherited from"}]
+ba:["$","p",null,{"children":"BaseReactantRouter.enhancer"}]
+bb:["$","$L9e",null,{"as":"h4","id":"defined-in-8","children":"Defined in"}]
+bc:["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:18"}]
+bd:["$","hr",null,{}]
+be:["$","$L9e",null,{"as":"h3","id":"firstactivesync","children":"firstActiveSync"}]
+bf:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"firstActiveSync"}],": ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+c0:["$","$L9e",null,{"as":"h4","id":"defined-in-9","children":"Defined in"}]
+c1:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L65","children":"packages/reactant-share/src/modules/router.ts:65"}]}]
+c2:["$","hr",null,{}]
+c3:["$","$L9e",null,{"as":"h3","id":"firstactivesyncresolve","children":"firstActiveSyncResolve"}]
+c4:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"firstActiveSyncResolve"}],": () => ",["$","code",null,{"children":"void"}]]}]
+c5:["$","$L9e",null,{"as":"h4","id":"type-declaration","children":"Type declaration"}]
+c6:["$","p",null,{"children":["▸ (): ",["$","code",null,{"children":"void"}]]}]
+c7:["$","$L9e",null,{"as":"h5","id":"returns","children":"Returns"}]
+c8:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+c9:["$","$L9e",null,{"as":"h4","id":"defined-in-10","children":"Defined in"}]
+ca:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L67","children":"packages/reactant-share/src/modules/router.ts:67"}]}]
+cb:["$","hr",null,{}]
+cc:["$","$L9e",null,{"as":"h3","id":"firstclientsync","children":"firstClientSync"}]
+cd:["$","p",null,{"children":["• ",["$","strong",null,{"children":"firstClientSync"}],": ",["$","code",null,{"children":"Promise"}],"<[",["$","code",null,{"children":"void"}],", ",["$","code",null,{"children":"void"}],"]>"]}]
+ce:["$","p",null,{"children":"The promise of the first client sync."}]
+cf:["$","$L9e",null,{"as":"h4","id":"defined-in-11","children":"Defined in"}]
+d0:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L72","children":"packages/reactant-share/src/modules/router.ts:72"}]}]
+d1:["$","hr",null,{}]
+d2:["$","$L9e",null,{"as":"h3","id":"firstrenderingsync","children":"firstRenderingSync"}]
+d3:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"firstRenderingSync"}],": ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+d4:["$","$L9e",null,{"as":"h4","id":"defined-in-12","children":"Defined in"}]
+d5:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L61","children":"packages/reactant-share/src/modules/router.ts:61"}]}]
+d6:["$","hr",null,{}]
+d7:["$","$L9e",null,{"as":"h3","id":"firstrenderingsyncresolve","children":"firstRenderingSyncResolve"}]
+d8:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"firstRenderingSyncResolve"}],": () => ",["$","code",null,{"children":"void"}]]}]
+d9:["$","$L9e",null,{"as":"h4","id":"type-declaration-1","children":"Type declaration"}]
+da:["$","p",null,{"children":["▸ (): ",["$","code",null,{"children":"void"}]]}]
+db:["$","$L9e",null,{"as":"h5","id":"returns-1","children":"Returns"}]
+dc:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+dd:["$","$L9e",null,{"as":"h4","id":"defined-in-13","children":"Defined in"}]
+de:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L63","children":"packages/reactant-share/src/modules/router.ts:63"}]}]
+df:["$","hr",null,{}]
+e0:["$","$L9e",null,{"as":"h3","id":"forwardhistory","children":"forwardHistory"}]
+e1:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"forwardHistory"}],": ",["$","code",null,{"children":"RouterState"}],"[] = ",["$","code",null,{"children":"[]"}]]}]
+e2:["$","$L9e",null,{"as":"h4","id":"defined-in-14","children":"Defined in"}]
+e3:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L59","children":"packages/reactant-share/src/modules/router.ts:59"}]}]
+e4:["$","hr",null,{}]
+e5:["$","$L9e",null,{"as":"h3","id":"hasnavigated","children":"hasNavigated"}]
+e6:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"hasNavigated"}],": ",["$","code",null,{"children":"boolean"}]," = ",["$","code",null,{"children":"false"}]]}]
+e7:["$","$L9e",null,{"as":"h4","id":"defined-in-15","children":"Defined in"}]
+e8:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L395","children":"packages/reactant-share/src/modules/router.ts:395"}]}]
+e9:["$","hr",null,{}]
+ea:["$","$L9e",null,{"as":"h3","id":"history","children":"history"}]
+eb:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"history"}],": ",["$","code",null,{"children":"History"}],"<",["$","code",null,{"children":"unknown"}],">"]}]
+ec:["$","$L9e",null,{"as":"h4","id":"inherited-from-5","children":"Inherited from"}]
+ed:["$","p",null,{"children":"BaseReactantRouter.history"}]
+ee:["$","$L9e",null,{"as":"h4","id":"defined-in-16","children":"Defined in"}]
+ef:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:28"}]
+f0:["$","hr",null,{}]
+f1:["$","$L9e",null,{"as":"h3","id":"lastremoteroutetimestamp","children":"lastRemoteRouteTimestamp"}]
+f2:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"lastRemoteRouteTimestamp"}],": ",["$","code",null,{"children":"number"}]," = ",["$","code",null,{"children":"0"}]]}]
+f3:["$","$L9e",null,{"as":"h4","id":"defined-in-17","children":"Defined in"}]
+f4:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L397","children":"packages/reactant-share/src/modules/router.ts:397"}]}]
+f5:["$","hr",null,{}]
+f6:["$","$L9e",null,{"as":"h3","id":"lastroutedtimestamp","children":"lastRoutedTimestamp"}]
+f7:["$","p",null,{"children":["• ",["$","strong",null,{"children":"lastRoutedTimestamp"}],": ",["$","code",null,{"children":"number"}]]}]
+f8:["$","p",null,{"children":"The timestamp of the last routing."}]
+f9:["$","$L9e",null,{"as":"h4","id":"defined-in-18","children":"Defined in"}]
+fa:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L393","children":"packages/reactant-share/src/modules/router.ts:393"}]}]
+fb:["$","hr",null,{}]
+fc:["$","$L9e",null,{"as":"h3","id":"middleware","children":"middleware"}]
+fd:["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"middleware"}],": ",["$","code",null,{"children":"Middleware"}],"<{}, ",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Dispatch"}],"<",["$","code",null,{"children":"AnyAction"}],">>"]}]
+fe:["$","p",null,{"children":"inject middleware for Redux"}]
+ff:["$","$L9e",null,{"as":"h4","id":"inherited-from-6","children":"Inherited from"}]
+100:["$","p",null,{"children":"BaseReactantRouter.middleware"}]
+101:["$","$L9e",null,{"as":"h4","id":"defined-in-19","children":"Defined in"}]
+102:["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:14"}]
+103:["$","hr",null,{}]
+104:["$","$L9e",null,{"as":"h3","id":"onlocationchanged","children":"onLocationChanged"}]
+105:["$","p",null,{"children":["• ",["$","strong",null,{"children":"onLocationChanged"}],": <S>(",["$","code",null,{"children":"location"}],": ",["$","code",null,{"children":"Location"}],"<",["$","code",null,{"children":"S"}],">, ",["$","code",null,{"children":"action"}],": ",["$","code",null,{"children":"Action"}],", ",["$","code",null,{"children":"isFirstRendering?"}],": ",["$","code",null,{"children":"boolean"}],") => ",["$","code",null,{"children":"LocationChangeAction"}],"<",["$","code",null,{"children":"S"}],">"]}]
+106:["$","$L9e",null,{"as":"h4","id":"type-declaration-2","children":"Type declaration"}]
+107:["$","p",null,{"children":["▸ <",["$","code",null,{"children":"S"}],">(",["$","code",null,{"children":"location"}],", ",["$","code",null,{"children":"action"}],", ",["$","code",null,{"children":"isFirstRendering?"}],"): ",["$","code",null,{"children":"LocationChangeAction"}],"<",["$","code",null,{"children":"S"}],">"]}]
+108:["$","$L9e",null,{"as":"h5","id":"type-parameters","children":"Type parameters"}]
+109:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"S"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"unknown"}]}]]}]}]]}]}]
+10a:["$","$L9e",null,{"as":"h5","id":"parameters-1","children":"Parameters"}]
+10b:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"location"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"Location"}],"<",["$","code",null,{"children":"S"}],">"]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"action"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"Action"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"isFirstRendering?"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"boolean"}]}]]}]]}]]}]}]
+10c:["$","$L9e",null,{"as":"h5","id":"returns-2","children":"Returns"}]
+10d:["$","p",null,{"children":[["$","code",null,{"children":"LocationChangeAction"}],"<",["$","code",null,{"children":"S"}],">"]}]
+10e:["$","$L9e",null,{"as":"h4","id":"inherited-from-7","children":"Inherited from"}]
+10f:["$","p",null,{"children":"BaseReactantRouter.onLocationChanged"}]
+110:["$","$L9e",null,{"as":"h4","id":"defined-in-20","children":"Defined in"}]
+111:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:30"}]
+112:["$","hr",null,{}]
+113:["$","$L9e",null,{"as":"h3","id":"options","children":"options"}]
+114:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"options"}],": ",["$","$L9d",null,{"href":"/docs/api/reactant-share/interfaces/router.IRouterOptions","children":["$","code",null,{"children":"IRouterOptions"}]}]]}]
+115:["$","$L9e",null,{"as":"h4","id":"inherited-from-8","children":"Inherited from"}]
+116:["$","p",null,{"children":"BaseReactantRouter.options"}]
+117:["$","$L9e",null,{"as":"h4","id":"defined-in-21","children":"Defined in"}]
+118:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L77","children":"packages/reactant-share/src/modules/router.ts:77"}]}]
+119:["$","hr",null,{}]
+11a:["$","$L9e",null,{"as":"h3","id":"passiveroute","children":"passiveRoute"}]
+11b:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"passiveRoute"}],": ",["$","code",null,{"children":"boolean"}]," = ",["$","code",null,{"children":"false"}]]}]
+11c:["$","$L9e",null,{"as":"h4","id":"defined-in-22","children":"Defined in"}]
+11d:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L55","children":"packages/reactant-share/src/modules/router.ts:55"}]}]
+11e:["$","hr",null,{}]
+11f:["$","$L9e",null,{"as":"h3","id":"portdetector","children":"portDetector"}]
+120:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"portDetector"}],": ",["$","$L9d",null,{"href":"/docs/api/reactant-share/classes/portDetector.PortDetector","children":["$","code",null,{"children":"PortDetector"}]}]]}]
+121:["$","$L9e",null,{"as":"h4","id":"defined-in-23","children":"Defined in"}]
+122:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L75","children":"packages/reactant-share/src/modules/router.ts:75"}]}]
+123:["$","hr",null,{}]
+124:["$","$L9e",null,{"as":"h3","id":"provider","children":"provider"}]
+125:["$","p",null,{"children":["• ",["$","strong",null,{"children":"provider"}],": (",["$","code",null,{"children":"props"}],": ",["$","code",null,{"children":"any"}],") => ",["$","code",null,{"children":"any"}]]}]
+126:["$","$L9e",null,{"as":"h4","id":"type-declaration-3","children":"Type declaration"}]
+127:["$","p",null,{"children":["▸ (",["$","code",null,{"children":"props"}],"): ",["$","code",null,{"children":"any"}]]}]
+128:["$","$L9e",null,{"as":"h5","id":"parameters-2","children":"Parameters"}]
+129:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"props"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"any"}]}]]}]}]]}]}]
+12a:["$","$L9e",null,{"as":"h5","id":"returns-3","children":"Returns"}]
+12b:["$","p",null,{"children":["$","code",null,{"children":"any"}]}]
+12c:["$","$L9e",null,{"as":"h4","id":"inherited-from-9","children":"Inherited from"}]
+12d:["$","p",null,{"children":"BaseReactantRouter.provider"}]
+12e:["$","$L9e",null,{"as":"h4","id":"defined-in-24","children":"Defined in"}]
+12f:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:54"}]
+130:["$","hr",null,{}]
+131:["$","$L9e",null,{"as":"h3","id":"remoterouterevision","children":"remoteRouteRevision"}]
+132:["$","p",null,{"children":["• ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"remoteRouteRevision"}],": ",["$","code",null,{"children":"number"}]," = ",["$","code",null,{"children":"0"}]]}]
+133:["$","$L9e",null,{"as":"h4","id":"defined-in-25","children":"Defined in"}]
+134:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L399","children":"packages/reactant-share/src/modules/router.ts:399"}]}]
+135:["$","hr",null,{}]
+136:["$","$L9e",null,{"as":"h3","id":"routeractions","children":"routerActions"}]
+137:["$","p",null,{"children":["• ",["$","strong",null,{"children":"routerActions"}],": ",["$","code",null,{"children":"Object"}]]}]
+138:["$","$L9e",null,{"as":"h4","id":"type-declaration-4","children":"Type declaration"}]
+139:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"go"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["(",["$","code",null,{"children":"n"}],": ",["$","code",null,{"children":"number"}],") => ",["$","code",null,{"children":"CallHistoryMethodAction"}],"<[",["$","code",null,{"children":"number"}],"]>"]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"goBack"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["() => ",["$","code",null,{"children":"CallHistoryMethodAction"}],"<[]>"]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"goForward"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["() => ",["$","code",null,{"children":"CallHistoryMethodAction"}],"<[]>"]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"push"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["<S>(",["$","code",null,{"children":"path"}],": ",["$","code",null,{"children":"string"}],", ",["$","code",null,{"children":"state?"}],": ",["$","code",null,{"children":"S"}],") => ",["$","code",null,{"children":"CallHistoryMethodAction"}],"<[",["$","code",null,{"children":"Path"}],", S?]><S>(",["$","code",null,{"children":"location"}],": ",["$","code",null,{"children":"LocationDescriptorObject"}],"<",["$","code",null,{"children":"S"}],">) => ",["$","code",null,{"children":"CallHistoryMethodAction"}],"<[",["$","code",null,{"children":"LocationDescriptorObject"}],"<",["$","code",null,{"children":"S"}],">]>"]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"replace"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["<S>(",["$","code",null,{"children":"path"}],": ",["$","code",null,{"children":"string"}],", ",["$","code",null,{"children":"state?"}],": ",["$","code",null,{"children":"S"}],") => ",["$","code",null,{"children":"CallHistoryMethodAction"}],"<[",["$","code",null,{"children":"Path"}],", S?]><S>(",["$","code",null,{"children":"location"}],": ",["$","code",null,{"children":"LocationDescriptorObject"}],"<",["$","code",null,{"children":"S"}],">) => ",["$","code",null,{"children":"CallHistoryMethodAction"}],"<[",["$","code",null,{"children":"LocationDescriptorObject"}],"<",["$","code",null,{"children":"S"}],">]>"]}]]}]]}]]}]}]
+13a:["$","$L9e",null,{"as":"h4","id":"inherited-from-10","children":"Inherited from"}]
+13b:["$","p",null,{"children":"BaseReactantRouter.routerActions"}]
+13c:["$","$L9e",null,{"as":"h4","id":"defined-in-26","children":"Defined in"}]
+13d:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:31"}]
+13e:["$","hr",null,{}]
+13f:["$","$L9e",null,{"as":"h3","id":"sharedappoptions","children":"sharedAppOptions"}]
+140:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"sharedAppOptions"}],": ",["$","code",null,{"children":"ISharedAppOptions"}]]}]
+141:["$","$L9e",null,{"as":"h4","id":"defined-in-27","children":"Defined in"}]
+142:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L76","children":"packages/reactant-share/src/modules/router.ts:76"}]}]
+143:["$","hr",null,{}]
+144:["$","$L9e",null,{"as":"h3","id":"statekey","children":"stateKey"}]
+145:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","code",null,{"children":"Readonly"}]," ",["$","strong",null,{"children":"stateKey"}],": ",["$","code",null,{"children":"\"router\""}]]}]
+146:["$","$L9e",null,{"as":"h4","id":"inherited-from-11","children":"Inherited from"}]
+147:["$","p",null,{"children":"BaseReactantRouter.stateKey"}]
+148:["$","$L9e",null,{"as":"h4","id":"defined-in-28","children":"Defined in"}]
+149:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:38"}]
+14a:["$","hr",null,{}]
+14b:["$","$L9e",null,{"as":"h3","id":"toberouted","children":"toBeRouted"}]
+14c:["$","p",null,{"children":["• ",["$","strong",null,{"children":"toBeRouted"}],": ",["$","code",null,{"children":"null"}]," | () => ",["$","code",null,{"children":"void"}]," = ",["$","code",null,{"children":"null"}]]}]
+14d:["$","$L9e",null,{"as":"h4","id":"defined-in-29","children":"Defined in"}]
+14e:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L522","children":"packages/reactant-share/src/modules/router.ts:522"}]}]
+14f:["$","$L9e",null,{"as":"h2","id":"accessors","children":"Accessors"}]
+150:["$","$L9e",null,{"as":"h3","id":"currentpath","children":"currentPath"}]
+151:["$","p",null,{"children":["• ",["$","code",null,{"children":"get"}]," ",["$","strong",null,{"children":"currentPath"}],"(): ",["$","code",null,{"children":"string"}]]}]
+152:["$","$L9e",null,{"as":"h4","id":"returns-4","children":"Returns"}]
+153:["$","p",null,{"children":["$","code",null,{"children":"string"}]}]
+154:["$","$L9e",null,{"as":"h4","id":"overrides-2","children":"Overrides"}]
+155:["$","p",null,{"children":"BaseReactantRouter.currentPath"}]
+156:["$","$L9e",null,{"as":"h4","id":"defined-in-30","children":"Defined in"}]
+157:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L572","children":"packages/reactant-share/src/modules/router.ts:572"}]}]
+158:["$","hr",null,{}]
+159:["$","$L9e",null,{"as":"h3","id":"defaultroute","children":"defaultRoute"}]
+15a:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","code",null,{"children":"get"}]," ",["$","strong",null,{"children":"defaultRoute"}],"(): ",["$","code",null,{"children":"string"}]]}]
+15b:["$","$L9e",null,{"as":"h4","id":"returns-5","children":"Returns"}]
+15c:["$","p",null,{"children":["$","code",null,{"children":"string"}]}]
+15d:["$","$L9e",null,{"as":"h4","id":"defined-in-31","children":"Defined in"}]
+15e:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L540","children":"packages/reactant-share/src/modules/router.ts:540"}]}]
+15f:["$","hr",null,{}]
+160:["$","$L9e",null,{"as":"h3","id":"enablecacherouting","children":"enableCacheRouting"}]
+161:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","code",null,{"children":"get"}]," ",["$","strong",null,{"children":"enableCacheRouting"}],"(): ",["$","code",null,{"children":"any"}]]}]
+162:["$","$L9e",null,{"as":"h4","id":"returns-6","children":"Returns"}]
+163:["$","p",null,{"children":["$","code",null,{"children":"any"}]}]
+164:["$","$L9e",null,{"as":"h4","id":"defined-in-32","children":"Defined in"}]
+165:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L544","children":"packages/reactant-share/src/modules/router.ts:544"}]}]
+166:["$","hr",null,{}]
+167:["$","$L9e",null,{"as":"h3","id":"maxhistorylength","children":"maxHistoryLength"}]
+168:["$","p",null,{"children":["• ",["$","code",null,{"children":"get"}]," ",["$","strong",null,{"children":"maxHistoryLength"}],"(): ",["$","code",null,{"children":"number"}]]}]
+169:["$","$L9e",null,{"as":"h4","id":"returns-7","children":"Returns"}]
+16a:["$","p",null,{"children":["$","code",null,{"children":"number"}]}]
+16b:["$","$L9e",null,{"as":"h4","id":"defined-in-33","children":"Defined in"}]
+16c:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L310","children":"packages/reactant-share/src/modules/router.ts:310"}]}]
+16d:["$","hr",null,{}]
+16e:["$","$L9e",null,{"as":"h3","id":"router","children":"router"}]
+16f:["$","p",null,{"children":["• ",["$","code",null,{"children":"get"}]," ",["$","strong",null,{"children":"router"}],"(): ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"RouterState"}]]}]
+170:["$","$L9e",null,{"as":"h4","id":"returns-8","children":"Returns"}]
+171:["$","p",null,{"children":[["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"RouterState"}]]}]
+172:["$","$L9e",null,{"as":"h4","id":"inherited-from-12","children":"Inherited from"}]
+173:["$","p",null,{"children":"BaseReactantRouter.router"}]
+174:["$","$L9e",null,{"as":"h4","id":"defined-in-34","children":"Defined in"}]
+175:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:47"}]
+176:["$","hr",null,{}]
+177:["$","$L9e",null,{"as":"h3","id":"store","children":"store"}]
+178:["$","p",null,{"children":["• ",["$","code",null,{"children":"get"}]," ",["$","strong",null,{"children":"store"}],"(): ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+179:["$","$L9e",null,{"as":"h4","id":"returns-9","children":"Returns"}]
+17a:["$","p",null,{"children":[["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+17b:["$","$L9e",null,{"as":"h4","id":"inherited-from-13","children":"Inherited from"}]
+17c:["$","p",null,{"children":"BaseReactantRouter.store"}]
+17d:["$","$L9e",null,{"as":"h4","id":"defined-in-35","children":"Defined in"}]
+17e:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:40"}]
+17f:["$","$L9e",null,{"as":"h2","id":"methods","children":"Methods"}]
+180:["$","$L9e",null,{"as":"h3","id":"_changeroutingonclient","children":"_changeRoutingOnClient"}]
+181:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"_changeRoutingOnClient"}],"(",["$","code",null,{"children":"name"}],", ",["$","code",null,{"children":"router"}],", ",["$","code",null,{"children":"timestamp?"}],"): ",["$","code",null,{"children":"void"}]]}]
+182:["$","$L9e",null,{"as":"h4","id":"parameters-3","children":"Parameters"}]
+183:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"name"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"router"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"RouterState"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"timestamp?"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"number"}]}]]}]]}]]}]}]
+184:["$","$L9e",null,{"as":"h4","id":"returns-10","children":"Returns"}]
+185:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+186:["$","$L9e",null,{"as":"h4","id":"defined-in-36","children":"Defined in"}]
+187:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L466","children":"packages/reactant-share/src/modules/router.ts:466"}]}]
+188:["$","hr",null,{}]
+189:["$","$L9e",null,{"as":"h3","id":"_changeroutingonsever","children":"_changeRoutingOnSever"}]
+18a:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"_changeRoutingOnSever"}],"(",["$","code",null,{"children":"name"}],", ",["$","code",null,{"children":"router"}],", ",["$","code",null,{"children":"timestamp"}],", ",["$","code",null,{"children":"clientId?"}],"): ",["$","code",null,{"children":"void"}]]}]
+18b:["$","$L9e",null,{"as":"h4","id":"parameters-4","children":"Parameters"}]
+18c:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"name"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"router"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"RouterState"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"timestamp"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"number"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"clientId?"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}]]}]]}]}]
+18d:["$","$L9e",null,{"as":"h4","id":"returns-11","children":"Returns"}]
+18e:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+18f:["$","$L9e",null,{"as":"h4","id":"defined-in-37","children":"Defined in"}]
+190:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L406","children":"packages/reactant-share/src/modules/router.ts:406"}]}]
+191:["$","hr",null,{}]
+192:["$","$L9e",null,{"as":"h3","id":"_makeroutingonclient","children":"_makeRoutingOnClient"}]
+193:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"_makeRoutingOnClient"}],"(",["$","code",null,{"children":"__namedParameters"}],"): ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"unknown"}],">"]}]
+194:["$","$L9e",null,{"as":"h4","id":"parameters-5","children":"Parameters"}]
+195:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"__namedParameters"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"Object"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"__namedParameters.action"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"\"push\""}]," | ",["$","code",null,{"children":"\"replace\""}]," | ",["$","code",null,{"children":"\"go\""}]," | ",["$","code",null,{"children":"\"goBack\""}]," | ",["$","code",null,{"children":"\"goForward\""}]]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"__namedParameters.args"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"any"}],"[]"]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"__namedParameters.name"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}]]}]]}]}]
+196:["$","$L9e",null,{"as":"h4","id":"returns-12","children":"Returns"}]
+197:["$","p",null,{"children":[["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"unknown"}],">"]}]
+198:["$","$L9e",null,{"as":"h4","id":"defined-in-38","children":"Defined in"}]
+199:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L496","children":"packages/reactant-share/src/modules/router.ts:496"}]}]
+19a:["$","hr",null,{}]
+19b:["$","$L9e",null,{"as":"h3","id":"_setrouters","children":"_setRouters"}]
+19c:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"_setRouters"}],"(",["$","code",null,{"children":"name"}],", ",["$","code",null,{"children":"router"}],"): ",["$","code",null,{"children":"void"}]]}]
+19d:["$","$L9e",null,{"as":"h4","id":"parameters-6","children":"Parameters"}]
+19e:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"name"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"router"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"RouterState"}]}]]}]]}]]}]}]
+19f:["$","$L9e",null,{"as":"h4","id":"returns-13","children":"Returns"}]
+1a0:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+1a1:["$","$L9e",null,{"as":"h4","id":"defined-in-39","children":"Defined in"}]
+1a2:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L529","children":"packages/reactant-share/src/modules/router.ts:529"}]}]
+1a3:["$","hr",null,{}]
+1a4:["$","$L9e",null,{"as":"h3","id":"aftercombinerootreducers","children":"afterCombineRootReducers"}]
+1a5:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"afterCombineRootReducers"}],"(",["$","code",null,{"children":"rootReducer"}],"): ",["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+1a6:["$","p",null,{"children":"As hook after combine rootReducers"}]
+1a7:["$","$L9e",null,{"as":"h4","id":"parameters-7","children":"Parameters"}]
+1a8:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"rootReducer"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]]}]}]]}]}]
+1a9:["$","$L9e",null,{"as":"h4","id":"returns-14","children":"Returns"}]
+1aa:["$","p",null,{"children":[["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+1ab:["$","$L9e",null,{"as":"h4","id":"inherited-from-14","children":"Inherited from"}]
+1ac:["$","p",null,{"children":"BaseReactantRouter.afterCombineRootReducers"}]
+1ad:["$","$L9e",null,{"as":"h4","id":"defined-in-40","children":"Defined in"}]
+1ae:["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:30"}]
+1af:["$","hr",null,{}]
+1b0:["$","$L9e",null,{"as":"h3","id":"aftercreatestore","children":"afterCreateStore"}]
+1b1:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"afterCreateStore"}],"(",["$","code",null,{"children":"store"}],"): ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+1b2:["$","p",null,{"children":"As hook after createStore"}]
+1b3:["$","$L9e",null,{"as":"h4","id":"parameters-8","children":"Parameters"}]
+1b4:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"store"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]]}]}]]}]}]
+1b5:["$","$L9e",null,{"as":"h4","id":"returns-15","children":"Returns"}]
+1b6:["$","p",null,{"children":[["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+1b7:["$","$L9e",null,{"as":"h4","id":"inherited-from-15","children":"Inherited from"}]
+1b8:["$","p",null,{"children":"BaseReactantRouter.afterCreateStore"}]
+1b9:["$","$L9e",null,{"as":"h4","id":"defined-in-41","children":"Defined in"}]
+1ba:["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:22"}]
+1bb:["$","hr",null,{}]
+1bc:["$","$L9e",null,{"as":"h3","id":"applyroutingonserver","children":"applyRoutingOnServer"}]
+1bd:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"applyRoutingOnServer"}],"(",["$","code",null,{"children":"name"}],", ",["$","code",null,{"children":"router"}],", ",["$","code",null,{"children":"timestamp"}],", ",["$","code",null,{"children":"clientId?"}],"): ",["$","code",null,{"children":"void"}]]}]
+1be:["$","$L9e",null,{"as":"h4","id":"parameters-9","children":"Parameters"}]
+1bf:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"name"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"router"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"RouterState"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"timestamp"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"number"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"clientId?"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}]]}]]}]}]
+1c0:["$","$L9e",null,{"as":"h4","id":"returns-16","children":"Returns"}]
+1c1:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+1c2:["$","$L9e",null,{"as":"h4","id":"defined-in-42","children":"Defined in"}]
+1c3:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L422","children":"packages/reactant-share/src/modules/router.ts:422"}]}]
+1c4:["$","hr",null,{}]
+1c5:["$","$L9e",null,{"as":"h3","id":"beforecombinerootreducers","children":"beforeCombineRootReducers"}]
+1c6:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"beforeCombineRootReducers"}],"(",["$","code",null,{"children":"reducers"}],"): ",["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]
+1c7:["$","$L9e",null,{"as":"h4","id":"parameters-10","children":"Parameters"}]
+1c8:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"reducers"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]]}]}]]}]}]
+1c9:["$","$L9e",null,{"as":"h4","id":"returns-17","children":"Returns"}]
+1ca:["$","p",null,{"children":[["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]
+1cb:["$","$L9e",null,{"as":"h4","id":"inherited-from-16","children":"Inherited from"}]
+1cc:["$","p",null,{"children":"BaseReactantRouter.beforeCombineRootReducers"}]
+1cd:["$","$L9e",null,{"as":"h4","id":"defined-in-43","children":"Defined in"}]
+1ce:["$","p",null,{"children":"packages/reactant-router/dist/router.d.ts:41"}]
+1cf:["$","hr",null,{}]
+1d0:["$","$L9e",null,{"as":"h3","id":"comparerouter","children":"compareRouter"}]
+1d1:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"compareRouter"}],"(",["$","code",null,{"children":"router1"}],", ",["$","code",null,{"children":"router2"}],"): ",["$","code",null,{"children":"boolean"}]]}]
+1d2:["$","$L9e",null,{"as":"h4","id":"parameters-11","children":"Parameters"}]
+1d3:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"router1"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"RouterState"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"router2"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"RouterState"}]}]]}]]}]]}]}]
+1d4:["$","$L9e",null,{"as":"h4","id":"returns-18","children":"Returns"}]
+1d5:["$","p",null,{"children":["$","code",null,{"children":"boolean"}]}]
+1d6:["$","$L9e",null,{"as":"h4","id":"defined-in-44","children":"Defined in"}]
+1d7:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L378","children":"packages/reactant-share/src/modules/router.ts:378"}]}]
+1d8:["$","hr",null,{}]
+1d9:["$","$L9e",null,{"as":"h3","id":"dispatchchanged","children":"dispatchChanged"}]
+1da:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"dispatchChanged"}],"(",["$","code",null,{"children":"router?"}],"): ",["$","code",null,{"children":"void"}]]}]
+1db:["$","$L9e",null,{"as":"h4","id":"parameters-12","children":"Parameters"}]
+1dc:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"router?"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"RouterState"}]}]]}]}]]}]}]
+1dd:["$","$L9e",null,{"as":"h4","id":"returns-19","children":"Returns"}]
+1de:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+1df:["$","$L9e",null,{"as":"h4","id":"defined-in-45","children":"Defined in"}]
+1e0:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L564","children":"packages/reactant-share/src/modules/router.ts:564"}]}]
+1e1:["$","hr",null,{}]
+1e2:["$","$L9e",null,{"as":"h3","id":"go","children":"go"}]
+1e3:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"go"}],"(",["$","code",null,{"children":"n"}],"): ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+1e4:["$","$L9e",null,{"as":"h4","id":"parameters-13","children":"Parameters"}]
+1e5:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"n"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"number"}]}]]}]}]]}]}]
+1e6:["$","$L9e",null,{"as":"h4","id":"returns-20","children":"Returns"}]
+1e7:["$","p",null,{"children":[["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+1e8:["$","$L9e",null,{"as":"h4","id":"overrides-3","children":"Overrides"}]
+1e9:["$","p",null,{"children":"BaseReactantRouter.go"}]
+1ea:["$","$L9e",null,{"as":"h4","id":"defined-in-46","children":"Defined in"}]
+1eb:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L616","children":"packages/reactant-share/src/modules/router.ts:616"}]}]
+1ec:["$","hr",null,{}]
+1ed:["$","$L9e",null,{"as":"h3","id":"goback","children":"goBack"}]
+1ee:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"goBack"}],"(): ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+1ef:["$","$L9e",null,{"as":"h4","id":"returns-21","children":"Returns"}]
+1f0:["$","p",null,{"children":[["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+1f1:["$","$L9e",null,{"as":"h4","id":"overrides-4","children":"Overrides"}]
+1f2:["$","p",null,{"children":"BaseReactantRouter.goBack"}]
+1f3:["$","$L9e",null,{"as":"h4","id":"defined-in-47","children":"Defined in"}]
+1f4:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L693","children":"packages/reactant-share/src/modules/router.ts:693"}]}]
+1f5:["$","hr",null,{}]
+1f6:["$","$L9e",null,{"as":"h3","id":"goforward","children":"goForward"}]
+1f7:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"goForward"}],"(): ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+1f8:["$","$L9e",null,{"as":"h4","id":"returns-22","children":"Returns"}]
+1f9:["$","p",null,{"children":[["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+1fa:["$","$L9e",null,{"as":"h4","id":"overrides-5","children":"Overrides"}]
+1fb:["$","p",null,{"children":"BaseReactantRouter.goForward"}]
+1fc:["$","$L9e",null,{"as":"h4","id":"defined-in-48","children":"Defined in"}]
+1fd:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L731","children":"packages/reactant-share/src/modules/router.ts:731"}]}]
+1fe:["$","hr",null,{}]
+1ff:["$","$L9e",null,{"as":"h3","id":"preloadedstatehandler","children":"preloadedStateHandler"}]
+200:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"preloadedStateHandler"}],"(",["$","code",null,{"children":"preloadedState"}],"): ",["$","code",null,{"children":"Object"}]]}]
+201:["$","p",null,{"children":"preloaded state handler for Redux"}]
+202:["$","$L9e",null,{"as":"h4","id":"parameters-14","children":"Parameters"}]
+203:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"preloadedState"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"Object"}]}]]}]}]]}]}]
+204:["$","$L9e",null,{"as":"h4","id":"returns-23","children":"Returns"}]
+205:["$","p",null,{"children":["$","code",null,{"children":"Object"}]}]
+206:["$","$L9e",null,{"as":"h4","id":"inherited-from-17","children":"Inherited from"}]
+207:["$","p",null,{"children":"BaseReactantRouter.preloadedStateHandler"}]
+208:["$","$L9e",null,{"as":"h4","id":"defined-in-49","children":"Defined in"}]
+209:["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:10"}]
+20a:["$","hr",null,{}]
+20b:["$","$L9e",null,{"as":"h3","id":"push","children":"push"}]
+20c:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"push"}],"(",["$","code",null,{"children":"path"}],", ",["$","code",null,{"children":"locationState?"}],"): ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+20d:["$","$L9e",null,{"as":"h4","id":"parameters-15","children":"Parameters"}]
+20e:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"path"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"locationState?"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"unknown"}]}]]}]]}]]}]}]
+20f:["$","$L9e",null,{"as":"h4","id":"returns-24","children":"Returns"}]
+210:["$","p",null,{"children":[["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+211:["$","$L9e",null,{"as":"h4","id":"overrides-6","children":"Overrides"}]
+212:["$","p",null,{"children":"BaseReactantRouter.push"}]
+213:["$","$L9e",null,{"as":"h4","id":"defined-in-50","children":"Defined in"}]
+214:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L576","children":"packages/reactant-share/src/modules/router.ts:576"}]}]
+215:["$","hr",null,{}]
+216:["$","$L9e",null,{"as":"h3","id":"recordnavigation","children":"recordNavigation"}]
+217:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"recordNavigation"}],"(): ",["$","code",null,{"children":"void"}]]}]
+218:["$","$L9e",null,{"as":"h4","id":"returns-25","children":"Returns"}]
+219:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+21a:["$","$L9e",null,{"as":"h4","id":"defined-in-51","children":"Defined in"}]
+21b:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L401","children":"packages/reactant-share/src/modules/router.ts:401"}]}]
+21c:["$","hr",null,{}]
+21d:["$","$L9e",null,{"as":"h3","id":"replace","children":"replace"}]
+21e:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"replace"}],"(",["$","code",null,{"children":"path"}],", ",["$","code",null,{"children":"locationState?"}],"): ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+21f:["$","$L9e",null,{"as":"h4","id":"parameters-16","children":"Parameters"}]
+220:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"path"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"string"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"locationState?"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"unknown"}]}]]}]]}]]}]}]
+221:["$","$L9e",null,{"as":"h4","id":"returns-26","children":"Returns"}]
+222:["$","p",null,{"children":[["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"void"}],">"]}]
+223:["$","$L9e",null,{"as":"h4","id":"overrides-7","children":"Overrides"}]
+224:["$","p",null,{"children":"BaseReactantRouter.replace"}]
+225:["$","$L9e",null,{"as":"h4","id":"defined-in-52","children":"Defined in"}]
+226:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L596","children":"packages/reactant-share/src/modules/router.ts:596"}]}]
+227:["$","hr",null,{}]
+228:["$","$L9e",null,{"as":"h3","id":"restorecachedroute","children":"restoreCachedRoute"}]
+229:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Private"}]," ",["$","strong",null,{"children":"restoreCachedRoute"}],"(): ",["$","code",null,{"children":"void"}]]}]
+22a:["$","$L9e",null,{"as":"h4","id":"returns-27","children":"Returns"}]
+22b:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+22c:["$","$L9e",null,{"as":"h4","id":"defined-in-53","children":"Defined in"}]
+22d:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L364","children":"packages/reactant-share/src/modules/router.ts:364"}]}]
+22e:["$","hr",null,{}]
+22f:["$","$L9e",null,{"as":"h3","id":"watchrehydratedrouting","children":"watchRehydratedRouting"}]
+230:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"watchRehydratedRouting"}],"(): () => ",["$","code",null,{"children":"void"}]]}]
+231:["$","$L9e",null,{"as":"h4","id":"returns-28","children":"Returns"}]
+232:["$","p",null,{"children":["$","code",null,{"children":"fn"}]}]
+233:["$","p",null,{"children":["▸ (): ",["$","code",null,{"children":"void"}]]}]
+234:["$","$L9e",null,{"as":"h5","id":"returns-29","children":"Returns"}]
+235:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+236:["$","$L9e",null,{"as":"h4","id":"defined-in-54","children":"Defined in"}]
+237:["$","p",null,{"children":["$","$L9d",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/router.ts#L314","children":"packages/reactant-share/src/modules/router.ts:314"}]}]
+239:null
+e:C
+c:"$undefined"
+98:"$undefined"
+91:"$undefined"

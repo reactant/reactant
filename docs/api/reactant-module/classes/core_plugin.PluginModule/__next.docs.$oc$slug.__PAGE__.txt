@@ -1,0 +1,90 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/0f3d-qpyvvkx-.js"
+5:"/_next/static/chunks/1gbx4739n811v.js"
+6:"/_next/static/chunks/2425gbhipzzyj.js"
+7:"/_next/static/chunks/09kx0ffscdb1_.js"
+8:"/_next/static/chunks/1x4wt8v_ushn7.js"
+9:"/_next/static/chunks/3rhnc_oytri91.js"
+a:I[63257,["$4","$5","$6","$7","$8","$9"],"default"]
+b:I[57875,["$4","$5","$6","$7","$8","$9"],"default"]
+10:"/_next/static/chunks/2x6_aqata_m9u.js"
+11:"/_next/static/chunks/1kn2ol32la1ix.js"
+12:"/_next/static/chunks/2rg_064a0lyrc.js"
+13:"/_next/static/chunks/285w32smczpas.js"
+14:"/_next/static/chunks/06-5_ljgmcmnz.js"
+15:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsPage"]
+16:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsTitle"]
+17:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsDescription"]
+18:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsBody"]
+19:I[70835,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"default"]
+1a:I[49913,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"Heading"]
+4d:"ViewportBoundary"
+4e:I[33206,["$4","$5","$6","$7","$8","$9"],"$4d"]
+4f:"MetadataBoundary"
+50:I[33206,["$4","$5","$6","$7","$8","$9"],"$4f"]
+51:"$Sreact.suspense"
+52:I[8659,["$4","$5","$6","$7","$8","$9"],"IconMark"]
+d:X
+d:C
+e:X
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L15",null,{"toc":[{"depth":2,"url":"#implements","title":"Implements"},{"depth":2,"url":"#constructors","title":"Constructors"},{"depth":3,"url":"#constructor","title":"constructor"},{"depth":2,"url":"#properties","title":"Properties"},{"depth":3,"url":"#storekey","title":"[storeKey]"},{"depth":4,"url":"#implementation-of","title":"Implementation of"},{"depth":4,"url":"#defined-in","title":"Defined in"},{"depth":3,"url":"#enhancer","title":"enhancer"},{"depth":4,"url":"#defined-in-1","title":"Defined in"},{"depth":3,"url":"#middleware","title":"middleware"},{"depth":4,"url":"#defined-in-2","title":"Defined in"},{"depth":3,"url":"#provider","title":"provider"},{"depth":4,"url":"#defined-in-3","title":"Defined in"},{"depth":2,"url":"#methods","title":"Methods"},{"depth":3,"url":"#aftercombinerootreducers","title":"afterCombineRootReducers"},{"depth":4,"url":"#parameters","title":"Parameters"},{"depth":4,"url":"#returns","title":"Returns"},{"depth":4,"url":"#defined-in-4","title":"Defined in"},{"depth":3,"url":"#aftercreatestore","title":"afterCreateStore"},{"depth":4,"url":"#parameters-1","title":"Parameters"},{"depth":4,"url":"#returns-1","title":"Returns"},{"depth":4,"url":"#defined-in-5","title":"Defined in"},{"depth":3,"url":"#beforecombinerootreducers","title":"beforeCombineRootReducers"},{"depth":4,"url":"#parameters-2","title":"Parameters"},{"depth":4,"url":"#returns-2","title":"Returns"},{"depth":4,"url":"#defined-in-6","title":"Defined in"},{"depth":3,"url":"#preloadedstatehandler","title":"preloadedStateHandler"},{"depth":4,"url":"#parameters-3","title":"Parameters"},{"depth":4,"url":"#returns-3","title":"Returns"},{"depth":4,"url":"#defined-in-7","title":"Defined in"}],"tableOfContent":{"style":"clerk"},"children":[["$","$L16",null,{"children":"PluginModule"}],["$","$L17",null,{}],["$","$L18",null,{"children":[["$","p",null,{"children":[["$","$L19",null,{"href":"/docs/api/reactant-module/modules/core_plugin","children":"core/plugin"}],".PluginModule"]}],"\n",["$","$L1a",null,{"as":"h2","id":"implements","children":"Implements"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":["$","code",null,{"children":"Service"}]}],"\n"]}],"\n",["$","$L1a",null,{"as":"h2","id":"constructors","children":"Constructors"}],"\n",["$","$L1a",null,{"as":"h3","id":"constructor","children":"constructor"}],"\n",["$","p",null,{"children":["• ",["$","strong",null,{"children":"new PluginModule"}],"()"]}],"\n",["$","$L1a",null,{"as":"h2","id":"properties","children":"Properties"}],"\n",["$","$L1a",null,{"as":"h3","id":"storekey","children":"[storeKey]"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","code",null,{"children":"Readonly"}]," ",["$","strong",null,{"children":"[storeKey]"}],": ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}],"\n",["$","$L1a",null,{"as":"h4","id":"implementation-of","children":"Implementation of"}],"\n",["$","p",null,{"children":"Service.__@storeKey@659"}],"\n",["$","$L1a",null,{"as":"h4","id":"defined-in","children":"Defined in"}],"\n",["$","p",null,{"children":["$","$L19",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-module/src/core/plugin.ts#L15","children":"packages/reactant-module/src/core/plugin.ts:15"}]}],"\n",["$","hr",null,{}],"\n",["$","$L1a",null,{"as":"h3","id":"enhancer","children":"enhancer"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"enhancer"}],": ",["$","code",null,{"children":"Function"}]]}],"\n",["$","p",null,{"children":"inject enhancer for Redux"}],"\n",["$","$L1a",null,{"as":"h4","id":"defined-in-1","children":"Defined in"}],"\n",["$","p",null,{"children":["$","$L19",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-module/src/core/plugin.ts#L32","children":"packages/reactant-module/src/core/plugin.ts:32"}]}],"\n",["$","hr",null,{}],"\n",["$","$L1a",null,{"as":"h3","id":"middleware","children":"middleware"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"middleware"}],": ",["$","code",null,{"children":"Middleware"}],"<{}, ",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Dispatch"}],"<",["$","code",null,{"children":"AnyAction"}],">>"]}],"\n",["$","p",null,{"children":"inject middleware for Redux"}],"\n",["$","$L1a",null,{"as":"h4","id":"defined-in-2","children":"Defined in"}],"\n",["$","p",null,{"children":["$","$L19",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-module/src/core/plugin.ts#L27","children":"packages/reactant-module/src/core/plugin.ts:27"}]}],"\n","$L1b","\n","$L1c","\n","$L1d","\n","$L1e","\n","$L1f","\n","$L20","\n","$L21","\n","$L22","\n","$L23","\n","$L24","\n","$L25","\n","$L26","\n","$L27","\n","$L28","\n","$L29","\n","$L2a","\n","$L2b","\n","$L2c","\n","$L2d","\n","$L2e","\n","$L2f","\n","$L30","\n","$L31","\n","$L32","\n","$L33","\n","$L34","\n","$L35","\n","$L36","\n","$L37","\n","$L38","\n","$L39","\n","$L3a","\n","$L3b","\n","$L3c","\n","$L3d","\n","$L3e","\n","$L3f","\n","$L40","\n","$L41","\n","$L42","\n","$L43","\n","$L44","\n","$L45","\n","$L46","\n","$L47","\n","$L48"]}],false]}],["$L49","$L4a"],"$L4b"]}],"p":"$@4c","v":null,"s":"$e"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"api/reactant-module/classes/core_plugin.PluginModule","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@c","v":"$d","s":"$e"},"c":"$Qf"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L4e",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f8fc","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060a14","media":"(prefers-color-scheme: dark)"}]]}],["$","$L50",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$51",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"PluginModule | Reactant"}],["$","link","1",{"rel":"canonical","href":"https://reactant.js.org/docs/api/reactant-module/classes/core_plugin.PluginModule"}],["$","meta","2",{"property":"og:title","content":"Reactant"}],["$","meta","3",{"property":"og:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],["$","meta","4",{"property":"og:site_name","content":"Reactant"}],["$","meta","5",{"property":"og:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}],["$","meta","6",{"property":"og:image:width","content":"1400"}],["$","meta","7",{"property":"og:image:height","content":"788"}],["$","meta","8",{"property":"og:image:alt","content":"A glass hexagon with three illuminated nodes"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Reactant"}],["$","meta","12",{"name":"twitter:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],["$","meta","13",{"name":"twitter:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}],["$","meta","14",{"name":"twitter:image:alt","content":"A glass hexagon with three illuminated nodes"}],["$","meta","15",{"name":"twitter:image:width","content":"1400"}],["$","meta","16",{"name":"twitter:image:height","content":"788"}],["$","link","17",{"rel":"icon","href":"/img/favicon.ico","sizes":"any"}],["$","link","18",{"rel":"icon","href":"/img/favicon.svg","type":"image/svg+xml"}],["$","link","19",{"rel":"apple-touch-icon","href":"/img/apple-touch-icon.png"}],["$","$L52","20",{}]]}]}],null]}],null]}],"p":"$@53","v":null,"s":"$e"}},"u":"$@54","b":"UVGXjFc4wXNy2XosiQYcy"}
+55:I[33206,["$4","$5","$6","$7","$8","$9"],"OutletBoundary"]
+1b:["$","hr",null,{}]
+1c:["$","$L1a",null,{"as":"h3","id":"provider","children":"provider"}]
+1d:["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"provider"}],": ",["$","code",null,{"children":"FunctionComponent"}],"<",["$","code",null,{"children":"any"}],">"]}]
+1e:["$","p",null,{"children":"Define a React Provider for the current PluginModule"}]
+1f:["$","$L1a",null,{"as":"h4","id":"defined-in-3","children":"Defined in"}]
+20:["$","p",null,{"children":["$","$L19",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-module/src/core/plugin.ts#L52","children":"packages/reactant-module/src/core/plugin.ts:52"}]}]
+21:["$","$L1a",null,{"as":"h2","id":"methods","children":"Methods"}]
+22:["$","$L1a",null,{"as":"h3","id":"aftercombinerootreducers","children":"afterCombineRootReducers"}]
+23:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"afterCombineRootReducers"}],"(",["$","code",null,{"children":"rootReducer"}],"): ",["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+24:["$","p",null,{"children":"As hook after combine rootReducers"}]
+25:["$","$L1a",null,{"as":"h4","id":"parameters","children":"Parameters"}]
+26:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"rootReducer"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]]}]}]]}]}]
+27:["$","$L1a",null,{"as":"h4","id":"returns","children":"Returns"}]
+28:["$","p",null,{"children":[["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+29:["$","$L1a",null,{"as":"h4","id":"defined-in-4","children":"Defined in"}]
+2a:["$","p",null,{"children":["$","$L19",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-module/src/core/plugin.ts#L47","children":"packages/reactant-module/src/core/plugin.ts:47"}]}]
+2b:["$","hr",null,{}]
+2c:["$","$L1a",null,{"as":"h3","id":"aftercreatestore","children":"afterCreateStore"}]
+2d:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"afterCreateStore"}],"(",["$","code",null,{"children":"store"}],"): ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+2e:["$","p",null,{"children":"As hook after createStore"}]
+2f:["$","$L1a",null,{"as":"h4","id":"parameters-1","children":"Parameters"}]
+30:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"store"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]]}]}]]}]}]
+31:["$","$L1a",null,{"as":"h4","id":"returns-1","children":"Returns"}]
+32:["$","p",null,{"children":[["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+33:["$","$L1a",null,{"as":"h4","id":"defined-in-5","children":"Defined in"}]
+34:["$","p",null,{"children":["$","$L19",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-module/src/core/plugin.ts#L37","children":"packages/reactant-module/src/core/plugin.ts:37"}]}]
+35:["$","hr",null,{}]
+36:["$","$L1a",null,{"as":"h3","id":"beforecombinerootreducers","children":"beforeCombineRootReducers"}]
+37:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"beforeCombineRootReducers"}],"(",["$","code",null,{"children":"reducers"}],"): ",["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]
+38:["$","p",null,{"children":"As hook before combine rootReducers"}]
+39:["$","$L1a",null,{"as":"h4","id":"parameters-2","children":"Parameters"}]
+3a:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"reducers"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]]}]}]]}]}]
+3b:["$","$L1a",null,{"as":"h4","id":"returns-2","children":"Returns"}]
+3c:["$","p",null,{"children":[["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]
+3d:["$","$L1a",null,{"as":"h4","id":"defined-in-6","children":"Defined in"}]
+3e:["$","p",null,{"children":["$","$L19",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-module/src/core/plugin.ts#L42","children":"packages/reactant-module/src/core/plugin.ts:42"}]}]
+3f:["$","hr",null,{}]
+40:["$","$L1a",null,{"as":"h3","id":"preloadedstatehandler","children":"preloadedStateHandler"}]
+41:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"preloadedStateHandler"}],"(",["$","code",null,{"children":"preloadedState"}],"): ",["$","code",null,{"children":"Object"}]]}]
+42:["$","p",null,{"children":"preloaded state handler for Redux"}]
+43:["$","$L1a",null,{"as":"h4","id":"parameters-3","children":"Parameters"}]
+44:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"preloadedState"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"Object"}]}]]}]}]]}]}]
+45:["$","$L1a",null,{"as":"h4","id":"returns-3","children":"Returns"}]
+46:["$","p",null,{"children":["$","code",null,{"children":"Object"}]}]
+47:["$","$L1a",null,{"as":"h4","id":"defined-in-7","children":"Defined in"}]
+48:["$","p",null,{"children":["$","$L19",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-module/src/core/plugin.ts#L20","children":"packages/reactant-module/src/core/plugin.ts:20"}]}]
+49:["$","script","script-0",{"src":"/_next/static/chunks/285w32smczpas.js","async":true}]
+4a:["$","script","script-1",{"src":"/_next/static/chunks/06-5_ljgmcmnz.js","async":true}]
+4b:["$","$L55",null,{"children":["$","$51",null,{"name":"Next.MetadataOutlet","children":"$@56"}]}]
+54:true
+e:300
+56:null
+e:C
+c:"$undefined"
+53:"$undefined"
+4c:"$undefined"

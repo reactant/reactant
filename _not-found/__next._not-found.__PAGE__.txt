@@ -1,0 +1,66 @@
+1:"$Sreact.fragment"
+2:"/_next/static/chunks/0f3d-qpyvvkx-.js"
+3:"/_next/static/chunks/1gbx4739n811v.js"
+4:"/_next/static/chunks/2425gbhipzzyj.js"
+5:"/_next/static/chunks/09kx0ffscdb1_.js"
+6:"/_next/static/chunks/1x4wt8v_ushn7.js"
+7:"/_next/static/chunks/3rhnc_oytri91.js"
+8:I[42346,["$2","$3","$4","$5","$6","$7"],"Provider"]
+9:I[63257,["$2","$3","$4","$5","$6","$7"],"default"]
+a:I[57875,["$2","$3","$4","$5","$6","$7"],"default"]
+b:I[87042,["$2","$3","$4","$5","$6","$7"],""]
+c:I[11741,["$2","$3","$4","$5","$6","$7"],"default"]
+1e:"ViewportBoundary"
+1f:I[33206,["$2","$3","$4","$5","$6","$7"],"$1e"]
+20:"MetadataBoundary"
+21:I[33206,["$2","$3","$4","$5","$6","$7"],"$20"]
+22:"$Sreact.suspense"
+:HL["/_next/static/chunks/13xve03x5z7oy.css","style"]
+:HL["/img/logo.svg","image"]
+:HL["/_next/static/chunks/2swrx0_rn95z9.css","style"]
+:HL["/_next/static/chunks/3pbqfnkv_erun.css","style"]
+e:X
+11:X
+11:C
+12:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","main",null,{"className":"missing-page","children":[["$","header",null,{"className":"page-width missing-header","children":["$","$Lb",null,{"href":"/","children":["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/img/logo.svg","alt":"","width":28,"height":25}],["$","span",null,{"children":"Reactant"}]]}]}]}],["$","div",null,{"className":"page-width missing-body","children":[["$","div",null,{"className":"missing-code","aria-hidden":"true","children":[["$","span",null,{"children":"4"}],["$","div",null,{"className":"logo-cube missing-cube","aria-hidden":"true","children":"$L13"}],"$L14"]}],"$L15","$L16","$L17","$L18","$L19"]}]]}],["$L1a","$L1b"],"$L1c"]}],"p":"$@1d","v":null,"s":"$e"}}]]
+f:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}]}]]}],"p":"$@10","v":"$11","s":"$e"},"c":"$Q12"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/13xve03x5z7oy.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0f3d-qpyvvkx-.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1gbx4739n811v.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/2425gbhipzzyj.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/09kx0ffscdb1_.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/1x4wt8v_ushn7.js","async":true}],["$","script","script-5",{"src":"/_next/static/chunks/3rhnc_oytri91.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"children":["$","$L8",null,{"children":["$","$L9",null,{"parallelRouterKey":"children","template":["$","$La",null,{}],"notFound":[["$","main",null,{"className":"missing-page","children":[["$","header",null,{"className":"page-width missing-header","children":["$","$Lb",null,{"href":"/","children":["$","span",null,{"className":"brand","children":[["$","img",null,{"src":"/img/logo.svg","alt":"","width":28,"height":25}],["$","span",null,{"children":"Reactant"}]]}]}]}],["$","div",null,{"className":"page-width missing-body","children":[["$","div",null,{"className":"missing-code","aria-hidden":"true","children":[["$","span",null,{"children":"4"}],["$","div",null,{"className":"logo-cube missing-cube","aria-hidden":"true","children":["$","div",null,{"className":"logo-cube-body","children":[[["$","span","front",{"className":"logo-cube-face","data-face":"front"}],["$","span","back",{"className":"logo-cube-face","data-face":"back"}],["$","span","right",{"className":"logo-cube-face","data-face":"right"}],["$","span","left",{"className":"logo-cube-face","data-face":"left"}],["$","span","top",{"className":"logo-cube-face","data-face":"top"}],["$","span","bottom",{"className":"logo-cube-face","data-face":"bottom"}]],[["$","span","-1-1-1",{"className":"logo-cube-atom","style":{"--x":-1,"--y":-1,"--z":-1}}],["$","span","-1-11",{"className":"logo-cube-atom","style":{"--x":-1,"--y":-1,"--z":1}}],["$","span","-11-1",{"className":"logo-cube-atom","style":{"--x":-1,"--y":1,"--z":-1}}],["$","span","-111",{"className":"logo-cube-atom","style":{"--x":-1,"--y":1,"--z":1}}],["$","span","1-1-1",{"className":"logo-cube-atom","style":{"--x":1,"--y":-1,"--z":-1}}],["$","span","1-11",{"className":"logo-cube-atom","style":{"--x":1,"--y":-1,"--z":1}}],["$","span","11-1",{"className":"logo-cube-atom","style":{"--x":1,"--y":1,"--z":-1}}],["$","span","111",{"className":"logo-cube-atom","style":{"--x":1,"--y":1,"--z":1}}]]]}]}],["$","span",null,{"children":"4"}]]}],["$","p",null,{"className":"section-eyebrow","children":"Error 404"}],["$","h1",null,{"children":"Page not found"}],["$","p",null,{"className":"missing-lede","children":"No module is registered for this route. The page may have moved, or the link may be out of date."}],["$","div",null,{"className":"missing-actions","children":[["$","$Lb",null,{"className":"site-button","href":"/docs","children":["Browse the docs",["$","$Lc",null,{"icon":{"name":"arrow-right","size":24,"node":[["path",{"d":"M5 12h14","key":"1ays0h"}],["path",{"d":"m12 5 7 7-7 7","key":"xquz4c"}]]},"aria-hidden":"true"}]]}],["$","$Lb",null,{"className":"site-button site-button-ghost","href":"/","children":"Back to home"}]]}],["$","nav",null,{"className":"missing-links","aria-label":"Popular pages","children":[["$","$Lb","/docs/getting-started/installation",{"href":"/docs/getting-started/installation","children":"Installation"}],["$","$Lb","/docs/getting-started/concepts",{"href":"/docs/getting-started/concepts","children":"Concepts"}],["$","$Lb","/examples",{"href":"/examples","children":"Examples"}],["$","$Lb","/blog",{"href":"/blog","children":"Blog"}]]}]]}]]}],[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2swrx0_rn95z9.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3pbqfnkv_erun.css","precedence":"next"}]]]}]}]}]}]]}],"p":"$@d","v":null,"s":"$e"},"c":"$Qf"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f8fc","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060a14","media":"(prefers-color-scheme: dark)"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$22",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Reactant"}],["$","meta","1",{"name":"description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],"$L23","$L24","$L25","$L26","$L27","$L28","$L29","$L2a","$L2b","$L2c","$L2d","$L2e","$L2f","$L30","$L31","$L32","$L33","$L34","$L35"]}]}],null]}],null]}],"p":"$@36","v":null,"s":"$e"}},"u":"$@37","b":"UVGXjFc4wXNy2XosiQYcy"}
+38:I[33206,["$2","$3","$4","$5","$6","$7"],"OutletBoundary"]
+3a:I[8659,["$2","$3","$4","$5","$6","$7"],"IconMark"]
+13:["$","div",null,{"className":"logo-cube-body","children":[[["$","span","front",{"className":"logo-cube-face","data-face":"front"}],["$","span","back",{"className":"logo-cube-face","data-face":"back"}],["$","span","right",{"className":"logo-cube-face","data-face":"right"}],["$","span","left",{"className":"logo-cube-face","data-face":"left"}],["$","span","top",{"className":"logo-cube-face","data-face":"top"}],["$","span","bottom",{"className":"logo-cube-face","data-face":"bottom"}]],[["$","span","-1-1-1",{"className":"logo-cube-atom","style":{"--x":-1,"--y":-1,"--z":-1}}],["$","span","-1-11",{"className":"logo-cube-atom","style":{"--x":-1,"--y":-1,"--z":1}}],["$","span","-11-1",{"className":"logo-cube-atom","style":{"--x":-1,"--y":1,"--z":-1}}],["$","span","-111",{"className":"logo-cube-atom","style":{"--x":-1,"--y":1,"--z":1}}],["$","span","1-1-1",{"className":"logo-cube-atom","style":{"--x":1,"--y":-1,"--z":-1}}],["$","span","1-11",{"className":"logo-cube-atom","style":{"--x":1,"--y":-1,"--z":1}}],["$","span","11-1",{"className":"logo-cube-atom","style":{"--x":1,"--y":1,"--z":-1}}],["$","span","111",{"className":"logo-cube-atom","style":{"--x":1,"--y":1,"--z":1}}]]]}]
+14:["$","span",null,{"children":"4"}]
+15:["$","p",null,{"className":"section-eyebrow","children":"Error 404"}]
+16:["$","h1",null,{"children":"Page not found"}]
+17:["$","p",null,{"className":"missing-lede","children":"No module is registered for this route. The page may have moved, or the link may be out of date."}]
+18:["$","div",null,{"className":"missing-actions","children":[["$","$Lb",null,{"className":"site-button","href":"/docs","children":["Browse the docs",["$","$Lc",null,{"icon":"$0:t:t:d:r:props:children:1:props:children:props:children:props:children:props:notFound:0:props:children:1:props:children:4:props:children:0:props:children:1:props:icon","aria-hidden":"true"}]]}],["$","$Lb",null,{"className":"site-button site-button-ghost","href":"/","children":"Back to home"}]]}]
+19:["$","nav",null,{"className":"missing-links","aria-label":"Popular pages","children":[["$","$Lb","/docs/getting-started/installation",{"href":"/docs/getting-started/installation","children":"Installation"}],["$","$Lb","/docs/getting-started/concepts",{"href":"/docs/getting-started/concepts","children":"Concepts"}],["$","$Lb","/examples",{"href":"/examples","children":"Examples"}],["$","$Lb","/blog",{"href":"/blog","children":"Blog"}]]}]
+1a:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/2swrx0_rn95z9.css","precedence":"next"}]
+1b:["$","link","1",{"rel":"stylesheet","href":"/_next/static/chunks/3pbqfnkv_erun.css","precedence":"next"}]
+1c:["$","$L38",null,{"children":["$","$22",null,{"name":"Next.MetadataOutlet","children":"$@39"}]}]
+23:["$","meta","2",{"property":"og:title","content":"Reactant"}]
+24:["$","meta","3",{"property":"og:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}]
+25:["$","meta","4",{"property":"og:site_name","content":"Reactant"}]
+26:["$","meta","5",{"property":"og:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}]
+27:["$","meta","6",{"property":"og:image:width","content":"1400"}]
+28:["$","meta","7",{"property":"og:image:height","content":"788"}]
+29:["$","meta","8",{"property":"og:image:alt","content":"A glass hexagon with three illuminated nodes"}]
+2a:["$","meta","9",{"property":"og:type","content":"website"}]
+2b:["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}]
+2c:["$","meta","11",{"name":"twitter:title","content":"Reactant"}]
+2d:["$","meta","12",{"name":"twitter:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}]
+2e:["$","meta","13",{"name":"twitter:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}]
+2f:["$","meta","14",{"name":"twitter:image:alt","content":"A glass hexagon with three illuminated nodes"}]
+30:["$","meta","15",{"name":"twitter:image:width","content":"1400"}]
+31:["$","meta","16",{"name":"twitter:image:height","content":"788"}]
+32:["$","link","17",{"rel":"icon","href":"/img/favicon.ico","sizes":"any"}]
+33:["$","link","18",{"rel":"icon","href":"/img/favicon.svg","type":"image/svg+xml"}]
+34:["$","link","19",{"rel":"apple-touch-icon","href":"/img/apple-touch-icon.png"}]
+35:["$","$L3a","20",{}]
+e:300
+39:null
+37:true
+e:C
+10:"$undefined"
+d:"$undefined"
+36:"$undefined"
+1d:"$undefined"

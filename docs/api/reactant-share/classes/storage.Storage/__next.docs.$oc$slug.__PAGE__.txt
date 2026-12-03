@@ -1,0 +1,324 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/0f3d-qpyvvkx-.js"
+5:"/_next/static/chunks/1gbx4739n811v.js"
+6:"/_next/static/chunks/2425gbhipzzyj.js"
+7:"/_next/static/chunks/09kx0ffscdb1_.js"
+8:"/_next/static/chunks/1x4wt8v_ushn7.js"
+9:"/_next/static/chunks/3rhnc_oytri91.js"
+a:I[63257,["$4","$5","$6","$7","$8","$9"],"default"]
+b:I[57875,["$4","$5","$6","$7","$8","$9"],"default"]
+10:"/_next/static/chunks/2x6_aqata_m9u.js"
+11:"/_next/static/chunks/1kn2ol32la1ix.js"
+12:"/_next/static/chunks/2rg_064a0lyrc.js"
+13:"/_next/static/chunks/285w32smczpas.js"
+14:"/_next/static/chunks/06-5_ljgmcmnz.js"
+15:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsPage"]
+47:"ViewportBoundary"
+48:I[33206,["$4","$5","$6","$7","$8","$9"],"$47"]
+49:"MetadataBoundary"
+4a:I[33206,["$4","$5","$6","$7","$8","$9"],"$49"]
+4b:"$Sreact.suspense"
+4c:I[8659,["$4","$5","$6","$7","$8","$9"],"IconMark"]
+d:X
+d:C
+e:X
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","$L15",null,{"toc":[{"depth":2,"url":"#hierarchy","title":"Hierarchy"},{"depth":2,"url":"#constructors","title":"Constructors"},{"depth":3,"url":"#constructor","title":"constructor"},{"depth":4,"url":"#parameters","title":"Parameters"},{"depth":4,"url":"#overrides","title":"Overrides"},{"depth":4,"url":"#defined-in","title":"Defined in"},{"depth":2,"url":"#properties","title":"Properties"},{"depth":3,"url":"#storekey","title":"[storeKey]"},{"depth":4,"url":"#inherited-from","title":"Inherited from"},{"depth":4,"url":"#defined-in-1","title":"Defined in"},{"depth":3,"url":"#beforecombinepersistreducer","title":"beforeCombinePersistReducer"},{"depth":4,"url":"#type-declaration","title":"Type declaration"},{"depth":5,"url":"#returns","title":"Returns"},{"depth":4,"url":"#inherited-from-1","title":"Inherited from"},{"depth":4,"url":"#defined-in-2","title":"Defined in"},{"depth":3,"url":"#blacklist","title":"blacklist"},{"depth":4,"url":"#inherited-from-2","title":"Inherited from"},{"depth":4,"url":"#defined-in-3","title":"Defined in"},{"depth":3,"url":"#enhancer","title":"enhancer"},{"depth":4,"url":"#inherited-from-3","title":"Inherited from"},{"depth":4,"url":"#defined-in-4","title":"Defined in"},{"depth":3,"url":"#manualpersist","title":"manualPersist"},{"depth":4,"url":"#inherited-from-4","title":"Inherited from"},{"depth":4,"url":"#defined-in-5","title":"Defined in"},{"depth":3,"url":"#middleware","title":"middleware"},{"depth":4,"url":"#inherited-from-5","title":"Inherited from"},{"depth":4,"url":"#defined-in-6","title":"Defined in"},{"depth":3,"url":"#options","title":"options"},{"depth":4,"url":"#inherited-from-6","title":"Inherited from"},{"depth":4,"url":"#defined-in-7","title":"Defined in"},{"depth":3,"url":"#paused","title":"paused"},{"depth":4,"url":"#inherited-from-7","title":"Inherited from"},{"depth":4,"url":"#defined-in-8","title":"Defined in"},{"depth":3,"url":"#persistconfig","title":"persistConfig"},{"depth":4,"url":"#inherited-from-8","title":"Inherited from"},{"depth":4,"url":"#defined-in-9","title":"Defined in"},{"depth":3,"url":"#persistrootconfig","title":"persistRootConfig"},{"depth":4,"url":"#inherited-from-9","title":"Inherited from"},{"depth":4,"url":"#defined-in-10","title":"Defined in"},{"depth":3,"url":"#persistor","title":"persistor"},{"depth":4,"url":"#inherited-from-10","title":"Inherited from"},{"depth":4,"url":"#defined-in-11","title":"Defined in"},{"depth":3,"url":"#portdetector","title":"portDetector"},{"depth":4,"url":"#defined-in-12","title":"Defined in"},{"depth":3,"url":"#provider","title":"provider"},{"depth":4,"url":"#type-declaration-1","title":"Type declaration"},{"depth":5,"url":"#parameters-1","title":"Parameters"},{"depth":5,"url":"#returns-1","title":"Returns"},{"depth":4,"url":"#inherited-from-11","title":"Inherited from"},{"depth":4,"url":"#defined-in-13","title":"Defined in"},{"depth":3,"url":"#rehydratecallbackset","title":"rehydrateCallbackSet"},{"depth":4,"url":"#inherited-from-12","title":"Inherited from"},{"depth":4,"url":"#defined-in-14","title":"Defined in"},{"depth":3,"url":"#rehydrated","title":"rehydrated"},{"depth":4,"url":"#inherited-from-13","title":"Inherited from"},{"depth":4,"url":"#defined-in-15","title":"Defined in"},{"depth":3,"url":"#storagesettingmap","title":"storageSettingMap"},{"depth":4,"url":"#inherited-from-14","title":"Inherited from"},{"depth":4,"url":"#defined-in-16","title":"Defined in"},{"depth":2,"url":"#accessors","title":"Accessors"},{"depth":3,"url":"#store","title":"store"},{"depth":4,"url":"#returns-2","title":"Returns"},{"depth":4,"url":"#inherited-from-15","title":"Inherited from"},{"depth":4,"url":"#defined-in-17","title":"Defined in"},{"depth":2,"url":"#methods","title":"Methods"},{"depth":3,"url":"#_onrehydrated","title":"_onRehydrated"},{"depth":4,"url":"#returns-3","title":"Returns"},{"depth":4,"url":"#inherited-from-16","title":"Inherited from"},{"depth":4,"url":"#defined-in-18","title":"Defined in"},{"depth":3,"url":"#aftercombinerootreducers","title":"afterCombineRootReducers"},{"depth":4,"url":"#parameters-2","title":"Parameters"},{"depth":4,"url":"#returns-4","title":"Returns"},{"depth":4,"url":"#inherited-from-17","title":"Inherited from"},{"depth":4,"url":"#defined-in-19","title":"Defined in"},{"depth":3,"url":"#aftercreatestore","title":"afterCreateStore"},{"depth":4,"url":"#parameters-3","title":"Parameters"},{"depth":4,"url":"#returns-5","title":"Returns"},{"depth":4,"url":"#inherited-from-18","title":"Inherited from"},{"depth":4,"url":"#defined-in-20","title":"Defined in"},{"depth":3,"url":"#beforecombinerootreducers","title":"$L16"},{"depth":4,"url":"#parameters-4","title":"$L17"},{"depth":4,"url":"#returns-6","title":"$L18"},{"depth":4,"url":"#inherited-from-19","title":"$L19"},{"depth":4,"url":"#defined-in-21","title":"$L1a"},{"depth":3,"url":"#flush","title":"$L1b"},{"depth":4,"url":"#returns-7","title":"$L1c"},{"depth":4,"url":"#inherited-from-20","title":"$L1d"},{"depth":4,"url":"#defined-in-22","title":"$L1e"},{"depth":3,"url":"#getrehydrated","title":"$L1f"},{"depth":4,"url":"#parameters-5","title":"$L20"},{"depth":4,"url":"#returns-8","title":"$L21"},{"depth":4,"url":"#inherited-from-21","title":"$L22"},{"depth":4,"url":"#defined-in-23","title":"$L23"},{"depth":3,"url":"#onrehydrated","title":"$L24"},{"depth":4,"url":"#parameters-6","title":"$L25"},{"depth":4,"url":"#returns-9","title":"$L26"},{"depth":4,"url":"#inherited-from-22","title":"$L27"},{"depth":4,"url":"#defined-in-24","title":"$L28"},{"depth":3,"url":"#pause","title":"$L29"},{"depth":4,"url":"#returns-10","title":"$L2a"},{"depth":4,"url":"#inherited-from-23","title":"$L2b"},{"depth":4,"url":"#defined-in-25","title":"$L2c"},{"depth":3,"url":"#persist","title":"$L2d"},{"depth":4,"url":"#returns-11","title":"$L2e"},{"depth":4,"url":"#inherited-from-24","title":"$L2f"},{"depth":4,"url":"#defined-in-26","title":"$L30"},{"depth":3,"url":"#preloadedstatehandler","title":"$L31"},{"depth":4,"url":"#parameters-7","title":"$L32"},{"depth":4,"url":"#returns-12","title":"$L33"},{"depth":4,"url":"#inherited-from-25","title":"$L34"},{"depth":4,"url":"#defined-in-27","title":"$L35"},{"depth":3,"url":"#purge","title":"$L36"},{"depth":4,"url":"#returns-13","title":"$L37"},{"depth":4,"url":"#inherited-from-26","title":"$L38"},{"depth":4,"url":"#defined-in-28","title":"$L39"},{"depth":3,"url":"#setstorage","title":"$L3a"},{"depth":4,"url":"#type-parameters","title":"$L3b"},{"depth":4,"url":"#parameters-8","title":"$L3c"},{"depth":4,"url":"#returns-14","title":"$L3d"},{"depth":4,"url":"#overrides-1","title":"$L3e"},{"depth":4,"url":"#defined-in-29","title":"$L3f"}],"tableOfContent":{"style":"clerk"},"children":["$L40","$L41","$L42",false]}],["$L43","$L44"],"$L45"]}],"p":"$@46","v":null,"s":"$e"}}]]
+2:[["children",{"s":{"n":"slug","t":"oc","k":"api/reactant-share/classes/storage.Storage","s":[]},"h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@c","v":"$d","s":"$e"},"c":"$Qf"}]]
+1:[["children",{"s":"docs","h":32,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":80,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L48",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f8fc","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060a14","media":"(prefers-color-scheme: dark)"}]]}],["$","$L4a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$4b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Storage | Reactant"}],["$","link","1",{"rel":"canonical","href":"https://reactant.js.org/docs/api/reactant-share/classes/storage.Storage"}],["$","meta","2",{"property":"og:title","content":"Reactant"}],["$","meta","3",{"property":"og:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],["$","meta","4",{"property":"og:site_name","content":"Reactant"}],["$","meta","5",{"property":"og:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}],["$","meta","6",{"property":"og:image:width","content":"1400"}],["$","meta","7",{"property":"og:image:height","content":"788"}],["$","meta","8",{"property":"og:image:alt","content":"A glass hexagon with three illuminated nodes"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"Reactant"}],["$","meta","12",{"name":"twitter:description","content":"A framework for building modular React applications with dependency injection, typed state, and cross-tab synchronization."}],["$","meta","13",{"name":"twitter:image","content":"https://reactant.js.org/img/reactant-optics.jpg"}],["$","meta","14",{"name":"twitter:image:alt","content":"A glass hexagon with three illuminated nodes"}],["$","meta","15",{"name":"twitter:image:width","content":"1400"}],["$","meta","16",{"name":"twitter:image:height","content":"788"}],["$","link","17",{"rel":"icon","href":"/img/favicon.ico","sizes":"any"}],["$","link","18",{"rel":"icon","href":"/img/favicon.svg","type":"image/svg+xml"}],["$","link","19",{"rel":"apple-touch-icon","href":"/img/apple-touch-icon.png"}],["$","$L4c","20",{}]]}]}],null]}],null]}],"p":"$@4d","v":null,"s":"$e"}},"u":"$@4e","b":"UVGXjFc4wXNy2XosiQYcy"}
+4f:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsTitle"]
+50:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsDescription"]
+51:I[44508,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"DocsBody"]
+52:I[70835,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"default"]
+53:I[49913,["$4","$5","$6","$7","$8","$9","$10","$11","$12","$13","$14"],"Heading"]
+13f:I[33206,["$4","$5","$6","$7","$8","$9"],"OutletBoundary"]
+16:"beforeCombineRootReducers"
+17:"Parameters"
+18:"Returns"
+19:"Inherited from"
+1a:"Defined in"
+1b:"flush"
+1c:"Returns"
+1d:"Inherited from"
+1e:"Defined in"
+1f:"getRehydrated"
+20:"Parameters"
+21:"Returns"
+22:"Inherited from"
+23:"Defined in"
+24:"onRehydrated"
+25:"Parameters"
+26:"Returns"
+27:"Inherited from"
+28:"Defined in"
+29:"pause"
+2a:"Returns"
+2b:"Inherited from"
+2c:"Defined in"
+2d:"persist"
+2e:"Returns"
+2f:"Inherited from"
+30:"Defined in"
+31:"preloadedStateHandler"
+32:"Parameters"
+33:"Returns"
+34:"Inherited from"
+35:"Defined in"
+36:"purge"
+37:"Returns"
+38:"Inherited from"
+39:"Defined in"
+3a:"setStorage"
+3b:"Type parameters"
+3c:"Parameters"
+3d:"Returns"
+3e:"Overrides"
+3f:"Defined in"
+40:["$","$L4f",null,{"children":"Storage"}]
+41:["$","$L50",null,{}]
+42:["$","$L51",null,{"children":[["$","p",null,{"children":[["$","$L52",null,{"href":"/docs/api/reactant-share/modules/storage","children":"storage"}],".Storage"]}],"\n",["$","$L53",null,{"as":"h2","id":"hierarchy","children":"Hierarchy"}],"\n",["$","ul",null,{"children":["\n",["$","li",null,{"children":["\n",["$","p",null,{"children":["$","code",null,{"children":"ReactantStorage"}]}],"\n",["$","p",null,{"children":["↳ ",["$","strong",null,{"children":["$","code",null,{"children":"Storage"}]}]]}],"\n"]}],"\n"]}],"\n",["$","$L53",null,{"as":"h2","id":"constructors","children":"Constructors"}],"\n",["$","$L53",null,{"as":"h3","id":"constructor","children":"constructor"}],"\n",["$","p",null,{"children":["• ",["$","strong",null,{"children":"new Storage"}],"(",["$","code",null,{"children":"portDetector"}],", ",["$","code",null,{"children":"options"}],")"]}],"\n",["$","$L53",null,{"as":"h4","id":"parameters","children":"Parameters"}],"\n",["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"portDetector"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","$L52",null,{"href":"/docs/api/reactant-share/classes/portDetector.PortDetector","children":["$","code",null,{"children":"PortDetector"}]}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"options"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","$L52",null,{"href":"/docs/api/reactant-share/interfaces/storage.IStorageOptions","children":["$","code",null,{"children":"IStorageOptions"}]}]}]]}]]}]]}]}],"\n",["$","$L53",null,{"as":"h4","id":"overrides","children":"Overrides"}],"\n",["$","p",null,{"children":"BaseReactantStorage.constructor"}],"\n",["$","$L53",null,{"as":"h4","id":"defined-in","children":"Defined in"}],"\n",["$","p",null,{"children":["$","$L52",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/storage.ts#L26","children":"packages/reactant-share/src/modules/storage.ts:26"}]}],"\n",["$","$L53",null,{"as":"h2","id":"properties","children":"Properties"}],"\n",["$","$L53",null,{"as":"h3","id":"storekey","children":"[storeKey]"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","code",null,{"children":"Readonly"}]," ",["$","strong",null,{"children":"[storeKey]"}],": ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}],"\n",["$","$L53",null,{"as":"h4","id":"inherited-from","children":"Inherited from"}],"\n",["$","p",null,{"children":"BaseReactantStorage.__@storeKey@1228"}],"\n",["$","$L53",null,{"as":"h4","id":"defined-in-1","children":"Defined in"}],"\n",["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:6"}],"\n",["$","hr",null,{}],"\n",["$","$L53",null,{"as":"h3","id":"beforecombinepersistreducer","children":"beforeCombinePersistReducer"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"beforeCombinePersistReducer"}],": () => ",["$","code",null,{"children":"void"}]]}],"\n",["$","$L53",null,{"as":"h4","id":"type-declaration","children":"Type declaration"}],"\n",["$","p",null,{"children":["▸ (): ",["$","code",null,{"children":"void"}]]}],"\n",["$","$L53",null,{"as":"h5","id":"returns","children":"Returns"}],"\n",["$","p",null,{"children":["$","code",null,{"children":"void"}]}],"\n",["$","$L53",null,{"as":"h4","id":"inherited-from-1","children":"Inherited from"}],"\n",["$","p",null,{"children":"BaseReactantStorage.beforeCombinePersistReducer"}],"\n",["$","$L53",null,{"as":"h4","id":"defined-in-2","children":"Defined in"}],"\n",["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:49"}],"\n",["$","hr",null,{}],"\n",["$","$L53",null,{"as":"h3","id":"blacklist","children":"blacklist"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"blacklist"}],": ",["$","code",null,{"children":"string"}],"[]"]}],"\n",["$","$L53",null,{"as":"h4","id":"inherited-from-2","children":"Inherited from"}],"\n",["$","p",null,{"children":"BaseReactantStorage.blacklist"}],"\n",["$","$L53",null,{"as":"h4","id":"defined-in-3","children":"Defined in"}],"\n",["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:27"}],"\n",["$","hr",null,{}],"\n",["$","$L53",null,{"as":"h3","id":"enhancer","children":"enhancer"}],"\n",["$","p",null,{"children":["• ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"enhancer"}],": ",["$","code",null,{"children":"Function"}]]}],"\n",["$","p",null,{"children":"inject enhancer for Redux"}],"\n",["$","$L53",null,{"as":"h4","id":"inherited-from-3","children":"Inherited from"}],"\n","$L54","\n","$L55","\n","$L56","\n","$L57","\n","$L58","\n","$L59","\n","$L5a","\n","$L5b","\n","$L5c","\n","$L5d","\n","$L5e","\n","$L5f","\n","$L60","\n","$L61","\n","$L62","\n","$L63","\n","$L64","\n","$L65","\n","$L66","\n","$L67","\n","$L68","\n","$L69","\n","$L6a","\n","$L6b","\n","$L6c","\n","$L6d","\n","$L6e","\n","$L6f","\n","$L70","\n","$L71","\n","$L72","\n","$L73","\n","$L74","\n","$L75","\n","$L76","\n","$L77","\n","$L78","\n","$L79","\n","$L7a","\n","$L7b","\n","$L7c","\n","$L7d","\n","$L7e","\n","$L7f","\n","$L80","\n","$L81","\n","$L82","\n","$L83","\n","$L84","\n","$L85","\n","$L86","\n","$L87","\n","$L88","\n","$L89","\n","$L8a","\n","$L8b","\n","$L8c","\n","$L8d","\n","$L8e","\n","$L8f","\n","$L90","\n","$L91","\n","$L92","\n","$L93","\n","$L94","\n","$L95","\n","$L96","\n","$L97","\n","$L98","\n","$L99","\n","$L9a","\n","$L9b","\n","$L9c","\n","$L9d","\n","$L9e","\n","$L9f","\n","$La0","\n","$La1","\n","$La2","\n","$La3","\n","$La4","\n","$La5","\n","$La6","\n","$La7","\n","$La8","\n","$La9","\n","$Laa","\n","$Lab","\n","$Lac","\n","$Lad","\n","$Lae","\n","$Laf","\n","$Lb0","\n","$Lb1","\n","$Lb2","\n","$Lb3","\n","$Lb4","\n","$Lb5","\n","$Lb6","\n","$Lb7","\n","$Lb8","\n","$Lb9","\n","$Lba","\n","$Lbb","\n","$Lbc","\n","$Lbd","\n","$Lbe","\n","$Lbf","\n","$Lc0","\n","$Lc1","\n","$Lc2","\n","$Lc3","\n","$Lc4","\n","$Lc5","\n","$Lc6","\n","$Lc7","\n","$Lc8","\n","$Lc9","\n","$Lca","\n","$Lcb","\n","$Lcc","\n","$Lcd","\n","$Lce","\n","$Lcf","\n","$Ld0","\n","$Ld1","\n","$Ld2","\n","$Ld3","\n","$Ld4","\n","$Ld5","\n","$Ld6","\n","$Ld7","\n","$Ld8","\n","$Ld9","\n","$Lda","\n","$Ldb","\n","$Ldc","\n","$Ldd","\n","$Lde","\n","$Ldf","\n","$Le0","\n","$Le1","\n","$Le2","\n","$Le3","\n","$Le4","\n","$Le5","\n","$Le6","\n","$Le7","\n","$Le8","\n","$Le9","\n","$Lea","\n","$Leb","\n","$Lec","\n","$Led","\n","$Lee","\n","$Lef","\n","$Lf0","\n","$Lf1","\n","$Lf2","\n","$Lf3","\n","$Lf4","\n","$Lf5","\n","$Lf6","\n","$Lf7","\n","$Lf8","\n","$Lf9","\n","$Lfa","\n","$Lfb","\n","$Lfc","\n","$Lfd","\n","$Lfe","\n","$Lff","\n","$L100","\n","$L101","\n","$L102","\n","$L103","\n","$L104","\n","$L105","\n","$L106","\n","$L107","\n","$L108","\n","$L109","\n","$L10a","\n","$L10b","\n","$L10c","\n","$L10d","\n","$L10e","\n","$L10f","\n","$L110","\n","$L111","\n","$L112","\n","$L113","\n","$L114","\n","$L115","\n","$L116","\n","$L117","\n","$L118","\n","$L119","\n","$L11a","\n","$L11b","\n","$L11c","\n","$L11d","\n","$L11e","\n","$L11f","\n","$L120","\n","$L121","\n","$L122","\n","$L123","\n","$L124","\n","$L125","\n","$L126","\n","$L127","\n","$L128","\n","$L129","\n","$L12a","\n","$L12b","\n","$L12c","\n","$L12d","\n","$L12e","\n","$L12f","\n","$L130","\n","$L131","\n","$L132","\n","$L133","\n","$L134","\n","$L135","\n","$L136","\n","$L137","\n","$L138","\n","$L139","\n","$L13a","\n","$L13b","\n","$L13c","\n","$L13d","\n","$L13e"]}]
+43:["$","script","script-0",{"src":"/_next/static/chunks/285w32smczpas.js","async":true}]
+44:["$","script","script-1",{"src":"/_next/static/chunks/06-5_ljgmcmnz.js","async":true}]
+45:["$","$L13f",null,{"children":["$","$4b",null,{"name":"Next.MetadataOutlet","children":"$@140"}]}]
+4e:true
+e:300
+54:["$","p",null,{"children":"BaseReactantStorage.enhancer"}]
+55:["$","$L53",null,{"as":"h4","id":"defined-in-4","children":"Defined in"}]
+56:["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:18"}]
+57:["$","hr",null,{}]
+58:["$","$L53",null,{"as":"h3","id":"manualpersist","children":"manualPersist"}]
+59:["$","p",null,{"children":["• ",["$","strong",null,{"children":"manualPersist"}],": ",["$","code",null,{"children":"boolean"}]]}]
+5a:["$","p",null,{"children":"manual persist"}]
+5b:["$","$L53",null,{"as":"h4","id":"inherited-from-4","children":"Inherited from"}]
+5c:["$","p",null,{"children":"BaseReactantStorage.manualPersist"}]
+5d:["$","$L53",null,{"as":"h4","id":"defined-in-5","children":"Defined in"}]
+5e:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:56"}]
+5f:["$","hr",null,{}]
+60:["$","$L53",null,{"as":"h3","id":"middleware","children":"middleware"}]
+61:["$","p",null,{"children":["• ",["$","strong",null,{"children":"middleware"}],": ",["$","code",null,{"children":"Middleware"}],"<{}, ",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Dispatch"}],"<",["$","code",null,{"children":"AnyAction"}],">>"]}]
+62:["$","$L53",null,{"as":"h4","id":"inherited-from-5","children":"Inherited from"}]
+63:["$","p",null,{"children":"BaseReactantStorage.middleware"}]
+64:["$","$L53",null,{"as":"h4","id":"defined-in-6","children":"Defined in"}]
+65:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:44"}]
+66:["$","hr",null,{}]
+67:["$","$L53",null,{"as":"h3","id":"options","children":"options"}]
+68:["$","p",null,{"children":["• ",["$","strong",null,{"children":"options"}],": ",["$","$L52",null,{"href":"/docs/api/reactant-share/interfaces/storage.IStorageOptions","children":["$","code",null,{"children":"IStorageOptions"}]}]]}]
+69:["$","$L53",null,{"as":"h4","id":"inherited-from-6","children":"Inherited from"}]
+6a:["$","p",null,{"children":"BaseReactantStorage.options"}]
+6b:["$","$L53",null,{"as":"h4","id":"defined-in-7","children":"Defined in"}]
+6c:["$","p",null,{"children":["$","$L52",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/storage.ts#L28","children":"packages/reactant-share/src/modules/storage.ts:28"}]}]
+6d:["$","hr",null,{}]
+6e:["$","$L53",null,{"as":"h3","id":"paused","children":"paused"}]
+6f:["$","p",null,{"children":["• ",["$","strong",null,{"children":"paused"}],": ",["$","code",null,{"children":"boolean"}]]}]
+70:["$","p",null,{"children":"persistence paused"}]
+71:["$","$L53",null,{"as":"h4","id":"inherited-from-7","children":"Inherited from"}]
+72:["$","p",null,{"children":"BaseReactantStorage.paused"}]
+73:["$","$L53",null,{"as":"h4","id":"defined-in-8","children":"Defined in"}]
+74:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:60"}]
+75:["$","hr",null,{}]
+76:["$","$L53",null,{"as":"h3","id":"persistconfig","children":"persistConfig"}]
+77:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"persistConfig"}],": ",["$","code",null,{"children":"Record"}],"<",["$","code",null,{"children":"string"}],", ",["$","code",null,{"children":"PersistConfig"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"any"}],">>"]}]
+78:["$","$L53",null,{"as":"h4","id":"inherited-from-8","children":"Inherited from"}]
+79:["$","p",null,{"children":"BaseReactantStorage.persistConfig"}]
+7a:["$","$L53",null,{"as":"h4","id":"defined-in-9","children":"Defined in"}]
+7b:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:34"}]
+7c:["$","hr",null,{}]
+7d:["$","$L53",null,{"as":"h3","id":"persistrootconfig","children":"persistRootConfig"}]
+7e:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"persistRootConfig"}],": ",["$","code",null,{"children":"Pick"}],"<",["$","code",null,{"children":"IStorageOptions"}],", ",["$","code",null,{"children":"\"version\""}]," | ",["$","code",null,{"children":"\"storage\""}]," | ",["$","code",null,{"children":"\"keyPrefix\""}]," | ",["$","code",null,{"children":"\"blacklist\""}]," | ",["$","code",null,{"children":"\"whitelist\""}]," | ",["$","code",null,{"children":"\"transforms\""}]," | ",["$","code",null,{"children":"\"throttle\""}]," | ",["$","code",null,{"children":"\"migrate\""}]," | ",["$","code",null,{"children":"\"stateReconciler\""}]," | ",["$","code",null,{"children":"\"getStoredState\""}]," | ",["$","code",null,{"children":"\"debug\""}]," | ",["$","code",null,{"children":"\"serialize\""}]," | ",["$","code",null,{"children":"\"timeout\""}]," | ",["$","code",null,{"children":"\"writeFailHandler\""}]," | ",["$","code",null,{"children":"\"loading\""}],"> & { ",["$","code",null,{"children":"key"}],": ",["$","code",null,{"children":"string"}],"  }"]}]
+7f:["$","$L53",null,{"as":"h4","id":"inherited-from-9","children":"Inherited from"}]
+80:["$","p",null,{"children":"BaseReactantStorage.persistRootConfig"}]
+81:["$","$L53",null,{"as":"h4","id":"defined-in-10","children":"Defined in"}]
+82:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:35"}]
+83:["$","hr",null,{}]
+84:["$","$L53",null,{"as":"h3","id":"persistor","children":"persistor"}]
+85:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"persistor"}],": ",["$","code",null,{"children":"Persistor"}]]}]
+86:["$","$L53",null,{"as":"h4","id":"inherited-from-10","children":"Inherited from"}]
+87:["$","p",null,{"children":"BaseReactantStorage.persistor"}]
+88:["$","$L53",null,{"as":"h4","id":"defined-in-11","children":"Defined in"}]
+89:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:28"}]
+8a:["$","hr",null,{}]
+8b:["$","$L53",null,{"as":"h3","id":"portdetector","children":"portDetector"}]
+8c:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"portDetector"}],": ",["$","$L52",null,{"href":"/docs/api/reactant-share/classes/portDetector.PortDetector","children":["$","code",null,{"children":"PortDetector"}]}]]}]
+8d:["$","$L53",null,{"as":"h4","id":"defined-in-12","children":"Defined in"}]
+8e:["$","p",null,{"children":["$","$L52",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/storage.ts#L27","children":"packages/reactant-share/src/modules/storage.ts:27"}]}]
+8f:["$","hr",null,{}]
+90:["$","$L53",null,{"as":"h3","id":"provider","children":"provider"}]
+91:["$","p",null,{"children":["• ",["$","strong",null,{"children":"provider"}],": (",["$","code",null,{"children":"props"}],": { ",["$","code",null,{"children":"children?"}],": ",["$","code",null,{"children":"ReactNode"}],"  }) => ",["$","code",null,{"children":"Element"}]]}]
+92:["$","$L53",null,{"as":"h4","id":"type-declaration-1","children":"Type declaration"}]
+93:["$","p",null,{"children":["▸ (",["$","code",null,{"children":"props"}],"): ",["$","code",null,{"children":"Element"}]]}]
+94:["$","$L53",null,{"as":"h5","id":"parameters-1","children":"Parameters"}]
+95:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"props"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"Object"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"props.children?"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"ReactNode"}]}]]}]]}]]}]}]
+96:["$","$L53",null,{"as":"h5","id":"returns-1","children":"Returns"}]
+97:["$","p",null,{"children":["$","code",null,{"children":"Element"}]}]
+98:["$","$L53",null,{"as":"h4","id":"inherited-from-11","children":"Inherited from"}]
+99:["$","p",null,{"children":"BaseReactantStorage.provider"}]
+9a:["$","$L53",null,{"as":"h4","id":"defined-in-13","children":"Defined in"}]
+9b:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:85"}]
+9c:["$","hr",null,{}]
+9d:["$","$L53",null,{"as":"h3","id":"rehydratecallbackset","children":"rehydrateCallbackSet"}]
+9e:["$","p",null,{"children":["• ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"rehydrateCallbackSet"}],": ",["$","code",null,{"children":"Set"}],"<() => ",["$","code",null,{"children":"void"}],">"]}]
+9f:["$","$L53",null,{"as":"h4","id":"inherited-from-12","children":"Inherited from"}]
+a0:["$","p",null,{"children":"BaseReactantStorage.rehydrateCallbackSet"}]
+a1:["$","$L53",null,{"as":"h4","id":"defined-in-14","children":"Defined in"}]
+a2:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:79"}]
+a3:["$","hr",null,{}]
+a4:["$","$L53",null,{"as":"h3","id":"rehydrated","children":"rehydrated"}]
+a5:["$","p",null,{"children":["• ",["$","strong",null,{"children":"rehydrated"}],": ",["$","code",null,{"children":"boolean"}]]}]
+a6:["$","p",null,{"children":"all modules rehydrated"}]
+a7:["$","$L53",null,{"as":"h4","id":"inherited-from-13","children":"Inherited from"}]
+a8:["$","p",null,{"children":"BaseReactantStorage.rehydrated"}]
+a9:["$","$L53",null,{"as":"h4","id":"defined-in-15","children":"Defined in"}]
+aa:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:32"}]
+ab:["$","hr",null,{}]
+ac:["$","$L53",null,{"as":"h3","id":"storagesettingmap","children":"storageSettingMap"}]
+ad:["$","p",null,{"children":["• ",["$","strong",null,{"children":"storageSettingMap"}],": ",["$","code",null,{"children":"Map"}],"<",["$","code",null,{"children":"object"}],", ",["$","code",null,{"children":"Function"}],">"]}]
+ae:["$","$L53",null,{"as":"h4","id":"inherited-from-14","children":"Inherited from"}]
+af:["$","p",null,{"children":"BaseReactantStorage.storageSettingMap"}]
+b0:["$","$L53",null,{"as":"h4","id":"defined-in-16","children":"Defined in"}]
+b1:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:39"}]
+b2:["$","$L53",null,{"as":"h2","id":"accessors","children":"Accessors"}]
+b3:["$","$L53",null,{"as":"h3","id":"store","children":"store"}]
+b4:["$","p",null,{"children":["• ",["$","code",null,{"children":"get"}]," ",["$","strong",null,{"children":"store"}],"(): ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+b5:["$","$L53",null,{"as":"h4","id":"returns-2","children":"Returns"}]
+b6:["$","p",null,{"children":[["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+b7:["$","$L53",null,{"as":"h4","id":"inherited-from-15","children":"Inherited from"}]
+b8:["$","p",null,{"children":"BaseReactantStorage.store"}]
+b9:["$","$L53",null,{"as":"h4","id":"defined-in-17","children":"Defined in"}]
+ba:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:52"}]
+bb:["$","$L53",null,{"as":"h2","id":"methods","children":"Methods"}]
+bc:["$","$L53",null,{"as":"h3","id":"_onrehydrated","children":"_onRehydrated"}]
+bd:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Protected"}]," ",["$","strong",null,{"children":"_onRehydrated"}],"(): ",["$","code",null,{"children":"void"}]]}]
+be:["$","$L53",null,{"as":"h4","id":"returns-3","children":"Returns"}]
+bf:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+c0:["$","$L53",null,{"as":"h4","id":"inherited-from-16","children":"Inherited from"}]
+c1:["$","p",null,{"children":"BaseReactantStorage._onRehydrated"}]
+c2:["$","$L53",null,{"as":"h4","id":"defined-in-18","children":"Defined in"}]
+c3:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:80"}]
+c4:["$","hr",null,{}]
+c5:["$","$L53",null,{"as":"h3","id":"aftercombinerootreducers","children":"afterCombineRootReducers"}]
+c6:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"afterCombineRootReducers"}],"(",["$","code",null,{"children":"rootReducer"}],"): ",["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+c7:["$","$L53",null,{"as":"h4","id":"parameters-2","children":"Parameters"}]
+c8:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"rootReducer"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]]}]}]]}]}]
+c9:["$","$L53",null,{"as":"h4","id":"returns-4","children":"Returns"}]
+ca:["$","p",null,{"children":[["$","code",null,{"children":"Reducer"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+cb:["$","$L53",null,{"as":"h4","id":"inherited-from-17","children":"Inherited from"}]
+cc:["$","p",null,{"children":"BaseReactantStorage.afterCombineRootReducers"}]
+cd:["$","$L53",null,{"as":"h4","id":"defined-in-19","children":"Defined in"}]
+ce:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:51"}]
+cf:["$","hr",null,{}]
+d0:["$","$L53",null,{"as":"h3","id":"aftercreatestore","children":"afterCreateStore"}]
+d1:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"afterCreateStore"}],"(",["$","code",null,{"children":"store"}],"): ",["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+d2:["$","$L53",null,{"as":"h4","id":"parameters-3","children":"Parameters"}]
+d3:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"store"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]]}]}]]}]}]
+d4:["$","$L53",null,{"as":"h4","id":"returns-5","children":"Returns"}]
+d5:["$","p",null,{"children":[["$","code",null,{"children":"Store"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"AnyAction"}],">"]}]
+d6:["$","$L53",null,{"as":"h4","id":"inherited-from-18","children":"Inherited from"}]
+d7:["$","p",null,{"children":"BaseReactantStorage.afterCreateStore"}]
+d8:["$","$L53",null,{"as":"h4","id":"defined-in-20","children":"Defined in"}]
+d9:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:61"}]
+da:["$","hr",null,{}]
+db:["$","$L53",null,{"as":"h3","id":"beforecombinerootreducers","children":"beforeCombineRootReducers"}]
+dc:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"beforeCombineRootReducers"}],"(",["$","code",null,{"children":"reducers"}],"): ",["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]
+dd:["$","$L53",null,{"as":"h4","id":"parameters-4","children":"Parameters"}]
+de:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"reducers"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]]}]}]]}]}]
+df:["$","$L53",null,{"as":"h4","id":"returns-6","children":"Returns"}]
+e0:["$","p",null,{"children":[["$","code",null,{"children":"ReducersMapObject"}],"<",["$","code",null,{"children":"any"}],", ",["$","code",null,{"children":"Action"}],"<",["$","code",null,{"children":"any"}],">>"]}]
+e1:["$","$L53",null,{"as":"h4","id":"inherited-from-19","children":"Inherited from"}]
+e2:["$","p",null,{"children":"BaseReactantStorage.beforeCombineRootReducers"}]
+e3:["$","$L53",null,{"as":"h4","id":"defined-in-21","children":"Defined in"}]
+e4:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:50"}]
+e5:["$","hr",null,{}]
+e6:["$","$L53",null,{"as":"h3","id":"flush","children":"flush"}]
+e7:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"flush"}],"(): ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"any"}],">"]}]
+e8:["$","p",null,{"children":"immediately writes all pending state to disk and returns a promise"}]
+e9:["$","$L53",null,{"as":"h4","id":"returns-7","children":"Returns"}]
+ea:["$","p",null,{"children":[["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"any"}],">"]}]
+eb:["$","$L53",null,{"as":"h4","id":"inherited-from-20","children":"Inherited from"}]
+ec:["$","p",null,{"children":"BaseReactantStorage.flush"}]
+ed:["$","$L53",null,{"as":"h4","id":"defined-in-22","children":"Defined in"}]
+ee:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:74"}]
+ef:["$","hr",null,{}]
+f0:["$","$L53",null,{"as":"h3","id":"getrehydrated","children":"getRehydrated"}]
+f1:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"getRehydrated"}],"(",["$","code",null,{"children":"target"}],"): ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"boolean"}]]}]
+f2:["$","p",null,{"children":"get every module rehydrated"}]
+f3:["$","$L53",null,{"as":"h4","id":"parameters-5","children":"Parameters"}]
+f4:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"target"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"object"}]}]]}]}]]}]}]
+f5:["$","$L53",null,{"as":"h4","id":"returns-8","children":"Returns"}]
+f6:["$","p",null,{"children":[["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"boolean"}]]}]
+f7:["$","$L53",null,{"as":"h4","id":"inherited-from-21","children":"Inherited from"}]
+f8:["$","p",null,{"children":"BaseReactantStorage.getRehydrated"}]
+f9:["$","$L53",null,{"as":"h4","id":"defined-in-23","children":"Defined in"}]
+fa:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:48"}]
+fb:["$","hr",null,{}]
+fc:["$","$L53",null,{"as":"h3","id":"onrehydrated","children":"onRehydrated"}]
+fd:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"onRehydrated"}],"(",["$","code",null,{"children":"callback"}],"): ",["$","code",null,{"children":"void"}]]}]
+fe:["$","p",null,{"children":"callback when rehydrated"}]
+ff:["$","$L53",null,{"as":"h4","id":"parameters-6","children":"Parameters"}]
+100:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"callback"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["() => ",["$","code",null,{"children":"void"}]]}]]}]}]]}]}]
+101:["$","$L53",null,{"as":"h4","id":"returns-9","children":"Returns"}]
+102:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+103:["$","$L53",null,{"as":"h4","id":"inherited-from-22","children":"Inherited from"}]
+104:["$","p",null,{"children":"BaseReactantStorage.onRehydrated"}]
+105:["$","$L53",null,{"as":"h4","id":"defined-in-24","children":"Defined in"}]
+106:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:84"}]
+107:["$","hr",null,{}]
+108:["$","$L53",null,{"as":"h3","id":"pause","children":"pause"}]
+109:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"pause"}],"(): ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"void"}]]}]
+10a:["$","p",null,{"children":"pauses persistence until persist() is called"}]
+10b:["$","$L53",null,{"as":"h4","id":"returns-10","children":"Returns"}]
+10c:["$","p",null,{"children":[["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"void"}]]}]
+10d:["$","$L53",null,{"as":"h4","id":"inherited-from-23","children":"Inherited from"}]
+10e:["$","p",null,{"children":"BaseReactantStorage.pause"}]
+10f:["$","$L53",null,{"as":"h4","id":"defined-in-25","children":"Defined in"}]
+110:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:66"}]
+111:["$","hr",null,{}]
+112:["$","$L53",null,{"as":"h3","id":"persist","children":"persist"}]
+113:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"persist"}],"(): ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"void"}]]}]
+114:["$","p",null,{"children":"resumes persistence"}]
+115:["$","$L53",null,{"as":"h4","id":"returns-11","children":"Returns"}]
+116:["$","p",null,{"children":[["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"void"}]]}]
+117:["$","$L53",null,{"as":"h4","id":"inherited-from-24","children":"Inherited from"}]
+118:["$","p",null,{"children":"BaseReactantStorage.persist"}]
+119:["$","$L53",null,{"as":"h4","id":"defined-in-26","children":"Defined in"}]
+11a:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:70"}]
+11b:["$","hr",null,{}]
+11c:["$","$L53",null,{"as":"h3","id":"preloadedstatehandler","children":"preloadedStateHandler"}]
+11d:["$","p",null,{"children":["▸ ",["$","code",null,{"children":"Optional"}]," ",["$","strong",null,{"children":"preloadedStateHandler"}],"(",["$","code",null,{"children":"preloadedState"}],"): ",["$","code",null,{"children":"Object"}]]}]
+11e:["$","p",null,{"children":"preloaded state handler for Redux"}]
+11f:["$","$L53",null,{"as":"h4","id":"parameters-7","children":"Parameters"}]
+120:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"preloadedState"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"Object"}]}]]}]}]]}]}]
+121:["$","$L53",null,{"as":"h4","id":"returns-12","children":"Returns"}]
+122:["$","p",null,{"children":["$","code",null,{"children":"Object"}]}]
+123:["$","$L53",null,{"as":"h4","id":"inherited-from-25","children":"Inherited from"}]
+124:["$","p",null,{"children":"BaseReactantStorage.preloadedStateHandler"}]
+125:["$","$L53",null,{"as":"h4","id":"defined-in-27","children":"Defined in"}]
+126:["$","p",null,{"children":"packages/reactant-module/dist/core/plugin.d.ts:10"}]
+127:["$","hr",null,{}]
+128:["$","$L53",null,{"as":"h3","id":"purge","children":"purge"}]
+129:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"purge"}],"(): ",["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"any"}],">"]}]
+12a:["$","p",null,{"children":"purges state from disk and returns a promise"}]
+12b:["$","$L53",null,{"as":"h4","id":"returns-13","children":"Returns"}]
+12c:["$","p",null,{"children":[["$","code",null,{"children":"undefined"}]," | ",["$","code",null,{"children":"Promise"}],"<",["$","code",null,{"children":"any"}],">"]}]
+12d:["$","$L53",null,{"as":"h4","id":"inherited-from-26","children":"Inherited from"}]
+12e:["$","p",null,{"children":"BaseReactantStorage.purge"}]
+12f:["$","$L53",null,{"as":"h4","id":"defined-in-28","children":"Defined in"}]
+130:["$","p",null,{"children":"packages/reactant-storage/dist/storage.d.ts:78"}]
+131:["$","hr",null,{}]
+132:["$","$L53",null,{"as":"h3","id":"setstorage","children":"setStorage"}]
+133:["$","p",null,{"children":["▸ ",["$","strong",null,{"children":"setStorage"}],"<",["$","code",null,{"children":"T"}],">(",["$","code",null,{"children":"target"}],", ",["$","code",null,{"children":"options"}],"): ",["$","code",null,{"children":"void"}]]}]
+134:["$","p",null,{"children":"set module to storage persistent"}]
+135:["$","$L53",null,{"as":"h4","id":"type-parameters","children":"Type parameters"}]
+136:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"T"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["extends ",["$","code",null,{"children":"object"}]]}]]}]}]]}]}]
+137:["$","$L53",null,{"as":"h4","id":"parameters-8","children":"Parameters"}]
+138:["$","div",null,{"className":"relative overflow-auto prose-no-margin my-6","tabIndex":0,"children":["$","table",null,{"children":[["$","thead",null,{"children":["$","tr",null,{"children":[["$","th",null,{"style":{"textAlign":"left"},"children":"Name"}],["$","th",null,{"style":{"textAlign":"left"},"children":"Type"}]]}]}],["$","tbody",null,{"children":[["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"target"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"T"}]}]]}],["$","tr",null,{"children":[["$","td",null,{"style":{"textAlign":"left"},"children":["$","code",null,{"children":"options"}]}],["$","td",null,{"style":{"textAlign":"left"},"children":[["$","$L52",null,{"href":"/docs/api/reactant-share/modules/storage#setstorageoptions","children":["$","code",null,{"children":"SetStorageOptions"}]}],"<",["$","code",null,{"children":"T"}],">"]}]]}]]}]]}]}]
+139:["$","$L53",null,{"as":"h4","id":"returns-14","children":"Returns"}]
+13a:["$","p",null,{"children":["$","code",null,{"children":"void"}]}]
+13b:["$","$L53",null,{"as":"h4","id":"overrides-1","children":"Overrides"}]
+13c:["$","p",null,{"children":"BaseReactantStorage.setStorage"}]
+13d:["$","$L53",null,{"as":"h4","id":"defined-in-29","children":"Defined in"}]
+13e:["$","p",null,{"children":["$","$L52",null,{"href":"https://github.com/reactant/reactant/blob/master/packages/reactant-share/src/modules/storage.ts#L47","children":"packages/reactant-share/src/modules/storage.ts:47"}]}]
+140:null
+e:C
+c:"$undefined"
+4d:"$undefined"
+46:"$undefined"
