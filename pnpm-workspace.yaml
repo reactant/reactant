@@ -2,9 +2,9 @@ packages:
   - packages/*
   - examples/*
   - website
+  - website/demos
 
 overrides:
-  '@types/react': ^18.3.1
-  '@types/react-dom': ^18.3.1
-  # Docusaurus 2 uses webpack's legacy plugin paths.
-  webpack: 5.105.4
+  '@types/react-dom@18>@types/react': ^18.3.1
+  '@types/react-redux>@types/react': ^18.3.1
+  '@types/react-transition-group>@types/react': ^18.3.1

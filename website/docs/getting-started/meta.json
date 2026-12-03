@@ -1,0 +1,9 @@
+{
+  "title": "Getting started",
+  "pages": [
+    "installation",
+    "concepts",
+    "using-create-react-app",
+    "react-native-cli"
+  ]
+}

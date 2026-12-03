@@ -1,8 +1,7 @@
 ---
-sidebar_position: 2
+title: 'Dev Tools'
+description: 'Inspect and debug your Reactant application in development.'
 ---
-
-# Dev Tools
 
 ## Todo
 

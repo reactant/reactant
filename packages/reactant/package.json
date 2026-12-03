@@ -44,7 +44,8 @@
   "devDependencies": {
     "react": "^18.3.1",
     "reactant-storage": "workspace:^",
-    "reactant-web": "workspace:^"
+    "reactant-web": "workspace:^",
+    "@types/react": "^18.3.1"
   },
   "files": [
     "dist",

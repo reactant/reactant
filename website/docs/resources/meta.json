@@ -1,0 +1,9 @@
+{
+  "title": "Resources",
+  "pages": [
+    "examples",
+    "faq",
+    "performance",
+    "upgrade-guide-react18-and-treeshaking"
+  ]
+}

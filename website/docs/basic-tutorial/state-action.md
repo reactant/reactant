@@ -1,8 +1,7 @@
 ---
-sidebar_position: 1
+title: '@state and @action'
+description: 'Declare module state and update it through Reactant actions.'
 ---
-
-# @state and @action
 
 Reactant provides `@state` for decorating the immutable shared state of React and `@action` for decorating the state mutation updates, It's based on [Redux](https://github.com/reduxjs/redux) and [Mutative](https://github.com/unadlib/mutative).
 

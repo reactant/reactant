@@ -1,8 +1,7 @@
 ---
-sidebar_position: 4
+title: 'Routing'
+description: 'Connect routes and application state.'
 ---
-
-# Routing
 
 Reactant provides a plugin for routing: reactant-router.
 
@@ -13,7 +12,7 @@ Reactant provides a plugin for routing: reactant-router.
 
 ## Installation
 
-```bash npm2yarn
+```npm
 npm install reactant-router
 ```
 

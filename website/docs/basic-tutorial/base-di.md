@@ -1,8 +1,7 @@
 ---
-sidebar_position: 4
+title: 'Basic Dependency Injection'
+description: 'Use constructor injection to compose services and views.'
 ---
-
-# Basic Dependency Injection
 
 Reactant provides dependency injection, which supports TypeScript(also supports JavaScript), and we recommend the `experimentalDecorators` feature based on TypeScript, as well as `Reflect.metadata` to record the dependency injection metadata.
 

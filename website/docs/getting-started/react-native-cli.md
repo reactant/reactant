@@ -1,8 +1,7 @@
 ---
-sidebar_position: 4
+title: 'Using react-native'
+description: 'Install Reactant and connect it to a React Native app.'
 ---
-
-# Using react-native
 
 ## Create app with React Native CLI
 
@@ -19,7 +18,7 @@ cd MyApp
 
 You need to install `reactant`(Core API) and `reactant-native`(for Native API).
 
-```bash npm2yarn
+```npm
 npm install reactant reactant-native
 ```
 
@@ -27,7 +26,7 @@ npm install reactant reactant-native
 
 Reactant development need `@babel/plugin-proposal-decorators` and `@babel/plugin-proposal-class-properties`. If you find that they are not installed, you need to install them:
 
-```bash npm2yarn
+```npm
 npm install -D @babel/plugin-proposal-decorators @babel/plugin-proposal-class-properties
 ```
 

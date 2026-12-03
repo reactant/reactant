@@ -1,8 +1,7 @@
 ---
-sidebar_position: 1
+title: 'Reactant CLI'
+description: 'Scaffold Reactant web, SharedTab, and SharedWorker projects.'
 ---
-
-# Reactant CLI
 
 ## Create a Reactant project
 

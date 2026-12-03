@@ -1,8 +1,7 @@
 ---
-sidebar_position: 2
+title: 'FAQ'
+description: 'Find answers to common questions about Reactant.'
 ---
-
-# FAQ
 
 ## Is Reactant based entirely on the React library?
 

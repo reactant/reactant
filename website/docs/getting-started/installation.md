@@ -1,8 +1,7 @@
 ---
-sidebar_position: 1
+title: 'Installation'
+description: 'Create an app with the Reactant CLI or configure Reactant in an existing React project.'
 ---
-
-# Installation
 
 We recommend using the reactant-cli to quickly create a brand new Reactant project. See more information about [reactant-cli](../tooling/cli.md).
 
@@ -18,22 +17,44 @@ The CLI uses TypeScript by default. Pass `--language javascript` to create a Jav
 
 ## Customize the creation of an Reactant project
 
-> If you've already created your project using reactant-cli, please skip this section.
+For a new manual setup, create a Vite React project or add Reactant to an existing React 18 application.
 
-If you need to customize to create Reactant project, then you can do the following steps:
-
-First, build a React project and you can visit [here](https://reactjs.org/docs/create-a-new-react-app.html) for more information.
-
-then install Reactant dependencies:
-
-```bash npm2yarn
-npm install reactant reactant-web
+```bash
+pnpm create vite my-app --template react-ts
+cd my-app
 ```
 
-And set up the following related configuration.
+Install Reactant and its React bindings.
 
-> If using JavaScript, make sure you have `@babel/plugin-propose-decorators` and `@babel/plugin-propose-class-properties` installed and configured for Babel.
+```npm
+npm install react@^18 react-dom@^18 reactant reactant-web
+```
 
-> If using TypeScript, make sure to enable `experimentalDecorators` and `emitDecoratorMetadata` in `tsconfig.json`.
+For TypeScript, enable legacy decorators and metadata and use assignment semantics for class fields.
 
-> If using TypeScript with Babel, you can install `babel-plugin-transform-typescript-metadata` for supporting TypeScript metadata with dependency injection, and set the babel configuration about it.
+```json title="tsconfig.json"
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false
+  }
+}
+```
+
+The Vite starter configures this transform with Oxc. For a manual Vite 8 setup, add these options alongside the rest of your Vite configuration.
+
+```ts title="vite.config.ts"
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  oxc: {
+    decorator: { legacy: true, emitDecoratorMetadata: true },
+    assumptions: { setPublicClassFields: true },
+  },
+});
+```
+
+If your project uses Babel, enable its legacy decorator and class-property transforms. A TypeScript Babel pipeline also needs a metadata transform for constructor injection.
+
+See the [concepts guide](./concepts.md) for a counter module and its React view. An existing Create React App project can follow the [Create React App guide](./using-create-react-app.md).

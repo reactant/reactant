@@ -1,7 +1,6 @@
 ---
-sidebar_position: 3
+title: 'Performance'
+description: 'Understand how Reactant approaches state updates and rendering performance.'
 ---
-
-# Performance
 
 todo

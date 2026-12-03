@@ -1,8 +1,7 @@
 ---
-sidebar_position: 1
+title: 'What is Reactant?'
+description: 'Learn why Reactant separates React views from stateful application modules.'
 ---
-
-# What is Reactant?
 
 Reactant - A framework for building React applications, inspired by [Angular](https://angular.io/).
 
@@ -18,4 +17,4 @@ And for applications of business logic, separation of concern is a good idea. It
 
 Reactant provides `dependency injection`, `modular models`, `immutable state management`, `dynamic module`, and more. It's `pluggable` and `testable`. Not only is it able to quickly build a React application (Web and Native Mobile), it also brings some new React development experiences.
 
-<iframe width="100%" height="900" src="https://stackblitz.com/edit/reactant-ts?embed=1&file=index.tsx&hideNavigation=1"></iframe>
+Try the [interactive examples](/examples/) or [open the original counter on StackBlitz](https://stackblitz.com/edit/reactant-ts).

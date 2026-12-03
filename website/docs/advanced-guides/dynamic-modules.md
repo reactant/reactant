@@ -1,8 +1,7 @@
 ---
-sidebar_position: 6
+title: 'Dynamic Modules'
+description: 'Load modules and routes on demand.'
 ---
-
-# Dynamic Modules
 
 Code-splitting is important for many large projects, and Reactant supports dynamic loading of split code by modules.
 

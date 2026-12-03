@@ -1,8 +1,7 @@
 ---
-sidebar_position: 3
+title: 'View Module'
+description: 'Bind a React view to injectable application modules.'
 ---
-
-# View Module
 
 We can be used to implement a module with a View by inheriting the `ViewModule` and defining the `component` method (a React function component).
 

@@ -1,0 +1,13 @@
+{
+  "title": "API reference",
+  "root": true,
+  "pages": [
+    "index",
+    "reactant",
+    "reactant-di",
+    "reactant-module",
+    "reactant-share",
+    "reactant-router",
+    "reactant-storage"
+  ]
+}

@@ -1,8 +1,7 @@
 ---
-sidebar_position: 5
+title: 'Persistence'
+description: 'Choose which state should survive a reload.'
 ---
-
-# Persistence
 
 Reactant provides a plugin for persistence: `reactant-storage`.
 
@@ -13,7 +12,7 @@ Reactant provides a plugin for persistence: `reactant-storage`.
 
 ## Installation
 
-```bash npm2yarn
+```npm
 npm install reactant-storage
 ```
 

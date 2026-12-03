@@ -1,8 +1,9 @@
 ---
-sidebar_position: 1
+title: 'Examples'
+description: 'Explore Reactant examples and starter projects.'
 ---
 
-# Examples
+[Run the interactive examples](/examples) to try module state, computed values, and cross-tab synchronization.
 
 ## Online Examples
 

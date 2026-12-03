@@ -13,8 +13,25 @@
       "outputs": ["dist/**"]
     },
     "website#build": {
+      "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/*/src/**"],
-      "outputs": ["build/**"]
+      "outputs": [
+        "out/**",
+        ".cache/api/**",
+        ".source/**",
+        ".next/types/**",
+        "next-env.d.ts"
+      ],
+      "env": ["BASE_PATH"]
+    },
+    "website#typecheck": {
+      "dependsOn": ["build"]
+    },
+    "website#dev": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true,
+      "env": ["BASE_PATH"]
     },
     "verify": {
       "dependsOn": ["build"]
@@ -85,10 +102,10 @@
       "persistent": true
     },
     "//#lint": {
-      "inputs": ["$TURBO_DEFAULT$", "!website/docs/api/**", "!docs/apis/**"]
+      "inputs": ["$TURBO_DEFAULT$", "!docs/apis/**"]
     },
     "//#format:check": {
-      "inputs": ["$TURBO_DEFAULT$", "!website/docs/api/**", "!docs/apis/**"]
+      "inputs": ["$TURBO_DEFAULT$", "!docs/apis/**"]
     }
   }
 }

@@ -1,8 +1,7 @@
 ---
-sidebar_position: 3
+title: 'Upgrade Guide: React 18 and Tree-Shaking Changes'
+description: 'Migrate to React 18 and use the tree-shakable package entry points.'
 ---
-
-# Upgrade Guide: React 18 and Tree-Shaking Changes
 
 This guide covers the breaking and migration-relevant changes introduced between the older repository state around `e9cfb7ea15a550316300655753ca84263f65534b` and the current tree-shaking and React 18 aligned packages.
 

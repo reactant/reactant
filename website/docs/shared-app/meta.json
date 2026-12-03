@@ -1,0 +1,11 @@
+{
+  "title": "Shared apps",
+  "pages": [
+    "index",
+    "shared-app-routing",
+    "shared-app-persistence",
+    "shared-app-isolated-state",
+    "shared-app-coworker",
+    "reactant-share-migration-guide"
+  ]
+}

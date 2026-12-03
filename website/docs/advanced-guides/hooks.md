@@ -1,8 +1,7 @@
 ---
-sidebar_position: 1
+title: 'Reactant Hooks'
+description: 'Work with Reactant hooks in functional components.'
 ---
-
-# Reactant Hooks
 
 Reactant provides `useConnector` for injecting the component props in the `ViewModule`.
 

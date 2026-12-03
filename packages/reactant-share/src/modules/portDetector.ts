@@ -75,7 +75,7 @@ export class PortDetector {
   clientIds: string[] = [];
 
   /**
-   * server hooks for delegate(this, key, args, { _extra: { serverHook: '$hookName' } }) method
+   * Server hooks for `delegate(this, key, args, { _extra: { serverHook: '$hookName' } })`.
    */
   serverHooks: Record<string, (options: ProxyExecParams) => any> = {};
 

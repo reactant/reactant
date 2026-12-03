@@ -1,8 +1,7 @@
 ---
-sidebar_position: 3
+title: 'Using create-react-app'
+description: 'Configure Reactant in an existing Create React App project.'
 ---
-
-# Using create-react-app
 
 If you use the `create-react-app`, after completing it perform the following steps:
 
@@ -19,7 +18,7 @@ cd my-app
 
 Because `create-react-app` uses `react-scripts` CLI by default, it needs to be ejected.
 
-```bash npm2yarn
+```bash
 npm run eject
 ```
 
@@ -27,7 +26,7 @@ npm run eject
 
 You need to install `reactant`(Core API) and `reactant-web`(for Web API).
 
-```bash npm2yarn
+```npm
 npm install reactant reactant-web
 ```
 
@@ -35,7 +34,7 @@ npm install reactant reactant-web
 
 Reactant development need `@babel/plugin-proposal-decorators` and `@babel/plugin-proposal-class-properties`. If you find that they are not installed, you need to install them:
 
-```bash npm2yarn
+```npm
 npm install -D @babel/plugin-proposal-decorators @babel/plugin-proposal-class-properties
 ```
 
@@ -120,8 +119,8 @@ app.bootstrap(document.getElementById('root'));
 
 ## Run the app
 
-```bash npm2yarn
-npm install start
+```npm
+npm start
 ```
 
 > Note: If you need to create files quickly, you can visit [reactant-cli](../tooling/cli.md) for more information.

@@ -1,0 +1,13 @@
+{
+  "title": "Advanced guides",
+  "pages": [
+    "hooks",
+    "di",
+    "pluggable",
+    "routing",
+    "persistence",
+    "dynamic-modules",
+    "server-side-rendering",
+    "dev-workflow"
+  ]
+}

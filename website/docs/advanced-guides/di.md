@@ -1,8 +1,7 @@
 ---
-sidebar_position: 2
+title: 'Dependency Injection'
+description: 'Choose a dependency injection decorator or resolve modules explicitly.'
 ---
-
-# Dependency Injection
 
 ## API
 
@@ -12,7 +11,7 @@ sidebar_position: 2
 
 ### Parameter Decorators
 
-- [@inject()](../api/reactant-di/modules//decorators_inject.md)
+- [@inject()](../api/reactant-di/modules/decorators_inject.md)
 - [@optional()](../api/reactant-di/modules/decorators_optional.md)
 - [@multiInject()](../api/reactant-di/modules/decorators_multiInject.md)
 - [@multiOptional()](../api/reactant-di/modules/decorators_multiOptional.md)

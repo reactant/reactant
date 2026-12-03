@@ -40,5 +40,8 @@
     "dist",
     "src",
     "index.ts"
-  ]
+  ],
+  "devDependencies": {
+    "react": "^18.3.1"
+  }
 }

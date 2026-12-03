@@ -12,7 +12,11 @@
     "**/.docusaurus/**",
     "**/.turbo/**",
     "docs/apis/**",
-    "website/docs/api/**",
+    "website/.cache/**",
+    "website/.next/**",
+    "website/.source/**",
+    "website/out/**",
+    "website/public/runtime/**",
     "pnpm-lock.yaml",
     "packages/reactant/test/performance.tsx"
   ]

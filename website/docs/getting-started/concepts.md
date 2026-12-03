@@ -1,8 +1,7 @@
 ---
-sidebar_position: 2
+title: 'Concepts'
+description: 'Learn the module, store, dependency injection, and view concepts behind a Reactant app.'
 ---
-
-# Concepts
 
 Reactant only needs to learn a few APIs(ViewModule, injectable, useConnector, action, state, and createApp) for efficient react development.
 
@@ -42,7 +41,7 @@ class Counter {
 }
 ```
 
-> Reactant provides dependency injection features, see [dependency injection](../advanced-guides//di.md).
+> Reactant provides dependency injection features, see [dependency injection](../advanced-guides/di.md).
 
 ## View Module
 

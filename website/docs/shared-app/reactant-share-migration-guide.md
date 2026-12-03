@@ -1,8 +1,7 @@
 ---
-sidebar_position: 2
+title: 'reactant-share Migration Guide'
+description: 'Migrate a Reactant Share application to the newer transport and API contracts.'
 ---
-
-# reactant-share Migration Guide
 
 This guide covers the breaking changes introduced by the `reactant-share` tree-shaking fix.
 

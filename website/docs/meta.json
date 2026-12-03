@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "index",
+    "intro",
+    "getting-started",
+    "basic-tutorial",
+    "advanced-guides",
+    "shared-app",
+    "tooling",
+    "resources",
+    "api"
+  ]
+}

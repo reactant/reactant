@@ -1,8 +1,7 @@
 ---
-sidebar_position: 3
+title: 'Pluggable'
+description: 'Extend the application lifecycle with Reactant plugins.'
 ---
-
-# Pluggable
 
 `Pluggable` is an important concept of Reactant. It provides an interface that allows you to encapsulate many of React's libraries in a clean design. You can base complex plugins on it to encapsulate them simply enough.
 

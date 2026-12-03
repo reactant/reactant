@@ -1,8 +1,7 @@
 ---
-sidebar_position: 2
+title: 'React Component'
+description: 'Read state from a React component with useConnector.'
 ---
-
-# React Component
 
 Reactant advocates separation of concern, so we recommend that components should have as little business logic as possible and make the [React components](https://reactjs.org/docs/react-component.html) as pure as possible; we also advocate using Function components and using a [React hook](https://reactjs.org/docs/hooks-intro.html) whenever possible.
 
