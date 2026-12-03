@@ -40,6 +40,25 @@ const legacyClasses = {
   },
 };
 
+// Downlevel the final wrapper and keep minification from reintroducing ES2015 syntax.
+const legacyUmd = {
+  name: 'reactant-legacy-umd',
+  renderChunk(code, chunk) {
+    return transform(code, {
+      filename: chunk.fileName,
+      swcrc: false,
+      configFile: false,
+      isModule: false,
+      sourceMaps: true,
+      minify: true,
+      jsc: {
+        target: 'es5',
+        minify: { compress: true, mangle: true },
+      },
+    });
+  },
+};
+
 const variants = pkg.bin
   ? ['modules', 'cjs']
   : ['modules', 'esm', 'cjs', 'umd'];
@@ -60,7 +79,6 @@ export default defineConfig(
       clean: false,
       dts: false,
       sourcemap: true,
-      minify: umd,
       unbundle: modules,
       root: 'src',
       globalName: umd ? camelCase(pkg.name) : undefined,
@@ -96,7 +114,7 @@ export default defineConfig(
         },
         globals: (id) => globals[id] ?? camelCase(id),
       },
-      plugins: [legacyClasses],
+      plugins: umd ? [legacyClasses, legacyUmd] : [legacyClasses],
       onSuccess: modules
         ? () =>
             writeFileSync(
