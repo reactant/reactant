@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Provider } from '@/components/provider';
 import { asset, siteDescription, siteUrl } from '@/lib/site';
@@ -8,7 +8,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: 'Reactant', template: '%s | Reactant' },
   description: siteDescription,
-  icons: { icon: asset('/img/favicon.ico') },
+  icons: {
+    icon: [
+      { url: asset('/img/favicon.ico'), sizes: 'any' },
+      { url: asset('/img/favicon.svg'), type: 'image/svg+xml' },
+    ],
+    apple: asset('/img/apple-touch-icon.png'),
+  },
   openGraph: {
     siteName: 'Reactant',
     type: 'website',
@@ -23,6 +29,14 @@ export const metadata: Metadata = {
       },
     ],
   },
+};
+
+// Browser chrome matches the page background of each theme.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f6f8fc' },
+    { media: '(prefers-color-scheme: dark)', color: '#060a14' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
